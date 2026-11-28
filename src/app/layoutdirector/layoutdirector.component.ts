@@ -1,4 +1,4 @@
-import { Component,signal,OnChanges,AfterContentInit,AfterContentChecked,AfterViewInit,ViewContainerRef,ComponentRef,ViewChild,ViewEncapsulation,Input,AfterViewChecked,inject,OnInit } from '@angular/core';
+import { Component,signal,OnChanges,AfterContentInit,AfterContentChecked,AfterViewInit,ViewContainerRef,ComponentRef,ViewChild,ViewEncapsulation,Input,AfterViewChecked,inject,OnInit,HostListener } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -84,12 +84,12 @@ export class LayoutdirectorComponent {
     constructor(){}
     ngOnInit():void{
 	let thiscomponent=this;
-	window.addEventListener("scroll",(event)=> {
+}
 
-	    if(thiscomponent.isnotfirstpage){
-	}
-	    if(thiscomponent.isnotlastpage){}
-	});}
+    @HostListener('window:scroll')
+    onWindowScroll():void{
+	this.hideorshowlogics(this);
+    }
 
     ngAfterContentInit():void{
 	this.layoutpagecubeed =this.pagerize(this.layoutpagecube);
