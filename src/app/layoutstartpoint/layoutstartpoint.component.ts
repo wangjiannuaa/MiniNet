@@ -16,11 +16,11 @@ export class LayoutstartpointComponent implements OnInit {
  
     messagehistory!:any;
     messagesearchresult!:any;
-    message!:any;
+    messages:any=[];
     
     ngOnInit() {
 	this.http.get<any>(`/api/manager/messagehistory`).subscribe((res)=> {this.messagehistory=res.messagehistory;});
-	this.http2.get<any>(`/abi/message/genom`).subscribe((res)=> {this.message=res;});
+	this.http2.get<any>(`/abi/message/genom`).subscribe((res)=> {this.messages=res.resmessages;});
 	
     }
     constructor(private http:HttpClient,private http2:HttpClient){}
@@ -38,11 +38,13 @@ export class LayoutstartpointComponent implements OnInit {
 	//					   layoutpagecubetestdata1);
 
 	/*	let layoutpagecubetestdata2=  [{message:1,level:"freshman",about:{html:{element:'rect',attributes:[['x',"10"],['height',"180"],['y',"10"],['width',"180"],['id',"MyRect"]]},styles:[['stroke', "black"],['fill',"blue"],['paint-order',"stroke"]]}}];*/
-
-
-        this.messagesearchresult=[{message:this.message._id,name:this.message.name,messagelevel:this.message.messagelevel,about:JSON.parse(this.message.about)},{message:this.message._id,name:this.message.name,messagelevel:this.message.messagelevel,about:JSON.parse(this.message.about)},{message:this.message._id,name:this.message.name,messagelevel:this.message.messagelevel,about:JSON.parse(this.message.about)},{message:this.message._id,name:this.message.name,messagelevel:this.message.messagelevel,about:JSON.parse(this.message.about)},{message:this.message._id,name:this.message.name,messagelevel:this.message.messagelevel,about:JSON.parse(this.message.about)},{message:this.message._id,name:this.message.name,messagelevel:this.message.messagelevel,about:JSON.parse(this.message.about)}];
-	
-	
+	let that=this;
+	this.messagesearchresult=[];
+	this.messages.forEach(function(item:any,index:number){
+            let messageresult:any={message:item._id,name:item.name,messagelevel:item.messagelevel,about:JSON.parse(item.about)};
+	    that.messagesearchresult.splice(index,0,messageresult);
+	    console.log(messageresult);
+	});
     }
 }
 //-字号在render.createElement的flags中有说明

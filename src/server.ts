@@ -167,14 +167,14 @@ class CodeRecord implements TableHead,TableTail,Code
     connectbycol():void{}
     
 }
-type MessageID = ObjectId;
+type MessageID = ObjectId;//换位原理
 interface Message {
     _id: MessageID;
-    name: EABI;
-    messagelevel:any;
+    name: string;
+    messagelevel:any;//trace的原型：routing/streamline
     messagebody:any;
 
-    _from: UserId;
+    _from: UserId;//role的原型
     _to: UserId;
     about: any;
 }
@@ -182,7 +182,7 @@ interface Message {
 class MessageRecord implements TableHead,TableTail,Message
 {
     
-    constructor(public _id: MessageID, public name: EABI, public messagelevel: string,public messagebody:string,
+    constructor(public _id: MessageID, public name: string, public messagelevel: string,public messagebody:string,
 		public    _from: UserId,
 	public	_to: UserId,
    public about: any
@@ -201,14 +201,22 @@ class MessageRecord implements TableHead,TableTail,Message
     connectbycol():void{}
 }//很明显，消息来自于三角关系：USER，Issue，Code
 //message称为包括了smartcontract，order，cart等各种与客户设备交互的复杂信息。
-
+//本系统的use case，就是 message
 				   const id=new ObjectId();
 				   const uidfrom=new ObjectId();
 const uidto=new ObjectId();
-
 const about=JSON.stringify({html:{element:'rect',attributes:[['x',"10"],['height',"180"],['y',"10"],['width',"180"],['id',"MyRect"],['class',"rect"]]},styles:[['stroke', "black"],['fill',"blue"],['paint-order',"stroke"],['animation',"grow-and-color 10s ease-in-out forwards"]]});
-
 const testmessage=new MessageRecord(id,EABI.genom,"freshman","",uidfrom,uidto,about);
+
+const id2=new ObjectId();
+const uidfrom2=new ObjectId();
+const uidto2=new ObjectId();
+
+const about3=JSON.stringify({html:{element:'circle',attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]]},styles:[['stroke', "black"]]});
+			    const about2=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],content:{html:{element:'animate',attributes:[['attributeName',"cx"],['from',"50"],['to',"150"],['dur',"5s"],['begin',"3s"]]}}},styles:[[]]});
+							
+const testmessage2=new MessageRecord(id2,EABI.genom,"sophomore","",uidfrom2,uidto2,about2);
+
 
 //reshuffling starting point
 class MotherBoard implements plugin,addon,devicedriver{
@@ -239,14 +247,17 @@ class MotherBoard implements plugin,addon,devicedriver{
   client.connect();
 
   const messagedb = client.db('messagedb');
-	const messages = messagedb.collection<Message>('messages');
-      messages.drop();
-   const insertmessage=testmessage as Message;
-      console.log("Message:",insertmessage);
+	const dbmessages = messagedb.collection<Message>('messages');
+      dbmessages.drop();
+      const insertmessage=testmessage as Message;
+      const insertmessage2=testmessage2 as Message;
+      console.log("Message:",insertmessage);console.log("Message2:",insertmessage2);
       (async function():Promise<any>{
 	 
- const insertResult = await messages.insertOne(insertmessage);
-	  console.log(insertResult);})();
+	  const insertResult1 = await dbmessages.insertMany([insertmessage,insertmessage2]);	  
+      })();
+
+      
 /**
  * Serve static files from /browser
  */
@@ -295,14 +306,11 @@ res.status(200).json({code:"2"});
 	 
 	    const messagename=req.params.id;
 	    const messageoptions=req.query;
-	    console.log(messagename);
 	    try{
-
-
-		const message = await messages.findOne({ name: messagename } as Filter<Message>) as WithId<Message> | null;
-
-		console.log(message);
-		res.status(200).json(message as Message);
+		const allmessages = await dbmessages.find({ name: messagename }).toArray();
+		let resjson={resmessages:allmessages};
+		console.log(resjson);
+		res.status(200).json(resjson);
 	    } catch(error){next(error) }
 	});
 

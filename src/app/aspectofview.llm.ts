@@ -11,7 +11,8 @@ export class Aspectofview {
     private _layoutpageheight:number=600;
     private _layoutpagewidth:number=1100;
     private _layoutpagecapacity:number=1;
-    private _layoutpagegroupquote:number=5;
+    private _layoutpagegroupquote:number=3;
+    private _acturallayoutpages:number=0;
     constructor(){}
     public get LAYOUTPAGEGROUPQUOTE() {
     return this._layoutpagegroupquote;
@@ -23,6 +24,16 @@ export class Aspectofview {
 	this._layoutpagegroupquote = theLAYOUTPAGEGROUPQUOTE;
 	}
 
+       public get acturallayoutpages() {
+    return this._acturallayoutpages;
+    }
+        public set acturallayoutpages(theacturallayoutpages: number) {
+	if (theacturallayoutpages <= 0 || theacturallayoutpages >= this._layoutpagegroupquote) {
+	    throw new Error('The layoutpagegroupquote is invalid');
+	}
+	this._acturallayoutpages = theacturallayoutpages;
+	}
+    
     
     public get LAYOUTPAGEWIDTH() {
     return this._layoutpagewidth;

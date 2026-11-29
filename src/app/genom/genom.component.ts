@@ -47,12 +47,19 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	   thisrenderer.setAttribute(messageabouthtmlnode,item[0],item[1]);
 
 	});
-	this.message.about.styles.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion
-	    thisrenderer.setStyle(messageabouthtmlnode,item[0],item[1],RendererStyleFlags2.DashCase);
+	this.message.about.styles?.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion
+	    
+	    thisrenderer.setStyle(messageabouthtmlnode,item[0]?item[0]:"background-color",item[1]?item[1]:"green",RendererStyleFlags2.DashCase);
 
 	});
-	
-	
+	if(this.message.about.content){
+	const animationnode=this.renderer.createElement(this.message.about.content.html.element);
+	this.message.about.content.html.attributes.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion
+	   thisrenderer.setAttribute(animationnode,item[0],item[1]);
+
+	});
+	this.renderer.appendChild(messageabouthtmlnode,animationnode);
+	}
 	this.renderer.appendChild(this.svgcomponentref.location.nativeElement.firstChild,messageabouthtmlnode);
 
 

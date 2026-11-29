@@ -157,7 +157,7 @@ export class LayoutdirectorComponent {
 
 
     hideorshowlogics(thiscomponent:LayoutdirectorComponent):void{
-	    if(window.pageYOffset <= thiscomponent.aview.LAYOUTPAGEHEIGHT*(thiscomponent.aview.LAYOUTPAGEGROUPQUOTE-1)) {thiscomponent.isnotlastpage=true;}else {thiscomponent.isnotlastpage=false;}
+	if(window.pageYOffset <= thiscomponent.aview.LAYOUTPAGEHEIGHT*(thiscomponent.aview.acturallayoutpages-1)) {thiscomponent.isnotlastpage=true;}else {thiscomponent.isnotlastpage=false;}
 	if(window.pageYOffset >= thiscomponent.aview.LAYOUTPAGEHEIGHT){ thiscomponent.isnotfirstpage=true;}
 	else {thiscomponent.isnotfirstpage=false;}}
  
