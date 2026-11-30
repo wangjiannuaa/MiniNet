@@ -63,8 +63,6 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	    this.renderer.setAttribute(this.svgcomponentref.location.nativeElement.firstChild,"class","smilsvg");
 	}
 	this.renderer.appendChild(this.svgcomponentref.location.nativeElement.firstChild,messageabouthtmlnode);
-
-
     }
     OffGenom(){//runtime container invokepoint in mininet role
 	//vs microsoft dipatcher net macro, here is concise
@@ -72,10 +70,27 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	//	this.svgcomponentref.setInput('innerHTML',);
 
     }
-    PlayGenom(){
+    PlaySmilGenom(){
 	this.host.nativeElement.querySelector('.smilsvg').unpauseAnimations();
 	//this.svgcomponentref.location.nativeElement.querySelector('svg').unpauseAnimations();
     }
-    PauseGenom(){}
+    PlayGenom(){
+	if(this.message.about.cssacontent){
+	    const animationtextnode=this.renderer.createText(this.message.about.cssacontent);
+	    const animationnode=this.renderer.createElement('style');
+	    this.renderer.appendChild(animationnode, animationtextnode);
+	    
+	    this.renderer.insertBefore(this.svgcomponentref.location.nativeElement.querySelector('svg'),
+				       animationnode,
+				       this.svgcomponentref.location.nativeElement.querySelector('svg').firstChild);
+	   // this.svgcomponentref.location.nativeElement.querySelector('svg').forceRedraw();
+	}
+    }
+    PauseGenom(){
+	this.renderer.removeChild(this.svgcomponentref.location.nativeElement.querySelector('svg'),
+				  this.svgcomponentref.location.nativeElement.querySelector('svg').querySelector('style')
+				  ,true,true);
+
+    }
     submit(){window.alert("sub");}
 }
