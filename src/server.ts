@@ -212,8 +212,8 @@ const id2=new ObjectId();
 const uidfrom2=new ObjectId();
 const uidto2=new ObjectId();
 
-
-const about2=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"r"],['from',"20"],['to',"50"],['dur',"5s"],['begin',"3s"]]}}},styles:[['animation',"grow-and-color 10s ease-in-out forwards"],['fill',"blue"]]});
+const about3=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"r"],['from',"20"],['to',"50"],['dur',"5s"],['begin',"3s"]]}}},styles:[['animation',"grow-and-color 10s ease-in-out forwards"],['fill',"blue"]]});
+const about2=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"r"],['from',"20"],['to',"50"],['dur',"5s"],['begin',"3s"]]}}},styles:[['fill',"blue"]]});
 							
 const testmessage2=new MessageRecord(id2,EABI.genom,"sophomore","",uidfrom2,uidto2,about2);
 

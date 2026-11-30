@@ -28,7 +28,7 @@ export class Aspectofview {
     return this._acturallayoutpages;
     }
         public set acturallayoutpages(theacturallayoutpages: number) {
-	if (theacturallayoutpages <= 0 || theacturallayoutpages >= this._layoutpagegroupquote) {
+	if (theacturallayoutpages < 0 || theacturallayoutpages > this._layoutpagegroupquote) {
 	    throw new Error('The layoutpagegroupquote is invalid');
 	}
 	this._acturallayoutpages = theacturallayoutpages;

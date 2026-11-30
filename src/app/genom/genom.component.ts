@@ -14,6 +14,7 @@ width:var(--genomwidth)} .genom::before{content:"🧬"}`],
 })
 export class GenomComponent {//embeded genom 规律驱动的repository
     public aview = inject(Aspectofview);
+    private host=inject(ElementRef<HTMLElement>);
    @Input() message!:any;
     genomheight:number;
     genomwidth:number;
@@ -58,7 +59,8 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	   thisrenderer.setAttribute(animationnode,item[0],item[1]);
 
 	});
-	this.renderer.appendChild(messageabouthtmlnode,animationnode);
+	    this.renderer.appendChild(messageabouthtmlnode,animationnode);
+	    this.renderer.setAttribute(this.svgcomponentref.location.nativeElement.firstChild,"class","smilsvg");
 	}
 	this.renderer.appendChild(this.svgcomponentref.location.nativeElement.firstChild,messageabouthtmlnode);
 
@@ -70,7 +72,10 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	//	this.svgcomponentref.setInput('innerHTML',);
 
     }
-    PlayGenom(){}
+    PlayGenom(){
+	this.host.nativeElement.querySelector('.smilsvg').unpauseAnimations();
+	//this.svgcomponentref.location.nativeElement.querySelector('svg').unpauseAnimations();
+    }
     PauseGenom(){}
     submit(){window.alert("sub");}
 }
