@@ -212,8 +212,8 @@ const id2=new ObjectId();
 const uidfrom2=new ObjectId();
 const uidto2=new ObjectId();
 
-const about3=JSON.stringify({html:{element:'circle',attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]]},styles:[['stroke', "black"]]});
-			    const about2=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],content:{html:{element:'animate',attributes:[['attributeName',"cx"],['from',"50"],['to',"150"],['dur',"5s"],['begin',"3s"]]}}},styles:[[]]});
+
+const about2=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"r"],['from',"20"],['to',"50"],['dur',"5s"],['begin',"3s"]]}}},styles:[['animation',"grow-and-color 10s ease-in-out forwards"],['fill',"blue"]]});
 							
 const testmessage2=new MessageRecord(id2,EABI.genom,"sophomore","",uidfrom2,uidto2,about2);
 

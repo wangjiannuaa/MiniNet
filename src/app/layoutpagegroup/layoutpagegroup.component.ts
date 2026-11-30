@@ -18,7 +18,7 @@ export class LayoutpagegroupComponent {
      public aview = inject(Aspectofview);
     @Input() layoutpagegroup!:any;
     ngAfterContentChecked():void{
-	this.aview.acturallayoutpages=this.layoutpagegroup.length;
+	this.aview.acturallayoutpages=this.layoutpagegroup?.length | 0;
     }
     
 }
