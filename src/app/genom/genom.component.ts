@@ -117,5 +117,9 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	 	 this.notplaying=true;
 	}
     }
-    submit(){window.alert("sub");}
+    submit(){
+	window.alert("sub");
+
+	
+	    }
 }

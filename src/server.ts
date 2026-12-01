@@ -298,9 +298,9 @@ res.status(200).json({code:"2"});
 		res.status(200).json(await blockchainservice.getStatus());
 	    } catch(error){next(error) }
 });
-	app.get('/abi/message/:id',async (req, res,next) => {
+	app.get('/abi/message/:name',async (req, res,next) => {
 	 
-	    const messagename=req.params.id;
+	    const messagename=req.params.name;
 	    const messageoptions=req.query;
 	    try{
 		const allmessages = await dbmessages.find({ name: messagename }).toArray();
@@ -309,7 +309,16 @@ res.status(200).json({code:"2"});
 		res.status(200).json(resjson);
 	    } catch(error){next(error) }
 	});
-
+	app.post('/abi/message/:id',async (req, res,next) => {
+	 
+	    const messageid= new ObjectId(req.params.id);
+	    const messageconcern=req.body;
+	    try{
+		const result =await dbmessages.updateOne({ _id: messageid} as Filter<Message>,{$set: {messagebody:{concern:messageconcern}}})as UpdateFilter<Message>;
+		console.log(result); 
+		res.status(200);
+	    } catch(error){next(error) }
+	});
 	
 	app.get('/basi/stream/:start', async(req, res,next) => {
 	    try{
