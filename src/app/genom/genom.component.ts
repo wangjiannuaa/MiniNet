@@ -21,8 +21,9 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 
     @ViewChild('pcChild6',{read:ViewContainerRef}) containerref!:ViewContainerRef;
     svgcomponentref!:ComponentRef<SVGComponent>;
-
-    
+    private notplaying:boolean=true;
+    private notopen:boolean=true;
+    private svgNS:string="http://www.w3.org/2000/svg";
     constructor(private renderer: Renderer2){
 	this.genomheight=Math.floor(this.aview.LAYOUTPAGEHEIGHT/this.aview.LAYOUTPAGECAPACITY);
         this.genomwidth=this.aview.LAYOUTPAGEWIDTH;
@@ -33,48 +34,52 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 
     OnGenom(){//runtime container invokepoint in mininet role
 	//vs microsoft dipatcher net macro, here is concise
+	if(this.notopen){//可以通过一个类似redux的允许directive机，因为手动不是directive机加工，会歪歪扭扭。
 	this.svgcomponentref=this.containerref.createComponent(SVGComponent);
 	const messageleveltext=this.renderer.createText(this.message.messagelevel);
 	const messagelevelnode=this.renderer.createElement('h2');
 	this.renderer.appendChild(messagelevelnode,messageleveltext);
-	
 	this.renderer.appendChild(this.svgcomponentref.location.nativeElement,messagelevelnode);
 	let svgNS="http://www.w3.org/2000/svg";
-	const messageabouthtmlnode=this.renderer.createElement(this.message.about.html.element,svgNS);
-	
-
+	const messageabouthtmlnode=this.renderer.createElement(this.message.about.html.element,this.svgNS);
 	let thisrenderer = this.renderer;
 	this.message.about.html.attributes.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion
 	   thisrenderer.setAttribute(messageabouthtmlnode,item[0],item[1]);
 
 	});
-	this.message.about.styles?.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion
-	    
+	this.message.about.styles?.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion	    
 	    thisrenderer.setStyle(messageabouthtmlnode,item[0]?item[0]:"fill",item[1]?item[1]:"blue",RendererStyleFlags2.DashCase);
-
 	});
-
-	this.renderer.appendChild(this.svgcomponentref.location.nativeElement.firstChild,messageabouthtmlnode);
+	    this.renderer.appendChild(this.svgcomponentref.location.nativeElement.firstChild,messageabouthtmlnode);
+	    this.notopen=false;
+	    this.notplaying=true;
+	}
     }
     OffGenom(){//runtime container invokepoint in mininet role
 	//vs microsoft dipatcher net macro, here is concise
-	this.svgcomponentref?.destroy();
+	if(!this.notopen){
+	    this.svgcomponentref?.destroy();
 	//	this.svgcomponentref.setInput('innerHTML',);
+	    this.notopen=true;
+	    this.notplaying=true;//ghost问题也是必须：它没在却还在活动
+	}
 
     }
     PlaySmilGenom(){
 
 
 	
-	if(this.message.about.html.smilcontent){
+	if(!this.notopen && this.notplaying && this.message.about.html.smilcontent){
 	    let thisrenderer=this.renderer;
-	const animationnode=this.renderer.createElement(this.message.about.html.smilcontent.html.element);
+	    const animationnode=this.renderer.createElement(this.message.about.html.smilcontent.html.element,this.svgNS);
 	this.message.about.html.smilcontent.html.attributes.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion
 	   thisrenderer.setAttribute(animationnode,item[0],item[1]);
 
 	});
 	    this.renderer.appendChild(this.svgcomponentref.location.nativeElement.firstChild.firstChild,animationnode);
 	    this.renderer.setAttribute(this.svgcomponentref.location.nativeElement.firstChild,"class","smilsvg");
+
+	    this.notplaying =false;
 	}
 
 	
@@ -83,28 +88,34 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	// this.svgcomponentref.location.nativeElement.querySelector('svg').forceRedraw();
     }
     PauseSmilGenom(){
-	this.renderer.removeChild(this.svgcomponentref.location.nativeElement.querySelector('svg'),
+
+	if(!this.notopen && !this.notplaying)
+	{this.renderer.removeChild(this.svgcomponentref.location.nativeElement.querySelector('svg'),
 				  this.svgcomponentref.location.nativeElement.querySelector('svg').querySelector('animate')
-				  ,true,true);
+				   ,true,true);
+	 this.notplaying=true;
+	}
     }
     
     PlayGenom(){
-	if(this.message.about.cssacontent){
+	if(!this.notopen && this.notplaying && this.message.about.cssacontent){
 	    const animationtextnode=this.renderer.createText(this.message.about.cssacontent);
-	    const animationnode=this.renderer.createElement('style');
+	    const animationnode=this.renderer.createElement('style',this.svgNS);
 	    this.renderer.appendChild(animationnode, animationtextnode);
 	    
 	    this.renderer.insertBefore(this.svgcomponentref.location.nativeElement.querySelector('svg'),
 				       animationnode,
 				       this.svgcomponentref.location.nativeElement.querySelector('svg').firstChild);
-	   
+	   	 this.notplaying=false;
 	}
     }
     PauseGenom(){
-	this.renderer.removeChild(this.svgcomponentref.location.nativeElement.querySelector('svg'),
+	if(!this.notopen && !this.notplaying)
+	{this.renderer.removeChild(this.svgcomponentref.location.nativeElement.querySelector('svg'),
 				  this.svgcomponentref.location.nativeElement.querySelector('svg').querySelector('style')
-				  ,true,true);
-
+				   ,true,true);
+	 	 this.notplaying=true;
+	}
     }
     submit(){window.alert("sub");}
 }
