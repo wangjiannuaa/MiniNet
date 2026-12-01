@@ -53,15 +53,7 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	    thisrenderer.setStyle(messageabouthtmlnode,item[0]?item[0]:"fill",item[1]?item[1]:"blue",RendererStyleFlags2.DashCase);
 
 	});
-	if(this.message.about.html.smilcontent){
-	const animationnode=this.renderer.createElement(this.message.about.html.smilcontent.html.element);
-	this.message.about.html.smilcontent.html.attributes.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion
-	   thisrenderer.setAttribute(animationnode,item[0],item[1]);
 
-	});
-	    this.renderer.appendChild(messageabouthtmlnode,animationnode);
-	    this.renderer.setAttribute(this.svgcomponentref.location.nativeElement.firstChild,"class","smilsvg");
-	}
 	this.renderer.appendChild(this.svgcomponentref.location.nativeElement.firstChild,messageabouthtmlnode);
     }
     OffGenom(){//runtime container invokepoint in mininet role
@@ -71,9 +63,31 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 
     }
     PlaySmilGenom(){
-	this.host.nativeElement.querySelector('.smilsvg').unpauseAnimations();
+
+
+	
+	if(this.message.about.html.smilcontent){
+	    let thisrenderer=this.renderer;
+	const animationnode=this.renderer.createElement(this.message.about.html.smilcontent.html.element);
+	this.message.about.html.smilcontent.html.attributes.forEach(function(item:[string,string],index:number){//bigendian also called controlling inversion
+	   thisrenderer.setAttribute(animationnode,item[0],item[1]);
+
+	});
+	    this.renderer.appendChild(this.svgcomponentref.location.nativeElement.firstChild.firstChild,animationnode);
+	    this.renderer.setAttribute(this.svgcomponentref.location.nativeElement.firstChild,"class","smilsvg");
+	}
+
+	
+//	this.host.nativeElement.querySelector('.smilsvg').unpauseAnimations();
 	//this.svgcomponentref.location.nativeElement.querySelector('svg').unpauseAnimations();
+	// this.svgcomponentref.location.nativeElement.querySelector('svg').forceRedraw();
     }
+    PauseSmilGenom(){
+	this.renderer.removeChild(this.svgcomponentref.location.nativeElement.querySelector('svg'),
+				  this.svgcomponentref.location.nativeElement.querySelector('svg').querySelector('animate')
+				  ,true,true);
+    }
+    
     PlayGenom(){
 	if(this.message.about.cssacontent){
 	    const animationtextnode=this.renderer.createText(this.message.about.cssacontent);
@@ -83,7 +97,7 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	    this.renderer.insertBefore(this.svgcomponentref.location.nativeElement.querySelector('svg'),
 				       animationnode,
 				       this.svgcomponentref.location.nativeElement.querySelector('svg').firstChild);
-	   // this.svgcomponentref.location.nativeElement.querySelector('svg').forceRedraw();
+	   
 	}
     }
     PauseGenom(){

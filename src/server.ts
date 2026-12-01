@@ -1,3 +1,4 @@
+//animationsite xxx坊 management（必要参数和过程之交流讨论）
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
@@ -16,13 +17,6 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 const blockchainservice= new BlockchainService();
 const browserDistFolder = join(import.meta.dirname, '../browser');//both for managerment and react
-
- const enum artingcommand {
-    startup,
-    endup,
-    tuneup,
-    tunedown
- }
 
 interface selftestonlaunch {
   selftest():string;
@@ -206,16 +200,18 @@ class MessageRecord implements TableHead,TableTail,Message
 				   const uidfrom=new ObjectId();
 const uidto=new ObjectId();
 const about=JSON.stringify({html:{element:'rect',attributes:[['x',"10"],['height',"180"],['y',"10"],['width',"180"],['id',"MyRect"],['class',"rect"]]},styles:[['stroke', "black"],['fill',"blue"],['paint-order',"stroke"],['animation',"grow-and-color 10s ease-in-out forwards"]],cssacontent:'@keyframes grow-and-color{from {transform:scale(0.2);background-color:#4285f4;}to {transform:scale(1);background-color: #f44336;}}'});
-const testmessage=new MessageRecord(id,EABI.genom,"freshman","",uidfrom,uidto,about);
+const testmessage=new MessageRecord(id,EABI.genom,"css","",uidfrom,uidto,about);
 
 const id2=new ObjectId();
 const uidfrom2=new ObjectId();
 const uidto2=new ObjectId();
 
-const about3=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"r"],['from',"20"],['to',"50"],['dur',"5s"],['begin',"3s"]]}}},styles:[['animation',"grow-and-color 10s ease-in-out forwards"],['fill',"blue"]]});
-const about2=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"r"],['from',"20"],['to',"50"],['dur',"5s"],['begin',"3s"]]}}},styles:[['fill',"blue"],['animation',"grow-and-color 10s ease-in-out forwards"]],cssacontent:'@keyframes grow-and-color{from {transform:scale(0.2);background-color:#4285f4;}to {transform:scale(1);background-color: #f44336;}}'});
+const about2=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"cx"],['from',"50"],['to',"100"],['dur',"5s"],['repeatCount',"indefinite"]]}}},styles:[['fill',"blue"]]});
+
+
+const about3=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"cx"],['attributeType',"auto"],['from',"50"],['to',"150"],['dur',"5s"],['repeatCount',"indefinite"]]}}},styles:[['fill',"blue"],['animation',"grow-and-color 10s ease-in-out forwards"]],cssacontent:'@keyframes grow-and-color{from {transform:scale(0.2);background-color:#4285f4;}to {transform:scale(1);background-color: #f44336;}}'});
 							
-const testmessage2=new MessageRecord(id2,EABI.genom,"sophomore","",uidfrom2,uidto2,about2);
+const testmessage2=new MessageRecord(id2,EABI.genom,"smil","",uidfrom2,uidto2,about2);
 
 
 //reshuffling starting point

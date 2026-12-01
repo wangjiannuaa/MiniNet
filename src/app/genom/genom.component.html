@@ -9,11 +9,29 @@
       submit</text>
   </g>
 </svg>
+<svg class="somesvg" width="300" height="100">
+  <title>Attribute Animation with SMIL</title>
+  <circle cx="0" cy="50" r="15" fill="blue" stroke="black" stroke-width="1">
+    <animate
+      attributeName="cx"
+      from="0"
+      to="500"
+      dur="5s"
+      repeatCount="indefinite" />
+  </circle>
+</svg>
 
   <ng-container #pcChild6>
   </ng-container>
+  @if(message.messagelevel == "css"){
   <button matButton="filled" (click)="OnGenom()">Open</button>
   <button matButton="filled" (click)="OffGenom()">Close</button>
-  <button matButton="filled" (click)="PlayGenom()">Play</button>
-  <button matButton="filled" (click)="PauseGenom()">Pause</button>
+  <button matButton="filled" (click)="PlayGenom()">PlayCss</button>
+  <button matButton="filled" (click)="PauseGenom()">PauseCss</button>}
+  @if(message.messagelevel == "smil"){
+  <button matButton="filled" (click)="OnGenom()">Open</button>
+  <button matButton="filled" (click)="OffGenom()">Close</button>
+  <button matButton="filled" (click)="PlaySmilGenom()">PlaySmil</button>
+  <button matButton="filled" (click)="PauseSmilGenom()">PauseSmil</button>
+  }
 </div>

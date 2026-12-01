@@ -1,3 +1,4 @@
+//SVG compose  made for REACT, reencapsulation ,manufacturing support
 interface BlockHead {
     selectdate():void;
     selectspace():void;
