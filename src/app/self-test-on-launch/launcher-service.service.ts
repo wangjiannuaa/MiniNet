@@ -5,10 +5,10 @@ import { HttpClient,HttpHeaders} from '@angular/common/http';
   providedIn: 'root',
 })
 export class LauncherService {
-    constructor(private httpprotocol:HttpClient){}
+    constructor(private http:HttpClient){}
   observeLauncherTest():Observable<any>{
 
-	let observableany = this.httpprotocol.get<any>(
+	let observableany = this.http.get<any>(
 	    '/api/selftest/syntax');
 
 

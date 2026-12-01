@@ -42,6 +42,7 @@ import { LayoutpagecubeComponent } from './layoutpagecube/layoutpagecube.compone
 import { IssueComponent } from './issue/issue.component';
 import { SVGComponent } from './svg/svg.component';
 
+
 @NgModule({
   declarations: [
     App,

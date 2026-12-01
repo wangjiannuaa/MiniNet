@@ -1,6 +1,8 @@
 import { Component,Input,inject,ComponentRef,ViewContainerRef,ViewChild,ElementRef,Renderer2,RendererStyleFlags2 } from '@angular/core';
 import { Aspectofview } from '../aspectofview.llm';
 import { SVGComponent } from '../svg/svg.component';
+//import { HttpClient,HttpHeaders } from '@angular/common/http';
+import { MessageHub } from '../MessageHub/message-hub.service';
 
 @Component({
   selector: 'bw-genom',
@@ -12,6 +14,8 @@ width:var(--genomwidth)} .genom::before{content:"🧬"}`],
   styleUrl: './genom.component.scss',
   templateUrl: './genom.component.html',
 })
+
+
 export class GenomComponent {//embeded genom 规律驱动的repository
     public aview = inject(Aspectofview);
     private host=inject(ElementRef<HTMLElement>);
@@ -24,14 +28,13 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     private notplaying:boolean=true;
     private notopen:boolean=true;
     private svgNS:string="http://www.w3.org/2000/svg";
-    constructor(private renderer: Renderer2){
+    constructor(private messagehub:MessageHub,private renderer: Renderer2){
 	this.genomheight=Math.floor(this.aview.LAYOUTPAGEHEIGHT/this.aview.LAYOUTPAGECAPACITY);
         this.genomwidth=this.aview.LAYOUTPAGEWIDTH;
     }
  
     get genomht(){return this.genomheight.toString()+"px"; }
     get genomwh(){return this.genomwidth.toString()+"px";}
-
     OnGenom(){//runtime container invokepoint in mininet role
 	//vs microsoft dipatcher net macro, here is concise
 	if(this.notopen){//可以通过一个类似redux的允许directive机，因为手动不是directive机加工，会歪歪扭扭。
@@ -117,9 +120,12 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	 	 this.notplaying=true;
 	}
     }
-    submit(){
-	window.alert("sub");
+    submitcomments():void{
 
+	let comments ={star:5};
+//	const httpHeaders = new HttpHeaders({'Content-Type':'application/json'});
+
+        this.messagehub.postMessage(`/abi/message/${this.message.message}`,comments).subscribe((response:any)=>{console.log("Response:",response)});
 	
 	    }
 }

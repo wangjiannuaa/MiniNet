@@ -243,7 +243,7 @@ class MotherBoard implements plugin,addon,devicedriver{
   client.connect();
 
   const messagedb = client.db('messagedb');
-	const dbmessages = messagedb.collection<Message>('messages');
+      const dbmessages = messagedb.collection<Message>('messages');
       dbmessages.drop();
       const insertmessage=testmessage as Message;
       const insertmessage2=testmessage2 as Message;
@@ -257,39 +257,42 @@ class MotherBoard implements plugin,addon,devicedriver{
 /**
  * Serve static files from /browser
  */
-app.use(
-  express.static(browserDistFolder, {
-    maxAge: '1y',
-    index: false,
-    redirect: false,
-  }),
-);
+      app.use(
+	  express.static(browserDistFolder, {
+	      maxAge: '1y',
+	      index: false,
+	      redirect: false,
+	  }),
+      );
 
-/**
+      app.use(express.json());
+	/**
  * Handle all other requests by rendering the Angular application.
  */
-app.use((req, res, next) => {
-  angularApp
-    .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    ).catch(next);
-});
+      app.use((req, res, next) => {
+	  angularApp
+	      .handle(req)
+	      .then((response) =>
+		  response ? writeResponseToNodeResponse(response, res) : next(),
+		   ).catch(next);
+      });
+	
+      
 
-    app.get('/api/selftest/:syntax', (req, res) => {
+      app.get('/api/selftest/:syntax', (req, res) => {
    
       res.status(200).json({selftest:[{position:1,name:"motherboard",status:instance.selftest()}]});
-    });
-    app.get('/api/manager/:messagehistory', (req, res) => {
+      });
+      app.get('/api/manager/:messagehistory', (req, res) => {
 
 	res.status(200).json({messagehistory:[{position:1,name:"w",phase:"genom",status:"dev"},
 					      {position:2,name:"e",phase:"cart",status:"2020"}]});
-    });
+      });
       
-app.get('/api/repl/:syntax', (req, res) => {
-    // Handle API request
-res.status(200).json({code:"2"});
-});
+      app.get('/api/repl/:syntax', (req, res) => {
+	  // Handle API request
+	  res.status(200).json({code:"2"});
+      });
 
 	app.get('/api/blockchain/:status', async(req,res,next) => {
 	    // Handle API request
@@ -297,7 +300,7 @@ res.status(200).json({code:"2"});
 	    try{
 		res.status(200).json(await blockchainservice.getStatus());
 	    } catch(error){next(error) }
-});
+	});
 	app.get('/abi/message/:name',async (req, res,next) => {
 	 
 	    const messagename=req.params.name;
@@ -309,30 +312,30 @@ res.status(200).json({code:"2"});
 		res.status(200).json(resjson);
 	    } catch(error){next(error) }
 	});
-	app.post('/abi/message/:id',async (req, res,next) => {
+      
+	app.patch('/abi/message/:id',async (req, res,next) => {
 	 
 	    const messageid= new ObjectId(req.params.id);
-	    const messageconcern=req.body;
-	    try{
+	    const messageconcern=JSON.parse(req.body);
+	    try{console.log("concern:",req.params); console.log("concern:",req.body); 
 		const result =await dbmessages.updateOne({ _id: messageid} as Filter<Message>,{$set: {messagebody:{concern:messageconcern}}})as UpdateFilter<Message>;
 		console.log(result); 
-		res.status(200);
+		res.status(200).json({insertedId:result['insertedId']});
 	    } catch(error){next(error) }
 	});
-	
-	app.get('/basi/stream/:start', async(req, res,next) => {
+
+	app.get('/absi/stream/:start', async(req, res,next) => {
 	    try{
 		res.status(200).json(await blockchainservice.startStream());
 	    } catch(error){next(error)}
 	});
-	app.get('/basi/stream/:end', async(req, res,next) => {
+	app.get('/absi/stream/:end', async(req, res,next) => {
 	    try{
 		res.status(200).json(await blockchainservice.endStream());
 	    } catch(error){next(error)}
 	});
 
 
-	
 
 	/**
 	 * Start the server if this module is the main entry point, or it is ran via PM2.

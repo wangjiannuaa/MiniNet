@@ -6,6 +6,9 @@ ng new wingtrie --file-name-style-guide=2016 --prefix=bw --routing=true --ssr=tr
 ng add @angular/material
 ## Development server
 
+ng generate service Message/messageservice --injectable=true
+ng add 
+
 To start a local development server, run:
 
 ```bash

@@ -7,10 +7,10 @@ import { HttpClient,HttpHeaders} from '@angular/common/http';
 })
 export class ProductService {
 
-    constructor(private httpprotocol:HttpClient){}
+    constructor(private http:HttpClient){}
     observeProduct():Observable<Product>{
 
-	let observableprod = this.httpprotocol.get<Product>(
+	let observableprod = this.http.get<Product>(
 	    'api/product/id');
 	//	let product = new Product("fish");
 	
