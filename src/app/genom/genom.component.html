@@ -1,11 +1,11 @@
-<div [class]="genom">
+<div [class]="genom" [id]="message.message">
   <h2>{{message.message}}</h2>
   <svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg" >
-  <g role="button" tabindex="0" aria-label="0" aria-label="" (click)="focus()">
+  <g role="button" tabindex="0" aria-label="0" aria-label="" (click)="focus($event)">
     <rect x="10" y="10"
 	  width="88" height="44"
 	  rx="8" fill="#1976d2"/>
-    <text x="54" y="38" text-anchor="middle" fill="white">
+    <text x="54" y="38" text-anchor="middle" fill="white" >
       submit</text>
   </g>
 </svg>

@@ -25,9 +25,8 @@ export class LayoutpagegroupComponent {
     ngAfterContentChecked():void{
 	this.aview.acturallayoutpages=this.layoutpagegroup?.length | 0;
     }
-    focus():void{
+    focus(e:Event):void{
 	
-	alert("lpgc focus");
 	this.layoutpages.forEach((page:LayoutpageComponent,index:number)=>{//invoke和抓来不同
 	  
 	});

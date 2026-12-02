@@ -39,7 +39,7 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     private notplaying:boolean=true;
     private notopen:boolean=true;
     private svgNS:string="http://www.w3.org/2000/svg";
-    genom:string="genomfocus";
+    genom:string="genom";
  //   @Input() mxwidgetid!:number;
     @Input() layoutpagegrouporder!:number;
     @Input() layoutpageorder!:number;
@@ -137,14 +137,15 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	 	 this.notplaying=true;
 	}
     }
-    focus():void{//虽然tab是bubble之外的问题
+    focus(event: Event):void{//虽然tab是bubble之外的问题
 	//取消上一站的焦点
 //	this.pagegroupcomponent.elRef.nativeElement.querySelectorAll('MxWidget').forEach((item:HTMLElement,index:number)=>{
 	//component相当于author，elRef查阅通信工具,nativeelement相当于paper
 	    
 //	});
-	alert("genom focus：");
+	this.genom="genomfocus";
 
+	
 	//重设本站焦点
 
     }

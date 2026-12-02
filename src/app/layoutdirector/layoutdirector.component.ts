@@ -111,7 +111,7 @@ export class LayoutdirectorComponent {
 	this.layoutpagegroupcomponentref=this.containerref.createComponent(LayoutpagegroupComponent);
 	this.layoutpagegroupcomponentref.setInput('layoutpagegroup',
 						  this.layoutpagecubeed[this.pageIndex()]);
-		    	    	this.layoutpagegroupcomponentref.setInput('thepagegrouporder',
+		    	    	this.layoutpagegroupcomponentref.setInput('layoutpagegrouporder',
 							  this.pageIndex());
 
 	

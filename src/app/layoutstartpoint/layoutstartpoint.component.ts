@@ -17,7 +17,7 @@ export class LayoutstartpointComponent implements OnInit {
     messagehistory!:any;
     messagesearchresult!:any;
     messages:any=[];
-    
+    focusmessagerecord:string="Ex. It makes me feel...";
     ngOnInit() {
 	this.http.get<any>(`/api/manager/messagehistory`).subscribe((res)=> {this.messagehistory=res.messagehistory;});
 	this.http2.get<any>(`/abi/message/genom`).subscribe((res)=> {this.messages=res.resmessages;});
@@ -44,7 +44,17 @@ export class LayoutstartpointComponent implements OnInit {
             let messageresult:any={message:item._id,name:item.name,messagelevel:item.messagelevel,about:JSON.parse(item.about)};
 	    that.messagesearchresult.splice(index,0,messageresult);
 	    console.log(messageresult);
-	});
+	}); }
+    focus(event:Event):void{
+	
+	if(((event.target) as Element).tagName == "text"){
+	    alert((((event.target as Node).parentNode as Node).parentNode as Node).parentNode);
+	    this.focusmessagerecord= "p";
+	}
     }
+    submitcomments(event:Event):void{
+	alert((event.target as HTMLTextAreaElement).value);
+    }
+	
 }
 //-字号在render.createElement的flags中有说明
