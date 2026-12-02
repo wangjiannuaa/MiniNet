@@ -1,5 +1,5 @@
-import {Component, Input,viewChild,inject} from '@angular/core';
-import {MXwidgetComponent } from '../mxwidget/mxwidget.component';
+import {Component, Input,viewChild,inject,viewChildren} from '@angular/core';
+import { MXwidgetComponent } from '../mxwidget/mxwidget.component';
 import { Aspectofview } from '../aspectofview.llm';
 @Component({ 
   selector: 'bw-layoutpage',
@@ -16,7 +16,11 @@ export class LayoutpageComponent {
      @Input() layoutpage!:any;
      public aview = inject(Aspectofview);
      layoutpageheight:number;
-     layoutpagewidth:number;
+    layoutpagewidth:number;
+    @Input() layoutpagegrouporder!:number;
+    @Input() layoutpageorder!:number;
+    mxwidgets=viewChildren(MXwidgetComponent);
+    
     constructor(){
 	this.layoutpageheight=this.aview.LAYOUTPAGEHEIGHT;
         this.layoutpagewidth=this.aview.LAYOUTPAGEWIDTH;}

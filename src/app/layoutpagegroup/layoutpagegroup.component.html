@@ -1,7 +1,7 @@
-<div class="layoutpagegroup">
-  @for (page of layoutpagegroup; track page) {
+<div class="layoutpagegroup" (click)="focus()" >
+  @for (page of layoutpagegroup; track page.id) {
     <div>
-      <bw-layoutpage [layoutpage]=page>
+      <bw-layoutpage [layoutpage]=page [layoutpagegrouporder]= layoutpagegrouporder [layoutpageorder]=page.id >
       </bw-layoutpage >
     </div>
   }

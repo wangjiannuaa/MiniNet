@@ -1,8 +1,8 @@
 import { Component,Input,inject,ComponentRef,ViewContainerRef,ViewChild,ElementRef,Renderer2,RendererStyleFlags2 } from '@angular/core';
 import { Aspectofview } from '../aspectofview.llm';
 import { SVGComponent } from '../svg/svg.component';
-//import { HttpClient,HttpHeaders } from '@angular/common/http';
 import { MessageHub } from '../MessageHub/message-hub.service';
+import { LayoutpagegroupComponent } from '../layoutpagegroup/layoutpagegroup.component';
 
 @Component({
   selector: 'bw-genom',
@@ -11,7 +11,10 @@ import { MessageHub } from '../MessageHub/message-hub.service';
     styles:[`.genom{display: flex;align-items:center;
 height:var(--genomheight);
 width:var(--genomwidth)} .genom::before{content:"🧬"}
-
+.genomfocus{display: flex;align-items:center;
+height:var(--genomheight);
+width:var(--genomwidth)}
+.genomfocus::before{content:"🧬FOCUS"}
 
 `],
   styleUrl: './genom.component.scss',
@@ -28,11 +31,19 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 
     @ViewChild('pcChild6',{read:ViewContainerRef}) containerref!:ViewContainerRef;
     svgcomponentref!:ComponentRef<SVGComponent>;
+    //@ViewChild('pcChild7') pagegroupcomponent!:LayoutpagegroupComponent;
+    
+
+
+    
     private notplaying:boolean=true;
     private notopen:boolean=true;
     private svgNS:string="http://www.w3.org/2000/svg";
-    genom:string="genom";
-
+    genom:string="genomfocus";
+ //   @Input() mxwidgetid!:number;
+    @Input() layoutpagegrouporder!:number;
+    @Input() layoutpageorder!:number;
+    @Input() layoutmessageorder!:number;
     
     constructor(private messagehub:MessageHub,private renderer: Renderer2){
 	this.genomheight=Math.floor(this.aview.LAYOUTPAGEHEIGHT/this.aview.LAYOUTPAGECAPACITY);
@@ -126,12 +137,22 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	 	 this.notplaying=true;
 	}
     }
+    focus():void{//虽然tab是bubble之外的问题
+	//取消上一站的焦点
+//	this.pagegroupcomponent.elRef.nativeElement.querySelectorAll('MxWidget').forEach((item:HTMLElement,index:number)=>{
+	//component相当于author，elRef查阅通信工具,nativeelement相当于paper
+	    
+//	});
+	alert("genom focus：");
+
+	//重设本站焦点
+
+    }
+    
     submitcomments():void{
-
 	let comments={star:'5'};
-
-
-        this.messagehub.postMessage(`/abi/messagehub/${this.message.message}`,comments).subscribe((response:{})=>{console.log("Response:",response)});
+        this.messagehub.postComments(`/abi/messagehub/${this.message.message}`,comments).subscribe((response:{})=>{console.log("Response:",response)});
 	
-	    }
+    }
+    
 }

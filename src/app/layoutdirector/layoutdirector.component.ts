@@ -67,11 +67,15 @@ export class LayoutdirectorComponent {
 	this.layoutpagecubeed =this.pagerize(this.layoutpagecube);
 	this.layoutpagegroupcomponentref.setInput('layoutpagegroup',
 						  this.layoutpagecubeed[this.pageIndex()]);
+	    	    	    	this.layoutpagegroupcomponentref.setInput('thepagegrouporder',
+							  this.pageIndex());
 	}
 
 	if(oldpageindex != this.pageIndex() && oldpagesize == this.pageSize()){
 	    	this.layoutpagegroupcomponentref.setInput('layoutpagegroup',
 							  this.layoutpagecubeed[this.pageIndex()]);
+	    	    	this.layoutpagegroupcomponentref.setInput('thepagegrouporder',
+							  this.pageIndex());
 	}
     }
 
@@ -84,7 +88,7 @@ export class LayoutdirectorComponent {
     constructor(){}
     ngOnInit():void{
 	let thiscomponent=this;
-}
+    }
 
     @HostListener('window:scroll')
     onWindowScroll():void{
@@ -95,6 +99,7 @@ export class LayoutdirectorComponent {
 	this.layoutpagecubeed =this.pagerize(this.layoutpagecube);
 	this.pageSize.set(this.aview.LAYOUTPAGECAPACITY*this.aview.LAYOUTPAGEGROUPQUOTE);
 	this.length.set(this.layoutpagecube.length);
+	this.aview.flowtotalmessageid=this.layoutpagecube.length;
         this.pageIndex.set(0);
 	this.pageSizeOptions.set([1,2,3,4,5]);
     }
@@ -106,6 +111,8 @@ export class LayoutdirectorComponent {
 	this.layoutpagegroupcomponentref=this.containerref.createComponent(LayoutpagegroupComponent);
 	this.layoutpagegroupcomponentref.setInput('layoutpagegroup',
 						  this.layoutpagecubeed[this.pageIndex()]);
+		    	    	this.layoutpagegroupcomponentref.setInput('thepagegrouporder',
+							  this.pageIndex());
 
 	
     }

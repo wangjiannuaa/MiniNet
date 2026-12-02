@@ -1,4 +1,4 @@
-import { Component,Input,AfterContentChecked,inject } from '@angular/core';
+import { Component,Input,AfterContentChecked,inject,ViewChildren } from '@angular/core';
 import { MatGridListModule} from '@angular/material/grid-list';
 import { MatPaginatorModule} from '@angular/material/paginator';
 import { MatInputModule} from '@angular/material/input';
@@ -17,8 +17,19 @@ import { Aspectofview } from '../aspectofview.llm';
 export class LayoutpagegroupComponent {
      public aview = inject(Aspectofview);
     @Input() layoutpagegroup!:any;
+    @Input() layoutpagegrouporder!:number;
+    @Input() layoutpageorder!:number;
+
+    layoutpages=ViewChildren(LayoutpageComponent);
+    
     ngAfterContentChecked():void{
 	this.aview.acturallayoutpages=this.layoutpagegroup?.length | 0;
     }
-    
+    focus():void{
+	
+	alert("lpgc focus");
+	this.layoutpages.forEach((page:LayoutpageComponent,index:number)=>{//invoke和抓来不同
+	  
+	});
+    }
 }

@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class MessageHub {
     private http = inject(HttpClient);
-    postMessage(url: string, message: any):Observable<any>{
+    postComments(url: string, message: any):Observable<any>{
 	const httpHeaders = new HttpHeaders({'Content-Type':'application/json'});
 	return this.http.post<any>(url,message,{headers:httpHeaders,observe:"response",responseType:"json"});
     }

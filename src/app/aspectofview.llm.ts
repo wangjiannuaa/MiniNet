@@ -13,7 +13,12 @@ export class Aspectofview {
     private _layoutpagecapacity:number=1;
     private _layoutpagegroupquote:number=3;
     private _acturallayoutpages:number=0;
-    constructor(){}
+ 
+    public flowtotalmessageid!:number;
+    public flownowmessageid!:number;
+    public flowlastmessageid!:number;
+    
+    constructor(){this.flowtotalmessageid=0;this.flownowmessageid=0;this.flowlastmessageid=0;}
     public get LAYOUTPAGEGROUPQUOTE() {
     return this._layoutpagegroupquote;
     }
@@ -23,7 +28,7 @@ export class Aspectofview {
 	}
 	this._layoutpagegroupquote = theLAYOUTPAGEGROUPQUOTE;
 	}
-
+        
        public get acturallayoutpages() {
     return this._acturallayoutpages;
     }
