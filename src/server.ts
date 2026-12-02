@@ -265,7 +265,7 @@ class MotherBoard implements plugin,addon,devicedriver{
 	  }),
       );
 
-   //   app.use(express.json());
+ 
 	/**
  * Handle all other requests by rendering the Angular application.
  */
@@ -277,7 +277,7 @@ class MotherBoard implements plugin,addon,devicedriver{
 		   ).catch(next);
       });
 	
-      
+      app.use(express.json());
 
       app.get('/api/selftest/:syntax', (req, res) => {
    
@@ -313,12 +313,12 @@ class MotherBoard implements plugin,addon,devicedriver{
 	    } catch(error){next(error) }
 	});
       
-	app.post('/abi/messagehub/:id', (req, res,next) => {
+	app.post('/abi/messagehub/:id', async (req, res, next) => {
 	    console.log("concern params:",req.params);
 	    console.log("concern body:",req.body);
 	    console.log("concern query:",req.query); 
 	    const messageid= new ObjectId(req.params.id);
-	    const messageconcern:any = JSON.parse(req.body);
+	    const messageconcern:any = await req.body;
 
 	    try{
 		const result = dbmessages.updateOne({ _id: messageid} as Filter<Message>,{$set: {messagebody:{concern:{star:messageconcern.star}}}})as UpdateFilter<Message>;

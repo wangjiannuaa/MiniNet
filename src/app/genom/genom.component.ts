@@ -10,7 +10,10 @@ import { MessageHub } from '../MessageHub/message-hub.service';
     host:{'[style.--genomheight]':'genomht','[style.--genomwidth]':'genomwh'},
     styles:[`.genom{display: flex;align-items:center;
 height:var(--genomheight);
-width:var(--genomwidth)} .genom::before{content:"🧬"}`],
+width:var(--genomwidth)} .genom::before{content:"🧬"}
+
+
+`],
   styleUrl: './genom.component.scss',
   templateUrl: './genom.component.html',
 })
@@ -28,6 +31,9 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     private notplaying:boolean=true;
     private notopen:boolean=true;
     private svgNS:string="http://www.w3.org/2000/svg";
+    genom:string="genom";
+
+    
     constructor(private messagehub:MessageHub,private renderer: Renderer2){
 	this.genomheight=Math.floor(this.aview.LAYOUTPAGEHEIGHT/this.aview.LAYOUTPAGECAPACITY);
         this.genomwidth=this.aview.LAYOUTPAGEWIDTH;
@@ -122,7 +128,7 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     }
     submitcomments():void{
 
-	let comments=JSON.stringify({star:'5'});
+	let comments={star:'5'};
 
 
         this.messagehub.postMessage(`/abi/messagehub/${this.message.message}`,comments).subscribe((response:{})=>{console.log("Response:",response)});
