@@ -122,10 +122,10 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     }
     submitcomments():void{
 
-	let comments ={star:5};
-//	const httpHeaders = new HttpHeaders({'Content-Type':'application/json'});
+	let comments=JSON.stringify({star:'5'});
 
-        this.messagehub.postMessage(`/abi/message/${this.message.message}`,comments).subscribe((response:any)=>{console.log("Response:",response)});
+
+        this.messagehub.postMessage(`/abi/messagehub/${this.message.message}`,comments).subscribe((response:{})=>{console.log("Response:",response)});
 	
 	    }
 }

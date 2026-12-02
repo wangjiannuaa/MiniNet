@@ -1,14 +1,14 @@
 import { Injectable,inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MessageHub {
-    private http=inject(HttpClient);
-    postMessage(url:string, message:any):Observable<any>{
-	return this.http.patch<any>(url,message,{observe:"response",responseType:"json"});
+    private http = inject(HttpClient);
+    postMessage(url: string, message: any):Observable<any>{
+	const httpHeaders = new HttpHeaders({'Content-Type':'text/plain'});
+	return this.http.post<any>(url,message,{headers:httpHeaders,observe:"response",responseType:"json"});
     }
-    
 }

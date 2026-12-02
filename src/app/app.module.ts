@@ -41,6 +41,7 @@ import { LedgerComponent } from './ledger/ledger.component';
 import { LayoutpagecubeComponent } from './layoutpagecube/layoutpagecube.component';
 import { IssueComponent } from './issue/issue.component';
 import { SVGComponent } from './svg/svg.component';
+import { HttpClientModule  } from '@angular/common/http';
 
 
 @NgModule({
@@ -88,11 +89,13 @@ import { SVGComponent } from './svg/svg.component';
     MatInputModule,
     MatBadgeModule,
     MatProgressBarModule,
+    HttpClientModule 
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideClientHydration(),
-    provideNativeDateAdapter(),
+      provideNativeDateAdapter(),
+  //    provideHttpClient(),
   ],
   bootstrap: [App],
 })
