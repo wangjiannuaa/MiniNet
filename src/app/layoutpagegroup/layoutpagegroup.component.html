@@ -1,4 +1,4 @@
-<div class="layoutpagegroup" >
+<div class="layoutpagegroup" (click)="focus($event)" >
   @for (page of layoutpagegroup; track page) {
     <div>
       <bw-layoutpage [layoutpage]=page [layoutpagegrouporder]= layoutpagegrouporder [layoutpageorder]=$index >

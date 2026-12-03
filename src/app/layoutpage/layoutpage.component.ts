@@ -1,4 +1,4 @@
-import {Component, Input,viewChild,inject,viewChildren} from '@angular/core';
+import {Component,signal,computed, Input,viewChild,inject,viewChildren} from '@angular/core';
 import { MXwidgetComponent } from '../mxwidget/mxwidget.component';
 import { Aspectofview } from '../aspectofview.llm';
 @Component({ 
@@ -20,11 +20,18 @@ export class LayoutpageComponent {
     @Input() layoutpagegrouporder!:number;
     @Input() layoutpageorder!:number;
     mxwidgets=viewChildren(MXwidgetComponent);
+
     
+    infocusing:boolean=false;
     constructor(){
 	this.layoutpageheight=this.aview.LAYOUTPAGEHEIGHT;
         this.layoutpagewidth=this.aview.LAYOUTPAGEWIDTH;}
-     get layoutpageht(){return this.layoutpageheight.toString()+"px"; }
-     get layoutpagewh(){return this.layoutpagewidth.toString()+"px"; }
-
+    get layoutpageht(){return this.layoutpageheight.toString()+"px"; }
+    get layoutpagewh(){return this.layoutpagewidth.toString()+"px"; }
+    focus(e:Event):void{
+	this.infocusing=true;
+	this.mxwidgets().forEach((mxwidget,index)=>{
+	});
+	
+    }
 }

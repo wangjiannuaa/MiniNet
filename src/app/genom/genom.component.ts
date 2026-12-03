@@ -1,4 +1,4 @@
-import { Component,Input,inject,ComponentRef,ViewContainerRef,ViewChild,ElementRef,Renderer2,RendererStyleFlags2,AfterContentChecked } from '@angular/core';
+import { Component,Input,inject,ComponentRef,ViewContainerRef,ViewChild,ElementRef,Renderer2,RendererStyleFlags2,AfterContentChecked,AfterViewChecked } from '@angular/core';
 import { Aspectofview } from '../aspectofview.llm';
 import { SVGComponent } from '../svg/svg.component';
 import { MessageHub } from '../MessageHub/message-hub.service';
@@ -39,11 +39,16 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     private notplaying:boolean=true;
     private notopen:boolean=true;
     private svgNS:string="http://www.w3.org/2000/svg";
+    
     genom:string="genom";
-    mxwidgetid!:number;
+    mxwidgetid!:number;//different to layoutpagmessageorder
+    infocusing:boolean=false;
+    
     @Input() layoutpagegrouporder!:number;
     @Input() layoutpageorder!:number;
     @Input() layoutmessageorder!:number;
+
+
     
     constructor(private messagehub:MessageHub,private renderer: Renderer2){
 	this.genomheight=Math.floor(this.aview.LAYOUTPAGEHEIGHT/this.aview.LAYOUTPAGECAPACITY);
@@ -143,10 +148,15 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	//component相当于author，elRef查阅通信工具,nativeelement相当于paper
 	    
 //	});
-	this.genom="genomfocus";
+	
 
 	
 	//重设本站焦点
+	this.aview.flownowmessageorder=this.layoutmessageorder;
+	this.aview.flownowpageorder=this.layoutpageorder;
+	this.aview.flownowpagegrouporder=this.layoutpagegrouporder;
+
+	
 
     }
     
@@ -155,8 +165,17 @@ export class GenomComponent {//embeded genom 规律驱动的repository
         this.messagehub.postComments(`/abi/messagehub/${this.message.message}`,comments).subscribe((response:{})=>{console.log("Response:",response)});
 	
     }
+    ngAfterViewChecked():void{
+	if((this.aview.flownowmessageorder == this.layoutmessageorder) && (this.aview.flownowpageorder == this.layoutpageorder) && (this.aview.flownowpagegrouporder == this.layoutpagegrouporder)) {
+	    this.infocusing = true; this.genom = "genomfocus";
+	}else
+	{
+	    this.infocusing = false; this.genom ="genom";
+	}
+    }
     ngAfterContentChecked():void{
 	this.mxwidgetid=this.aview.LAYOUTPAGECAPACITY*this.layoutpageorder+this.layoutmessageorder;
+
     }
     
 }

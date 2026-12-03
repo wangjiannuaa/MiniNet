@@ -14,11 +14,12 @@ export class Aspectofview {
     private _layoutpagegroupquote:number=3;
     private _acturallayoutpages:number=0;
  
-    public flowtotalmessageid!:number;
-    public flownowmessageid!:number;
-    public flowlastmessageid!:number;
+    public flowtotalmessageorder!:number;
+    public flownowmessageorder!:number;
+    public flownowpageorder!:number;
+    public flownowpagegrouporder!:number;
     
-    constructor(){this.flowtotalmessageid=0;this.flownowmessageid=0;this.flowlastmessageid=0;}
+    constructor(){this.flowtotalmessageorder=0;this.flownowmessageorder=0;this.flownowpageorder=0;this.flownowpagegrouporder=0}
     public get LAYOUTPAGEGROUPQUOTE() {
     return this._layoutpagegroupquote;
     }

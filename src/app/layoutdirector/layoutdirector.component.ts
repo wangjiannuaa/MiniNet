@@ -99,7 +99,7 @@ export class LayoutdirectorComponent {
 	this.layoutpagecubeed =this.pagerize(this.layoutpagecube);
 	this.pageSize.set(this.aview.LAYOUTPAGECAPACITY*this.aview.LAYOUTPAGEGROUPQUOTE);
 	this.length.set(this.layoutpagecube.length);
-	this.aview.flowtotalmessageid=this.layoutpagecube.length;
+	this.aview.flowtotalmessageorder=this.layoutpagecube.length;
         this.pageIndex.set(0);
 	this.pageSizeOptions.set([1,2,3,4,5]);
     }

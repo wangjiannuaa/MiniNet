@@ -1,4 +1,4 @@
-<div class="layoutpage">
+<div class="layoutpage"  (click)="focus($event)">
   @for (message of layoutpage; track message) {
     <bw-mxwidget [message]=message [layoutpagegrouporder]=layoutpagegrouporder [layoutpageorder]=layoutpageorder [layoutmessageorder]= $index >
       <a href="/"> back </a>

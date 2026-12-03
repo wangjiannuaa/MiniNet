@@ -51,6 +51,8 @@ export class LayoutstartpointComponent implements OnInit {
 	    this.focusmessagerecord= ((((event.target as Node).parentNode as Node).parentNode as Node).parentNode as HTMLElement).id;
 	}
     }
+    
+    
     submitcomments(event:Event):void{
 	alert((event.target as HTMLTextAreaElement).value);
 	

@@ -1,4 +1,4 @@
-import { Component,Input,AfterContentChecked,inject,ViewChildren } from '@angular/core';
+import { Component,Input,AfterContentChecked,inject,viewChildren } from '@angular/core';
 import { MatGridListModule} from '@angular/material/grid-list';
 import { MatPaginatorModule} from '@angular/material/paginator';
 import { MatInputModule} from '@angular/material/input';
@@ -19,16 +19,16 @@ export class LayoutpagegroupComponent {
     @Input() layoutpagegroup!:any;
     @Input() layoutpagegrouporder!:number;
     @Input() layoutpageorder!:number;
-
-    layoutpages=ViewChildren(LayoutpageComponent);
+    infocusing:boolean=false;
+    layoutpages=viewChildren(LayoutpageComponent);
     
     ngAfterContentChecked():void{
 	this.aview.acturallayoutpages=this.layoutpagegroup?.length | 0;
     }
-    focus(e:Event):void{
+    focus(event:Event):void{
 	
-	this.layoutpages.forEach((page:LayoutpageComponent,index:number)=>{//invoke和抓来不同
-	  
+	this.layoutpages().forEach((page:LayoutpageComponent,index:number)=>{//invoke和抓来不同
+
 	});
     }
 }

@@ -1,4 +1,4 @@
-import { Component,Input,ElementRef,ContentChild,AfterContentInit,viewChild} from '@angular/core';
+import { Component,Input,ElementRef,ContentChild,AfterContentChecked,viewChild,signal,computed} from '@angular/core';
 import { EABI } from '../eabi.message';
 import { GenomComponent  } from '../genom/genom.component';
 import { NeuronComponent } from '../neuron/neuron.component';
@@ -19,15 +19,23 @@ export class MXwidgetComponent {
     gc=viewChild(GenomComponent);
     nc=viewChild(NeuronComponent);
 
-    essentialwidgetmap!:Map<any,any>;
+  //  essentialwidgetmap!:Map<any,any>;
  
-    
+    gcinfocusing=this.gc()?this.gc()!.infocusing:false;
+    ncinfocusing=this.nc()?this.nc()!.infocusing:false;
     constructor(){
-	   this.essentialwidgetmap=new Map([[EABI.genom ,this.gc ],[EABI.neuro ,this.nc ]]);
+	  // this.essentialwidgetmap=new Map([[EABI.genom ,this.gc ],[EABI.neuro ,this.nc ]]);
+    }
+    getfocus():boolean{
+	return this.gcinfocusing || this.ncinfocusing;
+    }
+    setfocus(focusstate:boolean):void{
+
     }
     
-    ngAfterContentInit(){
+    ngAfterContentChecked(){
 	//console.log(this.projectionRef);//widget self-control自控
+
     }
 
 }
