@@ -1,6 +1,6 @@
 <div class="layoutpage">
-  @for (message of layoutpage; track message.id) {
-    <bw-mxwidget [message]=message [layoutpagegrouporder]=layoutpagegrouporder [layoutpageorder]=layoutpageorder [layoutmessageorder]=message.id >
+  @for (message of layoutpage; track message) {
+    <bw-mxwidget [message]=message [layoutpagegrouporder]=layoutpagegrouporder [layoutpageorder]=layoutpageorder [layoutmessageorder]= $index >
       <a href="/"> back </a>
     </bw-mxwidget>
   }

@@ -53,6 +53,7 @@ export class LayoutstartpointComponent implements OnInit {
     }
     submitcomments(event:Event):void{
 	alert((event.target as HTMLTextAreaElement).value);
+	
     }
 	
 }

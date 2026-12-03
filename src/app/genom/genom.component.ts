@@ -1,4 +1,4 @@
-import { Component,Input,inject,ComponentRef,ViewContainerRef,ViewChild,ElementRef,Renderer2,RendererStyleFlags2 } from '@angular/core';
+import { Component,Input,inject,ComponentRef,ViewContainerRef,ViewChild,ElementRef,Renderer2,RendererStyleFlags2,AfterContentChecked } from '@angular/core';
 import { Aspectofview } from '../aspectofview.llm';
 import { SVGComponent } from '../svg/svg.component';
 import { MessageHub } from '../MessageHub/message-hub.service';
@@ -40,7 +40,7 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     private notopen:boolean=true;
     private svgNS:string="http://www.w3.org/2000/svg";
     genom:string="genom";
- //   @Input() mxwidgetid!:number;
+    mxwidgetid!:number;
     @Input() layoutpagegrouporder!:number;
     @Input() layoutpageorder!:number;
     @Input() layoutmessageorder!:number;
@@ -154,6 +154,9 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	let comments={star:'5'};
         this.messagehub.postComments(`/abi/messagehub/${this.message.message}`,comments).subscribe((response:{})=>{console.log("Response:",response)});
 	
+    }
+    ngAfterContentChecked():void{
+	this.mxwidgetid=this.aview.LAYOUTPAGECAPACITY*this.layoutpageorder+this.layoutmessageorder;
     }
     
 }

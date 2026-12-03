@@ -1,7 +1,7 @@
 <div class="layoutpagegroup" >
-  @for (page of layoutpagegroup; track page.id) {
+  @for (page of layoutpagegroup; track page) {
     <div>
-      <bw-layoutpage [layoutpage]=page [layoutpagegrouporder]= layoutpagegrouporder [layoutpageorder]=page.id >
+      <bw-layoutpage [layoutpage]=page [layoutpagegrouporder]= layoutpagegrouporder [layoutpageorder]=$index >
       </bw-layoutpage >
     </div>
   }
