@@ -9,4 +9,8 @@ import { Component } from '@angular/core';
 export class NeuronComponent {
     infocusing:boolean=false;
 
+    setfocus(focusstate:boolean):void{
+	this.infocusing=focusstate;
+    }
+
 }////embeded fragment片段，事件驱动 repository

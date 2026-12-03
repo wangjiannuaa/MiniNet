@@ -30,7 +30,12 @@ export class LayoutpageComponent {
     get layoutpagewh(){return this.layoutpagewidth.toString()+"px"; }
     focus(e:Event):void{
 	this.infocusing=true;
+
+    }
+    checkfocus():void{
 	this.mxwidgets().forEach((mxwidget,index)=>{
+	   
+		mxwidget.checkfocus();
 	});
 	
     }

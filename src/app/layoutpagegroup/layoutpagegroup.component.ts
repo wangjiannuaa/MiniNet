@@ -28,7 +28,7 @@ export class LayoutpagegroupComponent {
     focus(event:Event):void{
 	
 	this.layoutpages().forEach((page:LayoutpageComponent,index:number)=>{//invoke和抓来不同
-
+            page.checkfocus();
 	});
     }
 }

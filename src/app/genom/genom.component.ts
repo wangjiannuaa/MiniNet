@@ -166,16 +166,19 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	
     }
     ngAfterViewChecked():void{
-	if((this.aview.flownowmessageorder == this.layoutmessageorder) && (this.aview.flownowpageorder == this.layoutpageorder) && (this.aview.flownowpagegrouporder == this.layoutpagegrouporder)) {
+
+    }
+    ngAfterContentChecked():void{
+	this.mxwidgetid=this.aview.LAYOUTPAGECAPACITY*this.layoutpageorder+this.layoutmessageorder;
+
+    }
+    setfocus(focusstate:boolean):void{
+	if(focusstate) {
 	    this.infocusing = true; this.genom = "genomfocus";
 	}else
 	{
 	    this.infocusing = false; this.genom ="genom";
 	}
-    }
-    ngAfterContentChecked():void{
-	this.mxwidgetid=this.aview.LAYOUTPAGECAPACITY*this.layoutpageorder+this.layoutmessageorder;
-
     }
     
 }

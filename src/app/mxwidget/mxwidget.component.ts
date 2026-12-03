@@ -1,8 +1,8 @@
-import { Component,Input,ElementRef,ContentChild,AfterContentChecked,viewChild,signal,computed} from '@angular/core';
+import { Component,Input,ElementRef,ContentChild,AfterContentChecked,viewChild,signal,computed,inject} from '@angular/core';
 import { EABI } from '../eabi.message';
 import { GenomComponent  } from '../genom/genom.component';
 import { NeuronComponent } from '../neuron/neuron.component';
-
+import { Aspectofview } from '../aspectofview.llm';
 @Component({
   selector: 'bw-mxwidget',
   standalone: false,
@@ -10,6 +10,7 @@ import { NeuronComponent } from '../neuron/neuron.component';
   templateUrl: './mxwidget.component.html',
 })
 export class MXwidgetComponent {
+        public aview = inject(Aspectofview);
     @ContentChild('projection')projectionRef!:ElementRef;
     essentialabi:EABI=EABI.genom;
     @Input() message!:string;
@@ -21,16 +22,26 @@ export class MXwidgetComponent {
 
   //  essentialwidgetmap!:Map<any,any>;
  
-    gcinfocusing=this.gc()?this.gc()!.infocusing:false;
-    ncinfocusing=this.nc()?this.nc()!.infocusing:false;
+  //  gcinfocusing=this.gc()?this.gc()!.infocusing:false;
+    //  ncinfocusing=this.nc()?this.nc()!.infocusing:false;
+ //   getfocus():boolean{
+//	return this.gcinfocusing || this.ncinfocusing;
+ //   }
+
+
+    
     constructor(){
 	  // this.essentialwidgetmap=new Map([[EABI.genom ,this.gc ],[EABI.neuro ,this.nc ]]);
     }
-    getfocus():boolean{
-	return this.gcinfocusing || this.ncinfocusing;
-    }
-    setfocus(focusstate:boolean):void{
 
+    checkfocus():void{
+	if((this.aview.flownowmessageorder == this.layoutmessageorder) && (this.aview.flownowpageorder == this.layoutpageorder) && (this.aview.flownowpagegrouporder == this.layoutpagegrouporder)){
+	    this.gc()!.setfocus(true);
+	    }
+	else{
+	    this.gc()!.setfocus(false);
+	   
+	}
     }
     
     ngAfterContentChecked(){
