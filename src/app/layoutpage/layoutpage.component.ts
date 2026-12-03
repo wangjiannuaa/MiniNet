@@ -32,10 +32,10 @@ export class LayoutpageComponent {
 	this.infocusing=true;
 
     }
-    checkfocus():void{
-	this.mxwidgets().forEach((mxwidget,index)=>{
+     checkfocus():void{
+	this.mxwidgets().forEach(async (mxwidget,index)=>{
 	   
-		mxwidget.checkfocus();
+	     await mxwidget.checkfocus();
 	});
 	
     }

@@ -1,4 +1,4 @@
-import { Component,Input,inject,ComponentRef,ViewContainerRef,ViewChild,ElementRef,Renderer2,RendererStyleFlags2,AfterContentChecked,AfterViewChecked } from '@angular/core';
+import { Component,Input,inject,ComponentRef,ViewContainerRef,ViewChild,ElementRef,Renderer2,RendererStyleFlags2,AfterContentChecked,AfterViewChecked,OnInit } from '@angular/core';
 import { Aspectofview } from '../aspectofview.llm';
 import { SVGComponent } from '../svg/svg.component';
 import { MessageHub } from '../MessageHub/message-hub.service';
@@ -14,7 +14,7 @@ width:var(--genomwidth)} .genom::before{content:"🧬"}
 .genomfocus{display: flex;align-items:center;
 height:var(--genomheight);
 width:var(--genomwidth)}
-.genomfocus::before{content:"🧬FOCUS"}
+.genomfocus::before{content:"🧬"}
 
 `],
   styleUrl: './genom.component.scss',
@@ -40,19 +40,21 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     private notopen:boolean=true;
     private svgNS:string="http://www.w3.org/2000/svg";
     
-    genom:string="genom";
+    genom!:string;
     mxwidgetid!:number;//different to layoutpagmessageorder
     infocusing:boolean=false;
     
     @Input() layoutpagegrouporder!:number;
     @Input() layoutpageorder!:number;
     @Input() layoutmessageorder!:number;
-
+    focusword!:string;
 
     
     constructor(private messagehub:MessageHub,private renderer: Renderer2){
 	this.genomheight=Math.floor(this.aview.LAYOUTPAGEHEIGHT/this.aview.LAYOUTPAGECAPACITY);
         this.genomwidth=this.aview.LAYOUTPAGEWIDTH;
+	this.genom="genom";
+        this.focusword="";	
     }
  
     get genomht(){return this.genomheight.toString()+"px"; }
@@ -173,12 +175,16 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 
     }
     setfocus(focusstate:boolean):void{
+
 	if(focusstate) {
-	    this.infocusing = true; this.genom = "genomfocus";
+	    this.infocusing = true;  this.focusword ="focus";
 	}else
 	{
-	    this.infocusing = false; this.genom ="genom";
+	    this.infocusing = false; this.focusword  ="";
 	}
+    }
+    ngOnInit():void{
+
     }
     
 }

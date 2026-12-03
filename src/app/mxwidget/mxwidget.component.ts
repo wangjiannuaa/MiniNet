@@ -19,7 +19,7 @@ export class MXwidgetComponent {
     @Input() layoutmessageorder!:number;
     gc=viewChild(GenomComponent);
     nc=viewChild(NeuronComponent);
-
+    
   //  essentialwidgetmap!:Map<any,any>;
  
   //  gcinfocusing=this.gc()?this.gc()!.infocusing:false;
