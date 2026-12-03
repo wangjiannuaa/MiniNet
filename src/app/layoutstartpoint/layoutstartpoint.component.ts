@@ -48,8 +48,7 @@ export class LayoutstartpointComponent implements OnInit {
     focus(event:Event):void{
 	
 	if(((event.target) as Element).tagName == "text"){
-	    alert((((event.target as Node).parentNode as Node).parentNode as Node).parentNode);
-	    this.focusmessagerecord= "p";
+	    this.focusmessagerecord= ((((event.target as Node).parentNode as Node).parentNode as Node).parentNode as HTMLElement).id;
 	}
     }
     submitcomments(event:Event):void{
