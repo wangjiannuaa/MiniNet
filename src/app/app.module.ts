@@ -41,8 +41,8 @@ import { LedgerComponent } from './ledger/ledger.component';
 import { LayoutpagecubeComponent } from './layoutpagecube/layoutpagecube.component';
 import { IssueComponent } from './issue/issue.component';
 import { SVGComponent } from './svg/svg.component';
-import { HttpClientModule  } from '@angular/common/http';
-
+import { HttpClientModule } from '@angular/common/http';
+import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component';
 
 @NgModule({
   declarations: [
@@ -71,6 +71,7 @@ import { HttpClientModule  } from '@angular/common/http';
     LayoutpagecubeComponent,
     IssueComponent,
     SVGComponent,
+    ProximityinfoComponent,
   ],
   imports: [
     BrowserModule,
@@ -89,13 +90,13 @@ import { HttpClientModule  } from '@angular/common/http';
     MatInputModule,
     MatBadgeModule,
     MatProgressBarModule,
-    HttpClientModule 
+    HttpClientModule,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideClientHydration(),
-      provideNativeDateAdapter(),
-  //    provideHttpClient(),
+    provideNativeDateAdapter(),
+    //    provideHttpClient(),
   ],
   bootstrap: [App],
 })

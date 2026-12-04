@@ -1,0 +1,3 @@
+@if(proximityinfo.infocusing){
+<span>{{infocusingword}}</span>}
+@else { <span>{{notfocusingword}}</span>}
