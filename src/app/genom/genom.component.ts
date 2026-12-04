@@ -190,16 +190,16 @@ export class GenomComponent {//embeded genom 规律驱动的repository
     setfocus(focusstate:boolean):void{
 
 	if(focusstate) {
-	    this.infocusing = true;  this.proximitycomponentref.setInput('infocusing',true);
+	    this.infocusing = true;  this.proximitycomponentref.setInput('proximitystate',{infocusing:true});
 	}else
 	{
-	    this.infocusing = false; this.proximitycomponentref.setInput('infocusing',false);
+	    this.infocusing = false; this.proximitycomponentref.setInput('proximitystate',{infocusing:false});
 	}
     }
     ngAfterViewInit():void{
 	this.proximitycomponentref=this.proximitycontainerref.createComponent(ProximityinfoComponent);
-	//	this.proximitycomponentref.setInput('proximitystate',{infocusing:false});
-		this.proximitycomponentref.setInput('infocusing',false);
+		this.proximitycomponentref.setInput('proximitystate',{infocusing:false});
+	//	this.proximitycomponentref.setInput('infocusing',false);
     }
 
     

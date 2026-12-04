@@ -1,5 +1,5 @@
 import { Component,Input } from '@angular/core';
-interface Proximitystate{
+interface ProximityState{
     infocusing:boolean;
 }
 
@@ -12,8 +12,8 @@ interface Proximitystate{
 })
 
 export class ProximityinfoComponent {
-    @Input()     infocusing!:boolean;
-   // @Input() proximitstate!: Proximitystate;
+    @Input()     proximitystate!:ProximityState;
+  
     notfocusingword:string="";
     focusingword:string="focus";
     constructor(){
