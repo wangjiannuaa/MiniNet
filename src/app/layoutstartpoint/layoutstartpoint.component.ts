@@ -1,4 +1,4 @@
-import { Component,OnInit,ViewChild,ViewContainerRef,ComponentRef,AfterContentInit} from '@angular/core';
+import { Component,OnInit,ViewChild,viewChild,ViewContainerRef,ComponentRef,AfterContentInit} from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +13,8 @@ import { LayoutpagecubeComponent } from '../layoutpagecube/layoutpagecube.compon
 })
 
 export class LayoutstartpointComponent implements OnInit {
- 
+
+    layoutpagecubecomponent=viewChild(LayoutpagecubeComponent);
     messagehistory!:any;
     messagesearchresult!:any;
     messages:any=[];
@@ -46,7 +47,6 @@ export class LayoutstartpointComponent implements OnInit {
 	    console.log(messageresult);
 	}); }
     focus(event:Event):void{
-	
 	if(((event.target) as Element).tagName == "text"){
 	    this.focusmessagerecord= ((((event.target as Node).parentNode as Node).parentNode as Node).parentNode as HTMLElement).id;
 	}
@@ -55,7 +55,7 @@ export class LayoutstartpointComponent implements OnInit {
     
     submitcomments(event:Event):void{
 	alert((event.target as HTMLTextAreaElement).value);
-	
+	this.layoutpagecubecomponent()!.transfocus((event.target as HTMLTextAreaElement).value);
     }
 	
 }

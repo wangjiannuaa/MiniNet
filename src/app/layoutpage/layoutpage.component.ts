@@ -28,15 +28,25 @@ export class LayoutpageComponent {
         this.layoutpagewidth=this.aview.LAYOUTPAGEWIDTH;}
     get layoutpageht(){return this.layoutpageheight.toString()+"px"; }
     get layoutpagewh(){return this.layoutpagewidth.toString()+"px"; }
-    focus(e:Event):void{
-	this.infocusing=true;
 
-    }
-     checkfocus():void{
+    checkfocus():void{
+	if(this.aview.flownowpageorder == this.layoutpageorder && this.aview.flownowpagegrouporder == this.layoutpagegrouporder){this.infocusing=true;}else{this.infocusing=false;};
 	this.mxwidgets().forEach(async (mxwidget,index)=>{
-	   
 	     await mxwidget.checkfocus();
-	});
+	});	
+     }
+
+    transfocus(something:any):boolean{
+	if(this.infocusing){
+	    let ret=false;
+	    this.mxwidgets().forEach((mxwidget,index)=>{
+
+		if(mxwidget.transfocus(something))
+		    ret= true;
+	     
+	    });
+	    return ret;
+	}else {return false;}
 	
     }
 }

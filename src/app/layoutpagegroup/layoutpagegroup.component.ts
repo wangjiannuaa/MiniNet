@@ -26,9 +26,18 @@ export class LayoutpagegroupComponent {
 	this.aview.acturallayoutpages=this.layoutpagegroup?.length | 0;
     }
     focus(event:Event):void{
-	
 	this.layoutpages().forEach((page:LayoutpageComponent,index:number)=>{//invoke和抓来不同
             page.checkfocus();
 	});
+    }
+    transfocus(something:any):boolean{
+
+	let ret=false;
+	if(this.infocusing){
+	this.layoutpages().forEach((page:LayoutpageComponent,index:number)=>{
+            if(page.transfocus(something)) ret=true;
+	    else ret=false;
+	});}else {ret=false;}
+	return ret;
     }
 }

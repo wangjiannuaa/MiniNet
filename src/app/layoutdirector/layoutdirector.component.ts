@@ -168,6 +168,9 @@ export class LayoutdirectorComponent {
 	if(window.pageYOffset >= thiscomponent.aview.LAYOUTPAGEHEIGHT){ thiscomponent.isnotfirstpage=true;}
 	else {thiscomponent.isnotfirstpage=false;}}
  
+    transfocus(something:any):boolean{
+	return true;
+    }
     
     
 }

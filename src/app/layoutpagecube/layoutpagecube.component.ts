@@ -1,5 +1,5 @@
-import { Component,Input } from '@angular/core';
-
+import { Component,Input,viewChild } from '@angular/core';
+import { LayoutdirectorComponent } from '../layoutdirector/layoutdirector.component';
 //能量块演播室由一个导播以及演出组组成，但是每次出场只有一个演出组
 //能量块从startpoint=>director，再分配至pagegroups
 
@@ -11,5 +11,11 @@ import { Component,Input } from '@angular/core';
   templateUrl: './layoutpagecube.component.html',
 })
 export class LayoutpagecubeComponent {
-     @Input() layoutpagecube!:any;
+    @Input() layoutpagecube!:any;
+    layoutdirectorcomponent=viewChild(LayoutdirectorComponent);
+    transfocus(something:any):boolean{
+	
+	return this.layoutdirectorcomponent()!.transfocus(something);
+    }
+    
 }

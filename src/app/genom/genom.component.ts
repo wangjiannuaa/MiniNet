@@ -163,12 +163,23 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	
 
     }
-    
-    submitcomments():void{
-	let comments={star:'5'};
-        this.messagehub.postComments(`/abi/messagehub/${this.message.message}`,comments).subscribe((response:{})=>{console.log("Response:",response)});
-	
+    check(response:any):boolean{
+	return true;
     }
+    
+    submitcomments(something:any):boolean{
+	let comments={star:something};
+	let res;
+        this.messagehub.postComments(`/abi/messagehub/${this.message.message}`,comments).subscribe((response:{})=>{console.log("Response:",response);res=response});
+	if(this.check(res))return true;
+	else return false;
+    }
+    transfocus(something:any):boolean{//boolean is for some rule such as intercepting
+	if(this.infocusing) {
+	    if(this.submitcomments(something)){return true;}else{return false;}
+	}else return false;
+    }
+    
     ngAfterViewChecked():void{
 
     }
@@ -190,5 +201,6 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	//	this.proximitycomponentref.setInput('proximitystate',{infocusing:false});
 		this.proximitycomponentref.setInput('infocusing',false);
     }
+
     
 }

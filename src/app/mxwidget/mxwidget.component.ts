@@ -19,7 +19,7 @@ export class MXwidgetComponent {
     @Input() layoutmessageorder!:number;
     gc=viewChild(GenomComponent);
     nc=viewChild(NeuronComponent);
-    
+    infocusing:boolean=false;
   //  essentialwidgetmap!:Map<any,any>;
  
   //  gcinfocusing=this.gc()?this.gc()!.infocusing:false;
@@ -37,16 +37,22 @@ export class MXwidgetComponent {
     checkfocus():void{
 	if((this.aview.flownowmessageorder == this.layoutmessageorder) && (this.aview.flownowpageorder == this.layoutpageorder) && (this.aview.flownowpagegrouporder == this.layoutpagegrouporder)){
 	    this.gc()!.setfocus(true);
+	    this.infocusing=true;
 	    }
 	else{
 	    this.gc()!.setfocus(false);
-	   
+	    this.infocusing=false;
 	}
     }
     
     ngAfterContentChecked(){
 	//console.log(this.projectionRef);//widget self-control自控
 
+    }
+    transfocus(something:any):boolean{
+	if(this.infocusing) {
+	    if(this.gc()!.transfocus(something)){return true;}else{return false;}
+	}else return false;
     }
 
 }
