@@ -16,9 +16,11 @@
     <bw-issue #focus4>
     </bw-issue>
   }
-  @case ("genom") {
-    <bw-genom #focus5 [message]=message [layoutpagegrouporder]=layoutpagegrouporder [layoutpageorder]=layoutpageorder [layoutmessageorder]=layoutmessageorder>
+    @case ("genom") {
+    <div (click)="focus($event)">
+    <bw-genom #focus5 [message]=message [layoutpagegrouporder]=layoutpagegrouporder [layoutpageorder]=layoutpageorder [layoutmessageorder]=layoutmessageorder >
     </bw-genom>
+    </div>
   }
   @case ("neuron") {
     <bw-neuron #focus6>

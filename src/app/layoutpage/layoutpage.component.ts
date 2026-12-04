@@ -30,12 +30,19 @@ export class LayoutpageComponent {
     get layoutpagewh(){return this.layoutpagewidth.toString()+"px"; }
 
     checkfocus():void{
-	if(this.aview.flownowpageorder == this.layoutpageorder && this.aview.flownowpagegrouporder == this.layoutpagegrouporder){this.infocusing=true;}else{this.infocusing=false;};
+
+	if(!(this.aview.flownowpagegrouporder == this.layoutpagegrouporder &&
+	    this.aview.flownowpageorder == this.layoutpageorder) ) {
+	    this.infocusing = false;
+	}
+	
 	this.mxwidgets().forEach(async (mxwidget,index)=>{
 	     await mxwidget.checkfocus();
 	});	
      }
-
+    focus(event:Event):void{
+	this.infocusing=true;
+    }
     transfocus(something:any):boolean{
 	if(this.infocusing){
 	    let ret=false;
@@ -45,6 +52,7 @@ export class LayoutpageComponent {
 		    ret= true;
 	     
 	    });
+	    this.infocusing=true;
 	    return ret;
 	}else {return false;}
 	

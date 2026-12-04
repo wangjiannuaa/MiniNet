@@ -6,6 +6,7 @@ import { MatFormFieldModule} from '@angular/material/form-field';
 import { FormsModule} from '@angular/forms';
 import { LayoutpageComponent } from '../layoutpage/layoutpage.component';
 import { Aspectofview } from '../aspectofview.llm';
+import { Aspectofcomponent } from '../aspectofcomponent.service';
 
 //sliding window refresh
 @Component({
@@ -15,7 +16,8 @@ import { Aspectofview } from '../aspectofview.llm';
   templateUrl: './layoutpagegroup.component.html',
 })
 export class LayoutpagegroupComponent {
-     public aview = inject(Aspectofview);
+    public aview = inject(Aspectofview);
+    public acomponent = inject(Aspectofcomponent);
     @Input() layoutpagegroup!:any;
     @Input() layoutpagegrouporder!:number;
     @Input() layoutpageorder!:number;
@@ -26,18 +28,25 @@ export class LayoutpagegroupComponent {
 	this.aview.acturallayoutpages=this.layoutpagegroup?.length | 0;
     }
     focus(event:Event):void{
-	this.layoutpages().forEach((page:LayoutpageComponent,index:number)=>{//invoke和抓来不同
-            page.checkfocus();
-	});
+	this.infocusing=true;
+	
+	this.layoutpages().forEach((page:LayoutpageComponent,index:number)=>{page.checkfocus()});
     }
+
+    
+
+
+    
     transfocus(something:any):boolean{
 
 	let ret=false;
 	if(this.infocusing){
-	this.layoutpages().forEach((page:LayoutpageComponent,index:number)=>{
+	this.layoutpages().forEach((page:LayoutpageComponent,index:number)=>{//invoke和抓来不同
             if(page.transfocus(something)) ret=true;
 	    else ret=false;
-	});}else {ret=false;}
+	});
+	    this.infocusing=false;
+	}else {ret=false;}
 	return ret;
     }
 }

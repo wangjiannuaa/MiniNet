@@ -1,10 +1,11 @@
-import { Component,signal,OnChanges,AfterContentInit,AfterContentChecked,AfterViewInit,ViewContainerRef,ComponentRef,ViewChild,ViewEncapsulation,Input,AfterViewChecked,inject,OnInit,HostListener } from '@angular/core';
+import { Component,signal,OnChanges,AfterContentInit,AfterContentChecked,AfterViewInit,ViewContainerRef,ComponentRef,ViewChild,ViewEncapsulation,Input,AfterViewChecked,inject,OnInit,HostListener,Output, EventEmitter } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { PageEvent, MatPaginatorModule} from '@angular/material/paginator';
 import { LayoutpagegroupComponent } from '../layoutpagegroup/layoutpagegroup.component';
 import { Aspectofview } from '../aspectofview.llm';
+
 @Component({
     selector: 'bw-layoutdirector',
     standalone: false,
@@ -47,6 +48,7 @@ export class LayoutdirectorComponent {
     pageEvent = signal<PageEvent | undefined>(undefined);
     isnotfirstpage:boolean=false;
     isnotlastpage:boolean=true;
+ //   @Output() transfocusevent: EventEmitter<any>;
 
     get downwardleft(){return window.innerWidth/2.0+"px";}
     get downwardtop(){return window.innerHeight-50+"px";}
@@ -169,7 +171,12 @@ export class LayoutdirectorComponent {
 	else {thiscomponent.isnotfirstpage=false;}}
  
     transfocus(something:any):boolean{
-	return true;
+	let ret=false;
+
+	    if(this.layoutpagegroupcomponentref.instance.transfocus(something)){ret=true;}else{ret=false};
+
+	return ret;
+	
     }
     
     

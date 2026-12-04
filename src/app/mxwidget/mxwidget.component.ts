@@ -33,15 +33,23 @@ export class MXwidgetComponent {
     constructor(){
 	  // this.essentialwidgetmap=new Map([[EABI.genom ,this.gc ],[EABI.neuro ,this.nc ]]);
     }
-
+    focus(event:Event):void{
+	this.infocusing=true;
+    }
     checkfocus():void{
-	if((this.aview.flownowmessageorder == this.layoutmessageorder) && (this.aview.flownowpageorder == this.layoutpageorder) && (this.aview.flownowpagegrouporder == this.layoutpagegrouporder)){
+
+		if(!(this.aview.flownowpagegrouporder == this.layoutpagegrouporder &&
+		    this.aview.flownowpageorder == this.layoutpageorder &&
+		    this.aview.flownowmessageorder == this.layoutmessageorder) ) {
+	    this.infocusing = false;
+	}
+
+	
+	if(this.infocusing){
 	    this.gc()!.setfocus(true);
-	    this.infocusing=true;
 	    }
 	else{
 	    this.gc()!.setfocus(false);
-	    this.infocusing=false;
 	}
     }
     
