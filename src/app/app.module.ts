@@ -43,7 +43,9 @@ import { IssueComponent } from './issue/issue.component';
 import { SVGComponent } from './svg/svg.component';
 import { HttpClientModule } from '@angular/common/http';
 import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component';
-
+import { SignoutComponent } from './inside/signout/signout.component';
+import { SigninComponent } from './inside/signin/signin.component';
+import { SignupComponent } from './inside/signup/signup.component';
 @NgModule({
   declarations: [
     App,
@@ -72,6 +74,9 @@ import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component'
     IssueComponent,
     SVGComponent,
     ProximityinfoComponent,
+      SignoutComponent,
+      SigninComponent,
+      SignupComponent
   ],
   imports: [
     BrowserModule,

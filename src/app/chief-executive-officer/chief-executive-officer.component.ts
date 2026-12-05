@@ -2,6 +2,9 @@ import { Component,ComponentRef,ViewContainerRef,ViewChild} from '@angular/core'
 import { MatMenuModule} from '@angular/material/menu';
 import { MatButtonModule} from '@angular/material/button';
 import { PresidentComponent } from '../president/president.component';
+import { SignupComponent} from '../inside/signup/signup.component';
+import { SigninComponent} from '../inside/signin/signin.component';
+import { SignoutComponent} from '../inside/signout/signout.component';
  
 @Component({
   selector: 'bw-chief-executive-officer',
@@ -10,13 +13,27 @@ import { PresidentComponent } from '../president/president.component';
   templateUrl: './chief-executive-officer.component.html',
 })
 export class ChiefExecutiveOfficerComponent {
-    @ViewChild('container1',{read:ViewContainerRef}) containerref!:ViewContainerRef;
+    @ViewChild('container1',{read:ViewContainerRef}) precontainerref!:ViewContainerRef;
     presidentComponentref!:ComponentRef<PresidentComponent>;
-    askPresident(event:Event):void{
-	this.presidentComponentref=this.containerref.createComponent(PresidentComponent);
-    }
 
+      @ViewChild('container2',{read:ViewContainerRef}) sigcontainerref!:ViewContainerRef;
+signupComponentref!:ComponentRef<SignupComponent>;
+signinComponentref!:ComponentRef<SigninComponent>;
+signoutComponentref!:ComponentRef<SignoutComponent>;
     
+    askPresident(event:Event):void{
+	this.presidentComponentref=this.precontainerref.createComponent(PresidentComponent);
+    }
+    askSignup(event:Event):void{
+	this.signupComponentref=this.sigcontainerref.createComponent(SignupComponent);
+
+    }
+    askSignin(event:Event):void{
+	this.signinComponentref=this.sigcontainerref.createComponent(SigninComponent);
+    }
+    askSignout(event:Event):void{
+	this.signoutComponentref=this.sigcontainerref.createComponent(SignoutComponent);
+    }  
 
 }
 /*

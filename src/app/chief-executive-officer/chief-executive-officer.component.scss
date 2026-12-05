@@ -25,7 +25,10 @@
     display: block;
     background-color: violet;
 }
-
+.signouterdiv{
+    display: block;
+    background-color: violet;
+}
 :host {
   @include mat.menu-overrides((
     container-shape: 12px,

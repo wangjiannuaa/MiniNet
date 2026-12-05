@@ -3,9 +3,9 @@
     <div class="menuinnerdiv">
 <button matButton [matMenuTriggerFor]="menu">Menu</button>
     <mat-menu #menu="matMenu">
-  <button mat-menu-item >Signup</button>
-  <button mat-menu-item>Signin</button>
-  <button mat-menu-item>Signout</button>
+  <button mat-menu-item  (click)="askSignup($event)">Signup</button>
+  <button mat-menu-item (click)="askSignin($event)">Signin</button>
+  <button mat-menu-item (click)="askSignout($event)">Signout</button>
   <button mat-menu-item (click)="askPresident($event)">President</button>
     </mat-menu>
     </div>
@@ -14,4 +14,11 @@
 <ng-container #container1>
 </ng-container>
 </div>
+<div class="signouterdiv">
+<ng-container #container2>
+</ng-container>
+</div>
+
+
+
 </div>

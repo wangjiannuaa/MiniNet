@@ -6,3 +6,13 @@
     border:2px solid whitesmoke;
     background-color: violet;
 }
+
+:host {
+  @include mat.fab-overrides((
+    container-color: orange,
+    container-elevation-shadow: -4px -4px 5px 0px rgba(0, 0, 0, 0.5),
+  ));
+}
+.button-row {
+  max-width: 100px;
+}
