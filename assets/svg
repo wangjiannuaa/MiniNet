@@ -1,0 +1,16 @@
+<svg viewBox="0 0 100 100>
+
+ <g role="button" tabindex="0"  (click)="President($event)">
+    <rect x="10" y="10"
+	  width="88" height="44"
+	  rx="8" fill="#1976d2"/>
+    <text x="54" y="38" text-anchor="middle" fill="white" >
+      President</text>
+  </g>
+
+  <g role="button" tabindex="1"  (click)="manager($event)">
+	<circle cx="0" cy="50" r="50" fill="green" />
+	<text x="0" y="38" text-anchor="middle" fill="white" >
+      Manager</text>
+  </g> 
+</svg>

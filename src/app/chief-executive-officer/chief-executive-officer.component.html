@@ -1,7 +1,17 @@
 <div class="ceo">
+  <div class="menuouterdiv">
+    <div class="menuinnerdiv">
 <button matButton [matMenuTriggerFor]="menu">Menu</button>
     <mat-menu #menu="matMenu">
-  <button mat-menu-item>Item 1</button>
-  <button mat-menu-item>Item 2</button>
+  <button mat-menu-item >Signup</button>
+  <button mat-menu-item>Signin</button>
+  <button mat-menu-item>Signout</button>
+  <button mat-menu-item (click)="askPresident($event)">President</button>
     </mat-menu>
+    </div>
+</div>
+<div class="presidentouterdiv">
+<ng-container #container1>
+</ng-container>
+</div>
 </div>

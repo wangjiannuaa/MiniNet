@@ -199,19 +199,24 @@ class MessageRecord implements TableHead,TableTail,Message
 				   const id=new ObjectId();
 				   const uidfrom=new ObjectId();
 const uidto=new ObjectId();
-const about=JSON.stringify({html:{element:'rect',attributes:[['x',"10"],['height',"180"],['y',"10"],['width',"180"],['id',"MyRect"],['class',"rect"]]},styles:[['stroke', "black"],['fill',"blue"],['paint-order',"stroke"],['animation',"grow-and-color 10s ease-in-out forwards"]],cssacontent:'@keyframes grow-and-color{from {transform:scale(0.2);background-color:#4285f4;}to {transform:scale(1);background-color: #f44336;}}'});
-const testmessage=new MessageRecord(id,EABI.genom,"css","",uidfrom,uidto,about);
+
+
+const about=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"cx"],['from',"50"],['to',"100"],['dur',"5s"],['repeatCount',"indefinite"]]}}},styles:[['fill',"blue"]]});
+const testmessage1=new MessageRecord(id,EABI.genom,"smil","",uidfrom,uidto,about);
 
 const id2=new ObjectId();
 const uidfrom2=new ObjectId();
 const uidto2=new ObjectId();
 
-const about2=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"cx"],['from',"50"],['to',"100"],['dur',"5s"],['repeatCount',"indefinite"]]}}},styles:[['fill',"blue"]]});
+const about2=JSON.stringify({html:{element:'rect',attributes:[['x',"10"],['height',"180"],['y',"10"],['width',"180"],['id',"MyRect"],['class',"rect"]]},styles:[['stroke', "black"],['fill',"blue"],['paint-order',"stroke"],['animation',"grow-and-color 10s ease-in-out forwards"]],cssacontent:'@keyframes grow-and-color{from {transform:scale(0.2);background-color:#4285f4;}to {transform:scale(1);background-color: #f44336;}}'});
+const testmessage2=new MessageRecord(id2,EABI.genom,"css","",uidfrom2,uidto2,about2);
+
+
 
 
 const about3=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"cx"],['attributeType',"auto"],['from',"50"],['to',"150"],['dur',"5s"],['repeatCount',"indefinite"]]}}},styles:[['fill',"blue"],['animation',"grow-and-color 10s ease-in-out forwards"]],cssacontent:'@keyframes grow-and-color{from {transform:scale(0.2);background-color:#4285f4;}to {transform:scale(1);background-color: #f44336;}}'});
 							
-const testmessage2=new MessageRecord(id2,EABI.genom,"smil","",uidfrom2,uidto2,about2);
+
 
 
 //reshuffling starting point
@@ -245,12 +250,12 @@ class MotherBoard implements plugin,addon,devicedriver{
   const messagedb = client.db('messagedb');
       const dbmessages = messagedb.collection<Message>('messages');
       dbmessages.drop();
-      const insertmessage=testmessage as Message;
+      const insertmessage1=testmessage1 as Message;
       const insertmessage2=testmessage2 as Message;
-      console.log("Message:",insertmessage);console.log("Message2:",insertmessage2);
+      console.log("Message:",insertmessage1);console.log("Message2:",insertmessage2);
       (async function():Promise<any>{
 	 
-	  const insertResult1 = await dbmessages.insertMany([insertmessage,insertmessage2]);	  
+	  const insertResult1 = await dbmessages.insertMany([insertmessage1,insertmessage2]);	  
       })();
 
       

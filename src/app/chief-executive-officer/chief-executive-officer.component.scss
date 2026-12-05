@@ -1,7 +1,34 @@
+@use '@angular/material' as mat;
 .ceo{
     position: fixed;
+    
     top: 0;
-    left: 0;
-      border:2px solid whitesmoke;
-      background-color: violet;
+    left: 0;    
+    display:flex,float;
+    flex-direction:column ;
+
+    height:min-content;
+    border:2px solid whitesmoke;
+    background-color: white;
+}
+
+
+.menuouterdiv{
+    display: block;
+    width:min-content;
+}
+.menuinnerdiv{
+    display:float;
+    float:left;
+}
+.presidentouterdiv{
+    display: block;
+    background-color: violet;
+}
+
+:host {
+  @include mat.menu-overrides((
+    container-shape: 12px,
+    divider-color: red,
+  ));
 }

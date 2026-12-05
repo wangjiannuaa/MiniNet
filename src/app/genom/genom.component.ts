@@ -26,7 +26,7 @@ width:var(--genomwidth)}
 
 export class GenomComponent {//embeded genom 规律驱动的repository
     public aview = inject(Aspectofview);
-    private host=inject(ElementRef<HTMLElement>);
+
     @Input() message!:any;
     genomheight:number;
     genomwidth:number;
@@ -112,7 +112,7 @@ export class GenomComponent {//embeded genom 规律驱动的repository
 	}
 
 	
-//	this.host.nativeElement.querySelector('.smilsvg').unpauseAnimations();
+
 	//this.svgcomponentref.location.nativeElement.querySelector('svg').unpauseAnimations();
 	// this.svgcomponentref.location.nativeElement.querySelector('svg').forceRedraw();
     }
