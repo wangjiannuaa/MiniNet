@@ -1,4 +1,7 @@
-//animationsite xxx坊 management（必要参数和过程之交流讨论）
+//animationsite xxx坊 management（以发展blockchain animation而进行的必要参数和过程之交流讨论软件）
+//server is an individual as root.
+//1 all commands(命令，无时间点特征，只有执行时间特征) consist of driver
+//2 all orders(相反) consist of linear （同步异步均可能）timeline/streamline 
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
@@ -91,21 +94,23 @@ interface TableHead {//"+" location
 interface TableTail {
     connectbyrow():void;//addition operator
     connectbycol():void;
-}
+}//use for template or view
 
 
 type UserId = ObjectId;
 
 export interface User {
-  _id?: UserId; // optional when inserting
+    _id: UserId; // optional when inserting
+  dateandtime: Date;
   name: string;
   email: string;
 }
-class UserRecords implements TableHead,TableTail,User{
-    constructor(public _id: UserId, public name: string, public email: string){
-	this._id=_id;
+class UserRecords implements TableHead,TableTail,User{//as form's model
+    constructor(public _id: UserId, public dateandtime: Date, public name: string, public email: string){
+	this._id=_id;//born date
 	this.name=name;
 	this.email=email;
+	this.dateandtime= dateandtime;
     }
     selectrow():void{}
     selectcol():void{}
@@ -114,21 +119,24 @@ class UserRecords implements TableHead,TableTail,User{
 }
 type IssueId = ObjectId;
 interface Issue {
-  _id?: IssueId; 
+  _id?: IssueId; //born date
   name: string;
-  issuetext: string;
+    issuetext: string;
+    issuefragment:any;
+    _userid: UserId;
 }//view1:
 //view2:operator
 //view3:manager viewpoint,css组件(dom容器(js用户代码code))
 
 
 class IssueRecord implements TableHead,TableTail, Issue{
-     issuefragment:any;
-     constructor(public _id: IssueId, public name: string, public issuetext: string){
+     
+    constructor(public _id: IssueId, public _userid: UserId,  public name: string, public issuetext: string,public issuefragment:any){
 	this._id=_id;
+	this._userid=_userid;
 	this.name=name;
 	 this.issuetext=issuetext;
-	 this.issuefragment={};
+	 this.issuefragment=issuefragment;
      }
 
     
@@ -138,9 +146,11 @@ class IssueRecord implements TableHead,TableTail, Issue{
    connectbycol():void{}
 
 }
+type CodeId = ObjectId;
 interface Code{
-    _dateandtime?: Date;
-    _name?: string;
+    _id: CodeId;
+    dateandtime: Date;
+    _userid: UserId;
     codelevel:any;
     codebody:any;
 
@@ -148,9 +158,11 @@ interface Code{
 
 class CodeRecord implements TableHead,TableTail,Code
 {
-    constructor(public _dateandtime: Date, public _name: string, public codelevel: string,public codebody:string){
-	    this._dateandtime=_dateandtime;
-    this._name=_name;
+    constructor(public _id: CodeId, public _userid: UserId, public dateandtime: Date ,
+		public codelevel: string,public codebody:string){
+	this._id=_id;
+	this.dateandtime=dateandtime;
+    this._userid=_userid;
     this.codelevel=codelevel;
 	this.codebody=codebody;
 	
@@ -161,9 +173,9 @@ class CodeRecord implements TableHead,TableTail,Code
     connectbycol():void{}
     
 }
-type MessageID = ObjectId;//换位原理
+type MessageId = ObjectId;//换位原理
 interface Message {
-    _id: MessageID;
+    _id: MessageId;
     name: string;
     messagelevel:any;//trace的原型：routing/streamline
     messagebody:any;
@@ -176,7 +188,7 @@ interface Message {
 class MessageRecord implements TableHead,TableTail,Message
 {
     
-    constructor(public _id: MessageID, public name: string, public messagelevel: string,public messagebody:string,
+    constructor(public _id: MessageId, public name: string, public messagelevel: string,public messagebody:string,
 		public    _from: UserId,
 	public	_to: UserId,
    public about: any
@@ -381,8 +393,10 @@ async function mdbstartup() {
   const db = client.db('mydb');
   const users = db.collection<User>('users'); // collection typed as User
 
-  // Insert
-  const insertResult = await users.insertOne({ name: 'Alice', email: 'alice@example.com' });
+    // Insert
+    const aliceid: UserId =new ObjectId();
+    const currentDate: Date = new Date();
+    const insertResult = await users.insertOne({ name: 'Alice',_id: aliceid ,dateandtime: currentDate ,email: 'alice@example.com' });
   const newId: ObjectId = insertResult.insertedId;
 
   // Find one (result type is WithId<User> | null)
