@@ -380,13 +380,14 @@ class MotherBoard implements plugin,addon,devicedriver{
 
 	    try{
 		
-		const possibles=dbusers.find({name:name} as Filter<User>).toArray();
+	/*	const possibles= await dbusers.find({name:name,email:email} as Filter<User>).toArray();
 		
-		res.status(200).json({confirmed:possibles});
-		/*
-		const result = dbusers.updateOne({ name: name} as Filter<User>,{$set: {password:password,email:email}})as UpdateFilter<User>;
+		
+		res.status(200).json({confirmed:possibles});*/
+		
+		const result =await dbusers.updateOne({ name: name} as Filter<User>,{$set: {password:password,email:email}})as UpdateFilter<User>;
 		console.log(result); 
-		res.status(200).json({confirmed:email});*/
+		res.status(200).json({confirmed:result});
 	    } catch(error){next(error) }
 	});
       
