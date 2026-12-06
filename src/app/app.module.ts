@@ -27,7 +27,6 @@ import { LayoutpageComponent } from './layoutpage/layoutpage.component';
 import { LayoutpagegroupComponent } from './layoutpagegroup/layoutpagegroup.component';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatInputModule } from '@angular/material/input';
-import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component';
 import { LayoutstartpointComponent } from './layoutstartpoint/layoutstartpoint.component';
 import { MXwidgetComponent } from './mxwidget/mxwidget.component';
 import { BaseComponent } from './base/base.component';
@@ -45,7 +44,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component';
 import { SignoutComponent } from './inside/signout/signout.component';
 import { SigninComponent } from './inside/signin/signin.component';
-import { SignupComponent } from './inside/signup/signup.component';
+
+import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component';
 @NgModule({
   declarations: [
     App,
@@ -59,7 +59,6 @@ import { SignupComponent } from './inside/signup/signup.component';
     LayoutdirectorComponent,
     LayoutpageComponent,
     LayoutpagegroupComponent,
-    ChiefExecutiveOfficerComponent,
     LayoutstartpointComponent,
     MXwidgetComponent,
     BaseComponent,
@@ -73,10 +72,11 @@ import { SignupComponent } from './inside/signup/signup.component';
     LayoutpagecubeComponent,
     IssueComponent,
     SVGComponent,
-    ProximityinfoComponent,
+      ProximityinfoComponent,
+          ChiefExecutiveOfficerComponent,
       SignoutComponent,
       SigninComponent,
-      SignupComponent
+
   ],
   imports: [
     BrowserModule,

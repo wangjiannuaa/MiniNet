@@ -10,7 +10,7 @@ import { SignoutComponent} from '../inside/signout/signout.component';
   selector: 'bw-chief-executive-officer',
   standalone: false,
   styleUrl: './chief-executive-officer.component.scss',
-  templateUrl: './chief-executive-officer.component.html',
+    templateUrl: './chief-executive-officer.component.html',
 })
 export class ChiefExecutiveOfficerComponent {
     @ViewChild('container1',{read:ViewContainerRef}) precontainerref!:ViewContainerRef;

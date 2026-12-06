@@ -3,13 +3,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { Aspectofview } from './aspectofview.llm';
 import { LayoutpagegroupComponent } from './layoutpagegroup/layoutpagegroup.component';
 import { LayoutpageComponent} from './layoutpage/layoutpage.component';
-
+//import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component' ;
 @Component({
   selector: 'bw-root',
   standalone: false,
   styleUrl: './app.component.css',
-  templateUrl: './app.component.html'
-
+    templateUrl: './app.component.html',
+  //  imports:[ChiefExecutiveOfficerComponent],
 
 
 })

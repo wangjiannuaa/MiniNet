@@ -1,6 +1,6 @@
 //animationsite xxx坊 management（以发展blockchain animation而进行的必要参数和过程之交流讨论软件）
-//server is an individual as root.
-//1 all commands(命令，无时间点特征，只有执行时间特征) consist of driver
+//server is an individual as root. c/s means protocol.
+//1 all commands(命令，无时间点特征，只有执行时间特征) consist of driver stored as 编号tree
 //2 all orders(相反) consist of linear （同步异步均可能）timeline/streamline 
 import {
   AngularNodeAppEngine,
@@ -99,8 +99,8 @@ interface TableTail {
 
 type UserId = ObjectId;
 
-export interface User {
-    _id: UserId; // optional when inserting
+export interface User {//consistent with Command/driver
+    _id: UserId; 
   dateandtime: Date;
   name: string;
   email: string;
@@ -164,7 +164,7 @@ class CodeRecord implements TableHead,TableTail,Code
 	this.dateandtime=dateandtime;
     this._userid=_userid;
     this.codelevel=codelevel;
-	this.codebody=codebody;
+	this.codebody=codebody;//store as a graph
 	
     }
     selectrow():void{}
