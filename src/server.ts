@@ -100,18 +100,21 @@ interface TableTail {
 type UserId = ObjectId;
 
 export interface User {//consistent with Command/driver
-    _id: UserId; 
+    _id: UserId;
   dateandtime: Date;
   name: string;
   email: string;
 }
 class UserRecords implements TableHead,TableTail,User{//as form's model
+ 
     constructor(public _id: UserId, public dateandtime: Date, public name: string, public email: string){
 	this._id=_id;//born date
 	this.name=name;
 	this.email=email;
 	this.dateandtime= dateandtime;
+
     }
+    shortid():string{	return this._id.toString().slice(0,7);}
     selectrow():void{}
     selectcol():void{}
     connectbyrow():void{}//addition operator
@@ -270,6 +273,12 @@ class MotherBoard implements plugin,addon,devicedriver{
 	  const insertResult1 = await dbmessages.insertMany([insertmessage1,insertmessage2]);	  
       })();
 
+      const supercubedb = client.db('supercubedb');
+      //superblock超级块一个综合性视图索引，也就是视图cache或者cart与数据索引index合二为一，方便“再来一单”
+      const userdb = client.db('userdb');
+      const dbusers = userdb.collection<User>('users');
+      dbusers.drop();
+      
       
 /**
  * Serve static files from /browser
@@ -343,6 +352,9 @@ class MotherBoard implements plugin,addon,devicedriver{
 		res.status(200).json({confirmed:messageconcern.star});
 	    } catch(error){next(error) }
 	});
+
+       
+      
 
 	app.get('/absi/stream/:start', async(req, res,next) => {
 	    try{

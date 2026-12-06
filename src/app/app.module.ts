@@ -43,7 +43,7 @@ import { SVGComponent } from './svg/svg.component';
 import { HttpClientModule } from '@angular/common/http';
 import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component';
 import { SignoutComponent } from './inside/signout/signout.component';
-import { SigninComponent } from './inside/signin/signin.component';
+
 
 import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component';
 @NgModule({
@@ -75,7 +75,7 @@ import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-
       ProximityinfoComponent,
           ChiefExecutiveOfficerComponent,
       SignoutComponent,
-      SigninComponent,
+
 
   ],
   imports: [

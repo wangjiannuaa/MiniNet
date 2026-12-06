@@ -1,14 +1,27 @@
 <div class="signup"> <!--数模数字控制与误差处理 -->
-<form (submit)="onSubmit($event)">
+  <form (submit)="onSubmit($event)">
+  <div>
+    <label>
+      shortid:
+      <input type="text" [formField]="signupForm.shortid" />
+    </label>
+  </div>
+  <div>
+    <label>
+      name:
+      <input type="text" [formField]="signupForm.name" />
+    </label>
+  </div>
+    
   <div>
     <label>
       Email:
-      <input type="email" [formField]="loginForm.email" />
+      <input type="email" [formField]="signupForm.email" />
     </label>
 
-    @if (loginForm.email().touched() && loginForm.email().invalid()) {
+    @if (signupForm.email().touched() && signupForm.email().invalid()) {
       <ul class="error-list">
-        @for (error of loginForm.email().errors(); track error) {
+        @for (error of signupForm.email().errors(); track error) {
           <li>{{ error.message }}</li>
         }
       </ul>
@@ -18,19 +31,19 @@
   <div>
     <label>
       Password:
-      <input type="password" [formField]="loginForm.password" />
+      <input type="password" [formField]="signupForm.password" />
     </label>
 
-    @if (loginForm.password().touched() && loginForm.password().invalid()) {
+    @if (signupForm.password().touched() && signupForm.password().invalid()) {
       <div class="error-list">
-        @for (error of loginForm.password().errors(); track error) {
+        @for (error of signupForm.password().errors(); track error) {
           <p>{{ error.message }}</p>
         }
       </div>
     }
   </div>
 
-  <button type="submit">Log In</button>
+  <button type="submit">Sign Up</button>
 </form>
 
 

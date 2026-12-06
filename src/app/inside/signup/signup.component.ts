@@ -2,7 +2,9 @@ import { Component,inject,ElementRef,signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import {email, form, FormField, required} from '@angular/forms/signals';
 
-interface LoginData {
+interface SignupData {
+    shortid:string;
+    name:string;
   email: string;
   password: string;
 }
@@ -22,12 +24,15 @@ export class SignupComponent {
 	this.host.nativeElement.remove();
  }
 
-  loginModel = signal<LoginData>({
+    SignupModel = signal<SignupData>({
+	shortid:'',
+	name:'',
     email: '',
-    password: '',
+      password: '',
+      
   });
 
-  loginForm = form(this.loginModel, (schemaPath) => {
+  signupForm = form(this.SignupModel, (schemaPath) => {
     required(schemaPath.email, {message: 'Email is required'});
     email(schemaPath.email, {message: 'Enter a valid email address'});
 
@@ -37,7 +42,7 @@ export class SignupComponent {
   onSubmit(event: Event) {
     event.preventDefault();
     // Perform login logic here
-    const credentials = this.loginModel();
+    const credentials = this.SignupModel();
     console.log('Logging in with:', credentials);
     // e.g., await this.authService.login(credentials);
   }
