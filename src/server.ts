@@ -96,25 +96,33 @@ interface TableTail {
     connectbycol():void;
 }//use for template or view
 
+const user1id=new ObjectId();
+const user2id=new ObjectId();
+
+const user1time = new Date();
+const user2time = new Date();
+const user1={_id: user1id, dateandtime: user1time ,name:"Anold",password:"999",email:"anold@movie.com"};
+const user2={_id: user2id, dateandtime: user2time ,name:"Stalong",password:"777",email:"stalong@movie.com"};
+
 
 type UserId = ObjectId;
-
 export interface User {//consistent with Command/driver
     _id: UserId;
-  dateandtime: Date;
-  name: string;
-  email: string;
+    dateandtime: Date;
+    name: string;
+    email: string;
+    password: string;
 }
 class UserRecords implements TableHead,TableTail,User{//as form's model
  
-    constructor(public _id: UserId, public dateandtime: Date, public name: string, public email: string){
+    constructor(public _id: UserId, public dateandtime: Date, public name: string, public email: string, public password: string){
 	this._id=_id;//born date
 	this.name=name;
 	this.email=email;
 	this.dateandtime= dateandtime;
-
+	this.password= password;
     }
-    shortid():string{	return this._id.toString().slice(0,7);}
+    shortid():string{return this._id.toString().slice(0,7);}
     selectrow():void{}
     selectcol():void{}
     connectbyrow():void{}//addition operator
@@ -267,18 +275,24 @@ class MotherBoard implements plugin,addon,devicedriver{
       dbmessages.drop();
       const insertmessage1=testmessage1 as Message;
       const insertmessage2=testmessage2 as Message;
-      console.log("Message:",insertmessage1);console.log("Message2:",insertmessage2);
+   
       (async function():Promise<any>{
 	 
 	  const insertResult1 = await dbmessages.insertMany([insertmessage1,insertmessage2]);	  
       })();
 
       const supercubedb = client.db('supercubedb');
-      //superblock超级块一个综合性视图索引，也就是视图cache或者cart与数据索引index合二为一，方便“再来一单”
+      //superblock超级块一个综合性视图索引，也就是视图cache或者cart与数据索引index合二为一，方便“buzzword再来一单”
       const userdb = client.db('userdb');
       const dbusers = userdb.collection<User>('users');
       dbusers.drop();
-      
+      const insertuser1=user1 as User;
+      const insertuser2=user2 as User;
+   
+      (async function():Promise<any>{
+	 
+	  const insertResult2 = await dbusers.insertMany([insertuser1,insertuser2]);	  
+      })();
       
 /**
  * Serve static files from /browser
@@ -353,7 +367,28 @@ class MotherBoard implements plugin,addon,devicedriver{
 	    } catch(error){next(error) }
 	});
 
-       
+       	app.post('/abi/userspoke/:id', async (req, res, next) => {
+	    console.log("concern params:",req.params);
+	    console.log("concern body:",req.body);
+	    console.log("concern query:",req.query); 
+	 //   const userid= new ObjectId(req.params.id);
+	    const password= req.body.password;
+	    const name=req.body.name;
+	    const email=req.body.email;
+
+	    
+
+	    try{
+		
+		const possibles=dbusers.find({name:name} as Filter<User>).toArray();
+		
+		res.status(200).json({confirmed:possibles});
+		/*
+		const result = dbusers.updateOne({ name: name} as Filter<User>,{$set: {password:password,email:email}})as UpdateFilter<User>;
+		console.log(result); 
+		res.status(200).json({confirmed:email});*/
+	    } catch(error){next(error) }
+	});
       
 
 	app.get('/absi/stream/:start', async(req, res,next) => {
@@ -408,7 +443,7 @@ async function mdbstartup() {
     // Insert
     const aliceid: UserId =new ObjectId();
     const currentDate: Date = new Date();
-    const insertResult = await users.insertOne({ name: 'Alice',_id: aliceid ,dateandtime: currentDate ,email: 'alice@example.com' });
+    const insertResult = await users.insertOne({ name: 'Alice',_id: aliceid ,dateandtime: currentDate ,email: 'alice@example.com',password:"" });
   const newId: ObjectId = insertResult.insertedId;
 
   // Find one (result type is WithId<User> | null)
