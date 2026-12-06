@@ -1,5 +1,13 @@
 <div class="signup"> <!--数模数字控制与误差处理 -->
   <form (submit)="onSubmit($event)">
+    <div>
+    <label>
+      role:
+       <button matFab extended (click)="askPresident($event)">
+	 <mat-icon>home</mat-icon>
+       </button>
+    </label>
+  </div>
   <div>
     <label>
       shortid:
@@ -52,4 +60,8 @@
 <div class="button-row">
   <button matButton (click)="signupbyebye($event)">close</button>
 </div>
+</div>
+<div class="presidentouterdiv">
+<ng-container #container1 >
+</ng-container>
 </div>

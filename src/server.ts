@@ -109,14 +109,16 @@ type UserId = ObjectId;
 export interface User {//consistent with Command/driver
     _id: UserId;
     dateandtime: Date;
+    role: {};
     name: string;
     email: string;
     password: string;
 }
 class UserRecords implements TableHead,TableTail,User{//as form's model
  
-    constructor(public _id: UserId, public dateandtime: Date, public name: string, public email: string, public password: string){
+    constructor(public _id: UserId, public role: {}, public dateandtime: Date, public name: string, public email: string, public password: string){
 	this._id=_id;//born date
+	this.role = role;
 	this.name=name;
 	this.email=email;
 	this.dateandtime= dateandtime;
@@ -375,7 +377,7 @@ class MotherBoard implements plugin,addon,devicedriver{
 	    const password= req.body.password;
 	    const name=req.body.name;
 	    const email=req.body.email;
-
+	    const role=req.body.role;
 	    
 
 	    try{
@@ -385,7 +387,7 @@ class MotherBoard implements plugin,addon,devicedriver{
 		
 		res.status(200).json({confirmed:possibles});*/
 		
-		const result =await dbusers.updateOne({ name: name} as Filter<User>,{$set: {password:password,email:email}})as UpdateFilter<User>;
+		const result =await dbusers.updateOne({ name: name} as Filter<User>,{$set: {role:role,password:password,email:email}})as UpdateFilter<User>;
 		console.log(result); 
 		res.status(200).json({confirmed:result});
 	    } catch(error){next(error) }
@@ -444,7 +446,7 @@ async function mdbstartup() {
     // Insert
     const aliceid: UserId =new ObjectId();
     const currentDate: Date = new Date();
-    const insertResult = await users.insertOne({ name: 'Alice',_id: aliceid ,dateandtime: currentDate ,email: 'alice@example.com',password:"" });
+    const insertResult = await users.insertOne({ name: 'Alice',_id: aliceid ,role:{},dateandtime: currentDate ,email: 'alice@example.com',password:"" });
   const newId: ObjectId = insertResult.insertedId;
 
   // Find one (result type is WithId<User> | null)
