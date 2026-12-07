@@ -1,30 +1,35 @@
 @let isHandset = this.isHandset();
 
 <mat-sidenav-container class="sidenav-container">
-  <mat-sidenav
-    #drawer
-    class="sidenav"
+  <mat-sidenav #drawer class="sidenav"
     fixedInViewport
     [attr.role]="isHandset ? 'dialog' : 'navigation'"
     [mode]="isHandset ? 'over' : 'side'"
     [opened]="isHandset === false"
   >
-    <mat-toolbar>Menu</mat-toolbar>
+    <mat-toolbar>Platform</mat-toolbar>
     <mat-nav-list>
-      <a mat-list-item href="#">Link 1</a>
-      <a mat-list-item href="#">Link 2</a>
+      <a mat-list-item href="#">Message Hub</a>
+      <a mat-list-item href="#">SVG Library</a>
       <a mat-list-item href="#">Link 3</a>
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>
+         <ng-content> </ng-content>
     <mat-toolbar>
-      @if (isHandset) {
-        <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
-          <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
-        </button>
-      }
-      <span>wingtrie2</span>
+ <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
+          <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
+       </button>
+              <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
+          <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
+	      </button>
+	             <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
+          <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
+		     </button>
+      
+		     
     </mat-toolbar>
     <!-- Add Content Here -->
+  
   </mat-sidenav-content>
 </mat-sidenav-container>
