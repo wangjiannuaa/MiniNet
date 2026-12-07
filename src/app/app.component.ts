@@ -3,6 +3,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { Aspectofview } from './aspectofview.llm';
 import { LayoutpagegroupComponent } from './layoutpagegroup/layoutpagegroup.component';
 import { LayoutpageComponent} from './layoutpage/layoutpage.component';
+import { MatIconRegistry } from "@angular/material/icon";
+import { DomSanitizer } from "@angular/platform-browser";
 //import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component' ;
 @Component({
   selector: 'bw-root',
@@ -20,8 +22,11 @@ export class App implements AfterViewInit,AfterViewChecked{
     debut:boolean=true;
     
     @ViewChild('pcchild1')layoutpage!:LayoutpageComponent;
-    constructor(private aspectofview:Aspectofview){
-	
+    constructor(private aspectofview:Aspectofview,private matIconRegistry: MatIconRegistry,private domSanitizer: DomSanitizer){
+	    this.matIconRegistry.addSvgIcon(
+ "unicorn",
+		this.domSanitizer.bypassSecurityTrustResourceUrl("assets/unicorn_icon.svg")
+    );
     }
 
     ngAfterViewInit(){

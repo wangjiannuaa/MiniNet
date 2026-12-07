@@ -1,5 +1,6 @@
 //animationsite xxx坊 management（以发展blockchain animation而进行的必要参数和过程之交流讨论软件）
 //server is an individual as root. c/s means protocol.
+//individual如果多了，就是乱码；如果集中简短，就是范式模式。
 //1 all commands(命令，无时间点特征，只有执行时间特征) consist of driver stored as 编号tree
 //2 all orders(相反) consist of linear （同步异步均可能）timeline/streamline 
 import {
@@ -10,9 +11,11 @@ import {
 } from '@angular/ssr/node';
 import {BlockchainService} from './server-modules/blockchain.service';
 import express from 'express';
-import { join } from 'node:path';
+import { join} from 'node:path';
+//import path from 'node:path'; 
 import { MongoClient, ObjectId, WithId, Filter, UpdateFilter } from 'mongodb';
 import { EABI } from './app/eabi.message';
+//import { fileURLToPath } from 'node:url';
 //cloud
 //1data piper
 //2command loader
@@ -20,6 +23,8 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 const blockchainservice= new BlockchainService();
 const browserDistFolder = join(import.meta.dirname, '../browser');//both for managerment and react
+//import.meta代表该ts所被import的其他ts的情况
+//const __dirname=path.dirname(fileURLToPath(import.meta.url));
 
 interface selftestonlaunch {
   selftest():string;

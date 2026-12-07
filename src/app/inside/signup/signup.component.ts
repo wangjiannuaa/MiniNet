@@ -63,7 +63,7 @@ export class SignupComponent {
     askPresident(event:Event):void{
 	this.presidentComponentref=this.precontainerref.createComponent(PresidentComponent);
 	//	this.presidentComponentref.setInput('eventemitter',"receiveEvent($event)");
-//	this.presidentComponentref.instance.host.nativeElement.addEventListener('eventemitter',"receiveEvent($event)");
+	this.presidentComponentref.instance.eventemitter.subscribe(value => {this.receiveEvent(value);});
 
     }
     ngAfterViewInit():void{
