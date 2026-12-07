@@ -1,4 +1,4 @@
-import { Component,inject,ElementRef } from '@angular/core';
+import { Component,inject,ElementRef,Output,EventEmitter } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'bw-signout',
@@ -8,9 +8,12 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class SignoutComponent {
     private host=inject(ElementRef<HTMLElement>);
-
+   @Output() eventemitter = new EventEmitter<any>();
         signoutbyebye(event:Event){
 
 	this.host.nativeElement.remove();
+	}
+    signout(event:Event):void{
+	      this.eventemitter.emit(true);
     }
 }

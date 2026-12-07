@@ -1,4 +1,4 @@
-import { Component,inject,ElementRef,signal } from '@angular/core';
+import { Component,inject,ElementRef,signal,Output,EventEmitter } from '@angular/core';
 import { MatButtonModule} from '@angular/material/button';
 import {email, form, FormField,required} from '@angular/forms/signals';
 
@@ -17,7 +17,7 @@ interface SigninData {
 })
 export class SigninComponent {
     private host=inject(ElementRef<HTMLElement>);
-
+   @Output() eventemitter = new EventEmitter<any>();
      signinbyebye(event:Event){
 
 	this.host.nativeElement.remove();
@@ -40,7 +40,8 @@ export class SigninComponent {
     // Perform signin logic here
     const credentials = this.signinModel();
     console.log('Logging in with:', credentials);
-    // e.g., await this.authService.signin(credentials);
+      // e.g., await this.authService.signin(credentials);
+      this.eventemitter.emit(true);
   }
     
 }

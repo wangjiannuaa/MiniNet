@@ -42,4 +42,5 @@ export class App implements AfterViewInit,AfterViewChecked{
 	this.debut=false;
 	event.preventDefault();
     }
+    setloginstate(event:boolean){this.isLoggedin=event;}
 }

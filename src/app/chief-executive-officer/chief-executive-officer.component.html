@@ -2,12 +2,16 @@
   <div class="menuouterdiv">
     <div class="menuinnerdiv">
 <button matButton [matMenuTriggerFor]="menu">Menu</button>
-    <mat-menu #menu="matMenu">
+<mat-menu #menu="matMenu">
+  @if(!login){
   <button mat-menu-item  (click)="askSignup($event)">Signup</button>
   <button mat-menu-item (click)="askSignin($event)">Signin</button>
-  <button mat-menu-item (click)="askSignout($event)">Signout</button>
+  }
+  @if(login){
   <button mat-menu-item (click)="askPresident($event)">President</button>
   <button mat-menu-item (click)="askProtagnist($event)">Protagnist</button>
+    <button mat-menu-item (click)="askSignout($event)">Signout</button>
+  }
     </mat-menu>
     </div>
 </div>
@@ -19,7 +23,11 @@
 <ng-container #container2>
 </ng-container>
 </div>
-
-
+@if(login){
+<div class="platformnav">
+  <bw-platform-nav>
+    </bw-platform-nav>
+</div>
+}
 
 </div>

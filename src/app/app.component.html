@@ -1,10 +1,10 @@
 <main class="main" (keydown.enter)="bubble($event)">
 
   <div>
-    <mat-icon svgIcon="unicorn"></mat-icon>
-   <bw-chief-executive-officer/>
+ 
+   <bw-chief-executive-officer (eventemitter)="setloginstate($event)"/>
  </div>
-  @if (!isLoggedin){
+  @if (isLoggedin){
  <div>
 
     <div [class]= "debut ? 'debutgrouppageheader' : 'grouppageheader'">
@@ -20,6 +20,7 @@
   {
   <div>
     <div class="whole-side">
+    <mat-icon svgIcon="unicorn"></mat-icon>
     <mat-icon>mood</mat-icon>
       <h1>Welcome, {{ title() }}</h1>
       

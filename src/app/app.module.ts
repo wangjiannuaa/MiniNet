@@ -46,6 +46,9 @@ import { SignoutComponent } from './inside/signout/signout.component';
 
 import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component';
 import { RolesComponent } from './roles/roles.component';
+import { PlatformNavComponent } from './platform-nav/platform-nav.component';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
 @NgModule({
   declarations: [
     App,
@@ -76,6 +79,7 @@ import { RolesComponent } from './roles/roles.component';
     ChiefExecutiveOfficerComponent,
     SignoutComponent,
     RolesComponent,
+    PlatformNavComponent,
   ],
   imports: [
     BrowserModule,
@@ -95,6 +99,8 @@ import { RolesComponent } from './roles/roles.component';
     MatBadgeModule,
     MatProgressBarModule,
     HttpClientModule,
+    MatSidenavModule,
+    MatListModule,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
