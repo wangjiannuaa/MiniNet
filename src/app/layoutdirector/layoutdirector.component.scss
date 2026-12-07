@@ -3,8 +3,8 @@
 // Customize the entire app. Change :root to your selector if you want to scope the styles.
 :host {
   @include mat.paginator-overrides((
-    container-text-color: orange,
-    container-background-color: grey,
+    container-text-color: green,
+    container-background-color: violet,
   ));
 }
 .toolbar {
@@ -12,7 +12,7 @@
   gap: 16px;
   align-items: center;
 }
-.toolbar .spacer {
+.toolbar .spacer { 
   flex: 1 1 auto;
 }
 .layoutdirector{

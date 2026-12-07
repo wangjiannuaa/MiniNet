@@ -1,12 +1,12 @@
-<div class="layoutdirector" style="">
+<div class="layoutdirector">
   <div>
       <ng-container #pcChild5>
       </ng-container>
  </div>
-<div style="display:block;width:100%">
+<div style="display:inline-block;width:100%">
 <mat-paginator #paginator
                class="angular-paginator"
-	       style="width:600px;display:block;margin-left:auto;"
+	       style="width:100%;display:block;margin:auto;"
                (page)="handlePageEvent($event)"
                [length]="length()"
                [pageSize]="pageSize()"
