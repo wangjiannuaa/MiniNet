@@ -5,6 +5,7 @@ import { PresidentComponent } from '../president/president.component';
 import { SignupComponent} from '../inside/signup/signup.component';
 import { SigninComponent} from '../inside/signin/signin.component';
 import { SignoutComponent} from '../inside/signout/signout.component';
+import { ChieftechniqueofficerComponent} from '../chieftechniqueofficer/chieftechniqueofficer.component';
  
 @Component({
   selector: 'bw-chief-executive-officer',
@@ -13,8 +14,9 @@ import { SignoutComponent} from '../inside/signout/signout.component';
     templateUrl: './chief-executive-officer.component.html',
 })
 export class ChiefExecutiveOfficerComponent {
-    @ViewChild('container1',{read:ViewContainerRef}) precontainerref!:ViewContainerRef;
+    @ViewChild('container1',{read:ViewContainerRef}) containerref!:ViewContainerRef;
     presidentComponentref!:ComponentRef<PresidentComponent>;
+       protagnistComponentref!:ComponentRef<ChieftechniqueofficerComponent>;
 
       @ViewChild('container2',{read:ViewContainerRef}) sigcontainerref!:ViewContainerRef;
 signupComponentref!:ComponentRef<SignupComponent>;
@@ -22,8 +24,13 @@ signinComponentref!:ComponentRef<SigninComponent>;
 signoutComponentref!:ComponentRef<SignoutComponent>;
     
     askPresident(event:Event):void{
-	this.presidentComponentref=this.precontainerref.createComponent(PresidentComponent);
+	this.presidentComponentref=this.containerref.createComponent(PresidentComponent);
     }
+
+    askProtagnist(event:Event):void{
+		this.protagnistComponentref=this.containerref.createComponent(ChieftechniqueofficerComponent);
+    }
+    
     askSignup(event:Event):void{
 	this.signupComponentref=this.sigcontainerref.createComponent(SignupComponent);
 

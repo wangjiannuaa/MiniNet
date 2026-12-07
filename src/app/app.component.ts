@@ -22,7 +22,7 @@ export class App implements AfterViewInit,AfterViewChecked{
     debut:boolean=true;
     
     @ViewChild('pcchild1')layoutpage!:LayoutpageComponent;
-    constructor(private aspectofview:Aspectofview,private matIconRegistry: MatIconRegistry,private domSanitizer: DomSanitizer){
+    constructor(private aspectofview:Aspectofview,private matIconRegistry: MatIconRegistry,private domSanitizer: DomSanitizer)    {
 	    this.matIconRegistry.addSvgIcon(
  "unicorn",
 		this.domSanitizer.bypassSecurityTrustResourceUrl("assets/unicorn_icon.svg")

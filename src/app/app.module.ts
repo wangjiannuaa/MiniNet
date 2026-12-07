@@ -44,8 +44,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component';
 import { SignoutComponent } from './inside/signout/signout.component';
 
-
 import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component';
+import { RolesComponent } from './roles/roles.component';
 @NgModule({
   declarations: [
     App,
@@ -72,11 +72,10 @@ import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-
     LayoutpagecubeComponent,
     IssueComponent,
     SVGComponent,
-      ProximityinfoComponent,
-          ChiefExecutiveOfficerComponent,
-      SignoutComponent,
-
-
+    ProximityinfoComponent,
+    ChiefExecutiveOfficerComponent,
+    SignoutComponent,
+    RolesComponent,
   ],
   imports: [
     BrowserModule,

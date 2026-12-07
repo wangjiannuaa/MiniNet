@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'bw-roles',
+  standalone: false,
+  styleUrl: './roles.component.scss',
+  templateUrl: './roles.component.html',
+})
+export class Roles {}

@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'bw-chieftechniqueofficer',
+  styleUrl: './chieftechniqueofficer.component.scss',
+  templateUrl: './chieftechniqueofficer.component.html',
+})
+export class Chieftechniqueofficer {}

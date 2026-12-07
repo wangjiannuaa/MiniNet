@@ -3,7 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { email, form, FormField, required} from '@angular/forms/signals';
 import { Userservice } from '../../User/userservice.service';
-import { PresidentComponent } from '../../president/president.component';
+import { RolesComponent } from '../../roles/roles.component';
 
 
 interface SignupData {
@@ -24,8 +24,8 @@ interface SignupData {
 export class SignupComponent {
     
     private host=inject(ElementRef<HTMLElement>);
-    @ViewChild('container1',{read:ViewContainerRef}) precontainerref!:ViewContainerRef;
-    presidentComponentref!:ComponentRef<PresidentComponent>;
+    @ViewChild('container1',{read:ViewContainerRef}) rolescontainerref!:ViewContainerRef;
+    rolesComponentref!:ComponentRef<RolesComponent>;
   SignupModel = signal<SignupData>({
 	role:"Manager",
 	shortid:"6b1521b",
@@ -61,9 +61,8 @@ export class SignupComponent {
       
   }
     askPresident(event:Event):void{
-	this.presidentComponentref=this.precontainerref.createComponent(PresidentComponent);
-	//	this.presidentComponentref.setInput('eventemitter',"receiveEvent($event)");
-	this.presidentComponentref.instance.eventemitter.subscribe(value => {this.receiveEvent(value);});
+	this.rolesComponentref=this.rolescontainerref.createComponent(RolesComponent);
+	this.rolesComponentref.instance.eventemitter.subscribe(value => {this.receiveEvent(value);});
 
     }
     ngAfterViewInit():void{
