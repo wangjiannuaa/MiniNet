@@ -1,4 +1,4 @@
-import {Component,inject,ElementRef} from '@angular/core';
+import {Component,inject,ElementRef,Input} from '@angular/core';
 import {FormBuilder, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {Observable} from 'rxjs';
 import {startWith, map} from 'rxjs/operators';
@@ -22,7 +22,7 @@ export const _filter = (opt: string[], value: string): string[] => {
  * @title Option groups autocomplete
  */
 @Component({
-  selector: 'bw-chieftechniqueofficer',
+    selector: 'bw-chieftechniqueofficer',
   styleUrl: './chieftechniqueofficer.component.scss',
   templateUrl: './chieftechniqueofficer.component.html',
   imports: [
@@ -36,9 +36,9 @@ export const _filter = (opt: string[], value: string): string[] => {
   ],
 })
 export class ChieftechniqueofficerComponent {
+           @Input() measure!:any;
     private host=inject(ElementRef<HTMLElement>);
   private _formBuilder = inject(FormBuilder);
-
   stateForm = this._formBuilder.group({
     stateGroup: '',
   });

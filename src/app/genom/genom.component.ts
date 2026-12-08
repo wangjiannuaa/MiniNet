@@ -12,11 +12,6 @@ import { ProximityinfoComponent } from '../proximityinfo/proximityinfo.component
     styles:[`.genom{display: flex;align-items:center;
 height:var(--genomheight);
 width:var(--genomwidth)} .genom::before{content:"🧬"}
-.genomfocus{display: flex;align-items:center;
-height:var(--genomheight);
-width:var(--genomwidth)}
-.genomfocus::before{content:"🧬"}
-
 `],
   styleUrl: './genom.component.scss',
     templateUrl: './genom.component.html',

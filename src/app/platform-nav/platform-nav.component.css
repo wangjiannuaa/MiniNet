@@ -3,25 +3,26 @@
     position: fixed;
     left:0px;
     top: 0px;
-    width: 50%;/*窗口尺寸的50%*/
+    width: fit-content;/*窗口尺寸的50%*/
 }/*菜单和菜新环境*/
-.sidenav-container {/*菜单新位置样式*/
-    display:inline-block;
-    background-color: violet;
+.fixurenav{
+    position:static;display:block;width:50%;height:100%;
 }
-.signnewstyle{/*上菜的新位置位于菜单旁*/
-    display: inline-block;
-    width:250px;
+
+.sidenav-container {/*菜单新位置样式*/
+    background-color: violet;
+    width:fit-content;height:fit-content;
+}
+.signnewstyle{/*上菜的新位置位于菜单旁doesntwork,因为嵌入式ng-container由施工地（厨房）的环境决定*/
+    width:fit-content;height:fit-content;display: float;float:right;
 }
 
 
 .sidenav {
-    width: 200px;
+    width: fit-content;
     background-color: violet;
 }
-mat-sidenav-content{
-    display:block;
-}
+
 
 .sidenav mat-toolbar {
     background: inherit;

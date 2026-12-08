@@ -26,7 +26,7 @@
   </div>
 
 @if(login){
-  <bw-platform-nav>
+  <bw-platform-nav (eventemitter)="receivenotification($event)">
     <div class="menuouterdiv">
       <div class="menuinnerdiv">
       <button matButton [matMenuTriggerFor]="menu">Menu</button>
@@ -44,9 +44,9 @@
       </div>
     </div>
     <div signnewplace>
-	<ng-container #container2> <!--dom container-->
+	<ng-container #container1> <!--dom container-->
 	</ng-container>
-    </div>                        <!--html content-->
+    </div>                        <!--html content for object linking,linksignal-->
   </bw-platform-nav>}
 
 </div>

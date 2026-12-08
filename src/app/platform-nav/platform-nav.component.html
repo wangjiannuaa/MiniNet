@@ -1,6 +1,7 @@
 @let isHandset = this.isHandset();
-<div class="platformnav">
-<div style="position:static;display:block">
+<div class="platformnav"><!--ship engine -->
+<div class="fixurenav"><!--fixure static控制节点 -->
+    
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #drawer class="sidenav"
     fixedInViewport
@@ -10,25 +11,26 @@
   >
     <mat-toolbar>Platform</mat-toolbar>
     <mat-nav-list>
-      <a mat-list-item href="#">Message Hub</a>
+      <a mat-list-item href="messagehub">Message Hub</a>
       <a mat-list-item href="#">SVG Library</a>
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>  <!-- Add Content Here -->
-    <ng-content></ng-content><!--菜单新位置-->
     
+    <ng-content></ng-content><!--菜单新位置-->
     <mat-toolbar>
        <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
           <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
-       </button>     
+       </button>
+       
     </mat-toolbar>
-  
-  
-  </mat-sidenav-content>
-</mat-sidenav-container>
+    
+ 
+  </mat-sidenav-content><!--drawer-->
+</mat-sidenav-container><!--container in line -->
 
-<div class="signnewstyle">
-  <ng-content select="[signnewplace]" > <!--控制节点在-->
+<div class="signnewstyle"><!--container in line -->
+  <ng-content select="[signnewplace]" >
   </ng-content> <!--菜单点上的菜摆在菜单旁-->
 </div>
  

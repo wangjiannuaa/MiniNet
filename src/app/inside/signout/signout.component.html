@@ -1,4 +1,4 @@
-<div class="signout">       
+<div class="signout" [ngStyle]="{'left.px':measure.left}">       
   <div class="button-row">
   <button matButton (click)="signout($event)">Signout</button>
   <button matButton (click)="signoutbyebye($event)">close</button>

@@ -49,6 +49,7 @@ import { RolesComponent } from './roles/roles.component';
 import { PlatformNavComponent } from './platform-nav/platform-nav.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
+
 @NgModule({
   declarations: [
     App,
@@ -100,7 +101,9 @@ import { MatListModule } from '@angular/material/list';
     MatProgressBarModule,
     HttpClientModule,
     MatSidenavModule,
-    MatListModule,
+      MatListModule,
+
+   
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

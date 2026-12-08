@@ -1,4 +1,4 @@
-import { Component,inject,ElementRef,Output,EventEmitter } from '@angular/core';
+import { Component,inject,Input,ElementRef,Output,EventEmitter } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
@@ -10,7 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 export class PresidentComponent {
     private host=inject(ElementRef<HTMLElement>);
     @Output() eventemitter = new EventEmitter<any>();
- 
+     @Input() measure!:any;
     presidentbyebye(event:Event){
 
 	this.eventemitter.emit('');
