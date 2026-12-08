@@ -47,11 +47,13 @@
     </mat-menu>
     </div>
       </div>
-<div  signnewplace>
-<ng-container #container2><!--高架一样难懂-->
-</ng-container>
-</div>
-      }
+      <div signnewplace><!--高架一样,html content监控源进行画面控制-->
+	<div class="signnewstyle">
+  <ng-container #container2><!--高架上的车内人员一样，dom container执行环境控制-->
+  </ng-container>
+	</div>
+      </div>
+  }
   </bw-platform-nav>
 
 }

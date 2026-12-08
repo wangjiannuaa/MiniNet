@@ -16,9 +16,7 @@
 .menuouterdiv{/*菜单旧位置样式*/
     display: block;
 }
-.menuouterdivnew{/*菜单新位置样式*/
-    display:inline-block;
-}
+
 .menuinnerdiv{
     display:float;
     float:left;
@@ -30,6 +28,9 @@
 .signouterdiv{/*菜单点出的菜摆在菜单下*/
     display: block;
     background-color: violet;
+}
+.signnewstyle{/*上菜的新位置位于菜单旁*/
+    display: inline-block;
 }
 
 
