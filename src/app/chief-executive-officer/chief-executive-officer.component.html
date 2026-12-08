@@ -15,19 +15,22 @@
   }
     </mat-menu>
     </div>
-</div>}
-<div class="presidentouterdiv">
-<ng-container #container1>
-</ng-container>
-</div>
+  </div>
 <div class="signouterdiv">
 <ng-container #container2>
 </ng-container>
 </div>
+  }
+<div class="presidentouterdiv">
+<ng-container #container1>
+</ng-container>
+</div>
+
 @if(login){
-<div class="platformnav">
+
   <bw-platform-nav>
     @if(login){
+ 
       <div class="menuouterdiv">
     <div class="menuinnerdiv">
 <button matButton [matMenuTriggerFor]="menu">Menu</button>
@@ -43,9 +46,14 @@
   }
     </mat-menu>
     </div>
-</div>}
-  </bw-platform-nav>
+      </div>
+<div  signnewplace>
+<ng-container #container2><!--高架一样难懂-->
+</ng-container>
 </div>
+      }
+  </bw-platform-nav>
+
 }
 
 </div>

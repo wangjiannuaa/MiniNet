@@ -42,6 +42,7 @@ export class SigninComponent {
     console.log('Logging in with:', credentials);
       // e.g., await this.authService.signin(credentials);
       this.eventemitter.emit(true);
+      	this.host.nativeElement.remove();
   }
     
 }

@@ -1,5 +1,5 @@
 @let isHandset = this.isHandset();
-
+<div class="platformnav">
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #drawer class="sidenav"
     fixedInViewport
@@ -15,17 +15,18 @@
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>
-         <ng-content> </ng-content>
+      <ng-content></ng-content><!--菜单新位置-->
+    
     <mat-toolbar>
- <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
+       <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
           <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
        </button>
-              <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
-          <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
-	      </button>
-	             <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
-          <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
-		     </button>
+       <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
+       <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
+       </button>
+       <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
+       <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
+      </button>
       
 		     
     </mat-toolbar>
@@ -33,3 +34,7 @@
   
   </mat-sidenav-content>
 </mat-sidenav-container>
+<div class="signnewstyle">
+  <ng-content select="[signnewplace]" ></ng-content><!--一个ng-content内菜单点上来的菜摆在菜单旁-->
+  </div>
+</div>

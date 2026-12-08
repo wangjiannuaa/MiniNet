@@ -14,6 +14,7 @@ export class SignoutComponent {
 	this.host.nativeElement.remove();
 	}
     signout(event:Event):void{
-	      this.eventemitter.emit(true);
+	this.eventemitter.emit(true);
+		this.host.nativeElement.remove();
     }
 }

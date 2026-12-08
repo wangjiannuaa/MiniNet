@@ -23,7 +23,7 @@ export class ChiefExecutiveOfficerComponent {
 signupComponentref!:ComponentRef<SignupComponent>;
 signinComponentref!:ComponentRef<SigninComponent>;
 signoutComponentref!:ComponentRef<SignoutComponent>;
-    login:boolean=false;    
+    login:boolean=false;
     askPresident(event:Event):void{
 	this.presidentComponentref=this.containerref.createComponent(PresidentComponent);
     }

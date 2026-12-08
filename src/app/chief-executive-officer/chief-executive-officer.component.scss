@@ -1,21 +1,23 @@
 @use '@angular/material' as mat;
 .ceo{
     position: fixed;
-    
     top: 0;
-    left: 0;    
-    display:flex,float;
-    flex-direction:column ;
-
-    height:min-content;
+    left: 0;
     border:2px solid whitesmoke;
     background-color: white;
+    
+    display:flex,float;
+    flex-direction:column ;
+    height:min-content;
+
 }
 
 
-.menuouterdiv{
+.menuouterdiv{/*菜单旧位置样式*/
     display: block;
-    width:min-content;
+}
+.menuouterdivnew{/*菜单新位置样式*/
+    display:inline-block;
 }
 .menuinnerdiv{
     display:float;
@@ -25,10 +27,12 @@
     display: block;
     background-color: violet;
 }
-.signouterdiv{
+.signouterdiv{/*菜单点出的菜摆在菜单下*/
     display: block;
     background-color: violet;
 }
+
+
 :host {
   @include mat.menu-overrides((
     container-shape: 12px,
