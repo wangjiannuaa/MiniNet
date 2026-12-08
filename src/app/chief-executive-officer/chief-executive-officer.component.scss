@@ -6,14 +6,11 @@
     border:2px solid whitesmoke;
     background-color: white;
     
-    display:flex,float;
-    flex-direction:column ;
-    height:min-content;
 
 }
 
 
-.menuouterdiv{/*菜单旧位置样式*/
+.menuouterdiv{/*菜单样式*/
     display: block;
 }
 
@@ -21,16 +18,15 @@
     display:float;
     float:left;
 }
-.presidentouterdiv{
-    display: block;
-    background-color: violet;
-}
 .signouterdiv{/*菜单点出的菜摆在菜单下*/
     display: block;
     background-color: violet;
 }
-.signnewstyle{/*上菜的新位置位于菜单旁*/
-    display: inline-block;
+
+
+.presidentouterdiv{
+    display: block;
+    background-color: violet;
 }
 
 

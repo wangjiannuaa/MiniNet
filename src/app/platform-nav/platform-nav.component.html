@@ -1,5 +1,6 @@
 @let isHandset = this.isHandset();
 <div class="platformnav">
+<div style="position:static;display:block">
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #drawer class="sidenav"
     fixedInViewport
@@ -11,7 +12,6 @@
     <mat-nav-list>
       <a mat-list-item href="#">Message Hub</a>
       <a mat-list-item href="#">SVG Library</a>
-      <a mat-list-item href="#">Link 3</a>
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>  <!-- Add Content Here -->
@@ -26,9 +26,12 @@
   
   </mat-sidenav-content>
 </mat-sidenav-container>
-<div class="betweengap"></div>
 
-  <ng-content select="[signnewplace]" >
-  </ng-content><!--菜单点上的菜摆在菜单旁-->
+<div class="signnewstyle">
+  <ng-content select="[signnewplace]" > <!--控制节点在-->
+  </ng-content> <!--菜单点上的菜摆在菜单旁-->
+</div>
  
+
+</div>
 </div>

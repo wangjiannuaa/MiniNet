@@ -164,7 +164,7 @@ class IssueRecord implements TableHead,TableTail, Issue{
    connectbycol():void{}
 
 }
-type CodeId = ObjectId;
+type CodeId = ObjectId;/*代码是思维产品*/
 interface Code{
     _id: CodeId;
     dateandtime: Date;

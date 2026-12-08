@@ -1,17 +1,19 @@
 .platformnav{
     height: 100%;
     position: fixed;
-    display: block;
     left:0px;
-}
+    top: 0px;
+    width: 50%;/*窗口尺寸的50%*/
+}/*菜单和菜新环境*/
 .sidenav-container {/*菜单新位置样式*/
     display:inline-block;
     background-color: violet;
 }
-.betweengap{
+.signnewstyle{/*上菜的新位置位于菜单旁*/
     display: inline-block;
-    width:50px;
+    width:250px;
 }
+
 
 .sidenav {
     width: 200px;

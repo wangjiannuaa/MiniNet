@@ -1,61 +1,52 @@
-<div class="ceo">        @if(!login){
+<div class="ceo">
+  @if(!login){
   <div class="menuouterdiv">
     <div class="menuinnerdiv">
-
-<button matButton [matMenuTriggerFor]="menu">Menu</button>
-<mat-menu #menu="matMenu">
-  @if(!login){
-  <button mat-menu-item  (click)="askSignup($event)">Signup</button>
-  <button mat-menu-item (click)="askSignin($event)">Signin</button>
-  }
-  @if(login){
-  <button mat-menu-item (click)="askPresident($event)">President</button>
-  <button mat-menu-item (click)="askProtagnist($event)">Protagnist</button>
-    <button mat-menu-item (click)="askSignout($event)">Signout</button>
-  }
-    </mat-menu>
+      <button matButton [matMenuTriggerFor]="menu">Menu</button>
+      <mat-menu #menu="matMenu">
+	@if(!login){
+	<button mat-menu-item  (click)="askSignup($event)">Signup</button>
+	<button mat-menu-item (click)="askSignin($event)">Signin</button>
+	}
+	@if(login){
+	<button mat-menu-item (click)="askPresident($event)">President</button>
+	<button mat-menu-item (click)="askProtagnist($event)">Protagnist</button>
+	<button mat-menu-item (click)="askSignout($event)">Signout</button>
+	}
+      </mat-menu>
     </div>
   </div>
-<div class="signouterdiv">
-<ng-container #container2>
-</ng-container>
-</div>
-  }
-<div class="presidentouterdiv">
-<ng-container #container1>
-</ng-container>
-</div>
+  <div class="signouterdiv">
+    <ng-container #container2>
+    </ng-container>
+  </div>}
+  <div class="presidentouterdiv">
+    <ng-container #container1>
+    </ng-container>
+  </div>
 
 @if(login){
-
   <bw-platform-nav>
-    @if(login){
- 
-      <div class="menuouterdiv">
-    <div class="menuinnerdiv">
-<button matButton [matMenuTriggerFor]="menu">Menu</button>
-<mat-menu #menu="matMenu">
-  @if(!login){
-  <button mat-menu-item  (click)="askSignup($event)">Signup</button>
-  <button mat-menu-item  (click)="askSignin($event)">Signin</button>
-  }
-  @if(login){
-  <button mat-menu-item (click)="askPresident($event)">President</button>
-  <button mat-menu-item (click)="askProtagnist($event)">Protagnist</button>
-  <button mat-menu-item (click)="askSignout($event)">Signout</button>
-  }
-    </mat-menu>
+    <div class="menuouterdiv">
+      <div class="menuinnerdiv">
+      <button matButton [matMenuTriggerFor]="menu">Menu</button>
+      <mat-menu #menu="matMenu">
+	@if(!login){
+	<button mat-menu-item  (click)="askSignup($event)">Signup</button>
+	<button mat-menu-item  (click)="askSignin($event)">Signin</button>
+	}
+	@else{
+	<button mat-menu-item (click)="askPresident($event)">President</button>
+	<button mat-menu-item (click)="askProtagnist($event)">Protagnist</button>
+	<button mat-menu-item (click)="askSignout($event)">Signout</button>
+	}
+      </mat-menu>
+      </div>
     </div>
-      </div>
-      <div signnewplace><!--高架一样,html content监控源进行画面控制-->
-	<div class="signnewstyle">
-  <ng-container #container2><!--高架上的车内人员一样，dom container执行环境控制-->
-  </ng-container>
-	</div>
-      </div>
-  }
-  </bw-platform-nav>
-
-}
+    <div signnewplace>
+	<ng-container #container2> <!--dom container-->
+	</ng-container>
+    </div>                        <!--html content-->
+  </bw-platform-nav>}
 
 </div>
