@@ -49,7 +49,7 @@ import { RolesComponent } from './roles/roles.component';
 import { PlatformNavComponent } from './platform-nav/platform-nav.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
-
+import { MediaPlayerComponent } from "./Media/media-player/media-player.component";
 @NgModule({
   declarations: [
     App,
@@ -80,7 +80,7 @@ import { MatListModule } from '@angular/material/list';
     ChiefExecutiveOfficerComponent,
     SignoutComponent,
     RolesComponent,
-    PlatformNavComponent,
+    PlatformNavComponent,     
   ],
   imports: [
     BrowserModule,
@@ -102,7 +102,7 @@ import { MatListModule } from '@angular/material/list';
     HttpClientModule,
     MatSidenavModule,
       MatListModule,
-
+ MediaPlayerComponent,
    
   ],
   providers: [
