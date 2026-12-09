@@ -1,4 +1,4 @@
-import {Component,inject,ElementRef,Input,AfterContentInit,SimpleChanges,OnChanges,OnInit,ChangeDetectorRef,ChangeDetectionStrategy} from '@angular/core';
+import {Component,inject,ElementRef,Input,SimpleChanges,OnInit} from '@angular/core';
 import {NgStyle } from '@angular/common';
 import {FormBuilder, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {Observable} from 'rxjs';
@@ -8,7 +8,7 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
-//import { ComponentLifeOn } from '../component-life.ts'
+import { Componentlife } from '../componentlife'
 export interface StateGroup {
   letter: string;
   names: string[];
@@ -37,11 +37,10 @@ export const _filter = (opt: string[], value: string): string[] => {
       MatButtonModule,
       NgStyle,
   ],
-    changeDetection:ChangeDetectionStrategy.OnPush,
 }
 
 	  )
-export class ChieftechniqueofficerComponent implements OnChanges  {
+export class ChieftechniqueofficerComponent extends Componentlife  {
            @Input() measure!:any;
     private host=inject(ElementRef<HTMLElement>);
     private _formBuilder = inject(FormBuilder);
@@ -149,7 +148,8 @@ export class ChieftechniqueofficerComponent implements OnChanges  {
 
   stateGroupOptions: Observable<StateGroup[]>;
 
-    constructor(private cdr:ChangeDetectorRef) {
+    constructor() {
+	super();
     this.stateGroupOptions = this.stateForm.get('stateGroup')!.valueChanges.pipe(
       startWith(''),
       map(value => this._filterGroup(value || '')),
@@ -169,9 +169,12 @@ export class ChieftechniqueofficerComponent implements OnChanges  {
 	this.host.nativeElement.remove();
     }
 
-    ngAfterContentInit():void{	this.host.nativeElement.firstChild.style.left=this.measure.left;}
+    override  ngAfterContentInit():void{
+	super.ngAfterContentInit();
+	this.host.nativeElement.firstChild.style.left=this.measure.left;}
     
-    ngOnInit():void{
+    override   ngOnInit():void{
+	super.ngOnInit();
 //	this.renderer.setStyle(this.host.nativeElement.firstChild,'left',this.measure.left);
 	this.host.nativeElement.firstChild.style.left=this.measure.left;
     }
@@ -189,8 +192,9 @@ export class ChieftechniqueofficerComponent implements OnChanges  {
 	
     }
   */  
-    ngOnChanges(changes: SimpleChanges): void{/*likely,system configuration on disk change*/
-	// 
+   override    ngOnChanges(changes: SimpleChanges): void{/*likely,system configuration on disk change*/
+	//
+	
 	const change = changes['measure'];
 	if(change){
 	    console.log('Previous:',change.previousValue);
