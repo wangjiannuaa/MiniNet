@@ -27,12 +27,12 @@ signinComponentref!:ComponentRef<SigninComponent>;
     login:boolean=false;
     askPresident(event:Event):void{
 	this.presidentComponentref=this.containerref.createComponent(PresidentComponent);
-		this.presidentComponentref?.setInput('measure',this.measureforsignoutcomp);
+		this.presidentComponentref.setInput('measure',this.measureforsignoutcomp);
     }
 
     askProtagnist(event:Event):void{
 	this.protagnistComponentref=this.containerref.createComponent(ChieftechniqueofficerComponent);
-		this.protagnistComponentref?.setInput('measure',this.measureforsignoutcomp);
+		this.protagnistComponentref.setInput('measure',this.measureforsignoutcomp);
     }
     /*以下两个菜单项不需要尺寸调整*/
     askSignup(event:Event):void{
@@ -49,8 +49,8 @@ signinComponentref!:ComponentRef<SigninComponent>;
     
     askSignout(event:Event):void{
 	this.signoutComponentref=this.containerref.createComponent(SignoutComponent);
-	this.signoutComponentref?.setInput('measure',this.measureforsignoutcomp);
-		this.signoutComponentref.instance.eventemitter.subscribe(value => {this.receiveoutEvent(value);});
+	this.signoutComponentref.instance.eventemitter.subscribe(value => {this.receiveoutEvent(value);});
+		this.signoutComponentref.setInput('measure',this.measureforsignoutcomp);
     }  
     receiveoutEvent(event:boolean){ this.login=(event ==true)?false:true;
                                     this.eventemitter.emit((event ==true)?false:true);}

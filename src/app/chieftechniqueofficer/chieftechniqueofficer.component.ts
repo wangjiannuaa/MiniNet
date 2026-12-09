@@ -1,4 +1,5 @@
-import {Component,inject,ElementRef,Input} from '@angular/core';
+import {Component,inject,ElementRef,Input,AfterContentInit,SimpleChanges,OnChanges,OnInit,ChangeDetectorRef,ChangeDetectionStrategy} from '@angular/core';
+import {NgStyle } from '@angular/common';
 import {FormBuilder, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {Observable} from 'rxjs';
 import {startWith, map} from 'rxjs/operators';
@@ -7,6 +8,7 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
+//import { ComponentLifeOn } from '../component-life.ts'
 export interface StateGroup {
   letter: string;
   names: string[];
@@ -32,13 +34,18 @@ export const _filter = (opt: string[], value: string): string[] => {
     MatInputModule,
     MatAutocompleteModule,
       AsyncPipe,
-          MatButtonModule,
+      MatButtonModule,
+      NgStyle,
   ],
-})
-export class ChieftechniqueofficerComponent {
+    changeDetection:ChangeDetectionStrategy.OnPush,
+}
+
+	  )
+export class ChieftechniqueofficerComponent implements OnChanges  {
            @Input() measure!:any;
     private host=inject(ElementRef<HTMLElement>);
-  private _formBuilder = inject(FormBuilder);
+    private _formBuilder = inject(FormBuilder);
+    private stopchange:boolean=false;
   stateForm = this._formBuilder.group({
     stateGroup: '',
   });
@@ -142,7 +149,7 @@ export class ChieftechniqueofficerComponent {
 
   stateGroupOptions: Observable<StateGroup[]>;
 
-  constructor() {
+    constructor(private cdr:ChangeDetectorRef) {
     this.stateGroupOptions = this.stateForm.get('stateGroup')!.valueChanges.pipe(
       startWith(''),
       map(value => this._filterGroup(value || '')),
@@ -159,10 +166,38 @@ export class ChieftechniqueofficerComponent {
     return this.stateGroups;
   }
   protagnistbyebye(event:Event){
-
 	this.host.nativeElement.remove();
     }
 
-
+    ngAfterContentInit():void{	this.host.nativeElement.firstChild.style.left=this.measure.left;}
+    
+    ngOnInit():void{
+//	this.renderer.setStyle(this.host.nativeElement.firstChild,'left',this.measure.left);
+	this.host.nativeElement.firstChild.style.left=this.measure.left;
+    }
+/*    ngAfterContentInit():void{
+	if(false) {
+	    this.stopchange=true;
+	    //  this.cdr.markForCheck();
+	    this.cdr.detectChanges();
+	}
+    }
+    ngAfterContentChecked():void{
+	
+    }
+    ngAfterContentInit():void{
+	
+    }
+  */  
+    ngOnChanges(changes: SimpleChanges): void{/*likely,system configuration on disk change*/
+	// 
+	const change = changes['measure'];
+	if(change){
+	    console.log('Previous:',change.previousValue);
+	    console.log('Current:',change.currentValue);
+	    console.log('Firstchange:',change.firstChange);
+	     
+	}
+    }
     
 }
