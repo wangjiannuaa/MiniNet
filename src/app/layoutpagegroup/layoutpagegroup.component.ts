@@ -1,9 +1,4 @@
 import { Component,Input,AfterContentChecked,inject,viewChildren } from '@angular/core';
-import { MatGridListModule} from '@angular/material/grid-list';
-import { MatPaginatorModule} from '@angular/material/paginator';
-import { MatInputModule} from '@angular/material/input';
-import { MatFormFieldModule} from '@angular/material/form-field';
-import { FormsModule} from '@angular/forms';
 import { LayoutpageComponent } from '../layoutpage/layoutpage.component';
 import { Aspectofview } from '../aspectofview.llm';
 import { Aspectofcomponent } from '../aspectofcomponent.service';
@@ -11,9 +6,10 @@ import { Aspectofcomponent } from '../aspectofcomponent.service';
 //sliding window refresh
 @Component({
   selector: 'bw-layoutpagegroup',
-  standalone: false,
+    standalone: true,
   styleUrl: './layoutpagegroup.component.scss',
-  templateUrl: './layoutpagegroup.component.html',
+    templateUrl: './layoutpagegroup.component.html',
+    imports:[LayoutpageComponent],
 })
 export class LayoutpagegroupComponent {
     public aview = inject(Aspectofview);

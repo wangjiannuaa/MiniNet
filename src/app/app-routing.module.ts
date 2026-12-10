@@ -2,12 +2,11 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LayoutstartpointComponent } from './layoutstartpoint/layoutstartpoint.component' ;
 import { MediaPlayerComponent } from './Media/media-player/media-player.component' ;
+import { SelfTestOnLaunchComponent } from './self-test-on-launch/self-test-on-launch.component';
 
-/*const routes: Routes = [{path:'messagehub',component:LayoutstartpointComponent,pathMatch:'full'},
-			{path:'**' ,redirectTo:'/'}];*/
-
-export const routes: Routes =[{path:'',component:LayoutstartpointComponent,pathMatch:'full'},
+export const routes: Routes =[{path:'messagehub',component:LayoutstartpointComponent,pathMatch:'full'},
 			      {path:'mediaplayer',component:MediaPlayerComponent,pathMatch:'full'},
+			      {path:'**' ,component:SelfTestOnLaunchComponent,pathMatch:'full'},
     ];
 
 @NgModule({

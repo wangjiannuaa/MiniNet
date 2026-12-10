@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'bw-neuron',
-  standalone: false,
+  standalone: true,
   styleUrl: './neuron.component.scss',
-  templateUrl: './neuron.component.html',
+    templateUrl: './neuron.component.html',
+    imports:[],
 })
 export class NeuronComponent {
     infocusing:boolean=false;

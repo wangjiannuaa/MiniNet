@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'bw-net',
-  standalone: false,
+  standalone: true,
   styleUrl: './net.component.scss',
-  templateUrl: './net.component.html',
+    templateUrl: './net.component.html',
+    imports:[],
 })
 export class NetComponent {}

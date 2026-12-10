@@ -2,12 +2,23 @@ import { Component,Input,ElementRef,ContentChild,AfterContentChecked,viewChild,s
 import { EABI } from '../eabi.message';
 import { GenomComponent  } from '../genom/genom.component';
 import { NeuronComponent } from '../neuron/neuron.component';
+import { BaseComponent } from '../base/base.component';
+import { NetComponent } from '../net/net.component';
+import { CartComponent } from '../cart/cart.component';
+import { IssueComponent } from '../issue/issue.component';
+
 import { Aspectofview } from '../aspectofview.llm';
 @Component({
   selector: 'bw-mxwidget',
-  standalone: false,
+  standalone: true,
   styleUrl: './mxwidget.component.scss',
-  templateUrl: './mxwidget.component.html',
+    templateUrl: './mxwidget.component.html',
+    imports:[GenomComponent,
+	     NeuronComponent,
+	     BaseComponent,
+	     NetComponent,
+	     CartComponent,
+	     IssueComponent],
 })
 export class MXwidgetComponent {
         public aview = inject(Aspectofview);

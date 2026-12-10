@@ -8,7 +8,7 @@ import { Aspectofview } from '../aspectofview.llm';
 
 @Component({
     selector: 'bw-layoutdirector',
-    standalone: false,
+    standalone: true,
     host:{'[style.--downwardtop]':'downwardtop','[style.--downwardleft]':'downwardleft',
 	  '[style.--upwardtop]':'upwardtop','[style.--upwardleft]':'upwardleft'
 	 },
@@ -29,6 +29,7 @@ height:50;
     styleUrl: './layoutdirector.component.scss',
     templateUrl: './layoutdirector.component.html',
     encapsulation:ViewEncapsulation.Emulated,
+    imports:[MatIconModule,MatButtonModule,MatToolbarModule,MatPaginatorModule],
 })
 
 

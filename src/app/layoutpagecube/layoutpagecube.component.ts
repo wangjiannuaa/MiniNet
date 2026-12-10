@@ -7,9 +7,10 @@ import { LayoutdirectorComponent } from '../layoutdirector/layoutdirector.compon
 
 @Component({
   selector: 'bw-layoutpagecube',
-  standalone: false,
+  standalone: true,
   styleUrl: './layoutpagecube.component.scss',
-  templateUrl: './layoutpagecube.component.html',
+    templateUrl: './layoutpagecube.component.html',
+    imports:[LayoutdirectorComponent],
 })
 export class LayoutpagecubeComponent {
     @Input() layoutpagecube!:any;

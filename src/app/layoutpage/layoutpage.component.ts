@@ -3,7 +3,7 @@ import { MXwidgetComponent } from '../mxwidget/mxwidget.component';
 import { Aspectofview } from '../aspectofview.llm';
 @Component({ 
   selector: 'bw-layoutpage',
-    standalone: false,
+    standalone: true,
     host:{'[style.--layoutpageheight]':'layoutpageht',
 	  '[style.--layoutpagewidth]':'layoutpagewh'},
     styles:[`.layoutpage{display: block;
@@ -11,6 +11,7 @@ import { Aspectofview } from '../aspectofview.llm';
               width:var(--layoutpagewidth)}`],
     styleUrl: './layoutpage.component.scss',
     templateUrl: './layoutpage.component.html',
+    imports:[MXwidgetComponent],
 })
 export class LayoutpageComponent {
      @Input() layoutpage!:any;

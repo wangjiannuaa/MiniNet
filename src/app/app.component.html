@@ -1,18 +1,14 @@
 <main class="main" (keydown.enter)="bubble($event)">
 
   <div>
- 
    <bw-chief-executive-officer (eventemitter)="setloginstate($event)"/>
  </div>
   @if (isLoggedin){
  <div>
-
     <div [class]= "debut ? 'debutgrouppageheader' : 'grouppageheader'">
       <bw-media-player #pcchild1>
       </bw-media-player>
     </div>
-   
-
  </div>
  
   }

@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'bw-issue',
-  standalone: false,
+  standalone: true,
   styleUrl: './issue.component.scss',
-  templateUrl: './issue.component.html',
+    templateUrl: './issue.component.html',
+    imports:[],
 })
 export class IssueComponent {}

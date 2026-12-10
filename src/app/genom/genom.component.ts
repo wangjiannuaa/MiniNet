@@ -4,10 +4,10 @@ import { SVGComponent } from '../svg/svg.component';
 import { MessageHub } from '../MessageHub/message-hub.service';
 import { LayoutpagegroupComponent } from '../layoutpagegroup/layoutpagegroup.component';
 import { ProximityinfoComponent } from '../proximityinfo/proximityinfo.component';
-
+import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'bw-genom',
-    standalone: false,
+    standalone: true,
     host:{'[style.--genomheight]':'genomht','[style.--genomwidth]':'genomwh'},
     styles:[`.genom{display: flex;align-items:center;
 height:var(--genomheight);
@@ -15,7 +15,7 @@ width:var(--genomwidth)} .genom::before{content:"🧬"}
 `],
   styleUrl: './genom.component.scss',
     templateUrl: './genom.component.html',
-
+    imports:[MatButtonModule],
 })
     //changeDetection: ChangeDetectionStrategy.OnPush,,ChangeDetectionStrategy
 

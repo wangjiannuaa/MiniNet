@@ -19,9 +19,10 @@ export interface PeriodicElement {
 
 @Component({
   selector: 'bw-self-test-on-launch',
-  standalone: false,
+  standalone:true,
   styleUrl: './self-test-on-launch.component.scss',
-  templateUrl: './self-test-on-launch.component.html',
+    templateUrl: './self-test-on-launch.component.html',
+    imports:[MatTableModule],
 })
 export class SelfTestOnLaunchComponent {
 

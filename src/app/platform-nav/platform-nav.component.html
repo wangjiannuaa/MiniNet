@@ -24,10 +24,7 @@
           <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
        </button>
     </mat-toolbar>
-    @if(isNavigating()){
-<div class="loading-bar">Loading... </div>
-}
-    <router-outlet />
+<router-outlet />
   </mat-sidenav-content><!--drawer-->
 </mat-sidenav-container><!--container in line -->
 
@@ -35,7 +32,12 @@
   <ng-content select="[signnewplace]" >
   </ng-content> <!--菜单点上的菜摆在菜单旁-->
 </div>
- 
-
 </div>
+     @if(isNavigating()){
+<div class="loading-bar">Loading... </div>
+}
+    
+
+
+
 </div>

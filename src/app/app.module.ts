@@ -43,7 +43,6 @@ import { SVGComponent } from './svg/svg.component';
 import { HttpClientModule } from '@angular/common/http';
 import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component';
 import { SignoutComponent } from './inside/signout/signout.component';
-
 import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component';
 import { RolesComponent } from './roles/roles.component';
 import { PlatformNavComponent } from './platform-nav/platform-nav.component';
@@ -63,22 +62,10 @@ import { routes} from './app-routing.module';
     AttendeeComponent,
     AICommandHistoryListComponent,
     REPLComponent,
-    SelfTestOnLaunchComponent,
-    LayoutdirectorComponent,
-    LayoutpageComponent,
-    LayoutpagegroupComponent,
-    LayoutstartpointComponent,
-    MXwidgetComponent,
-    BaseComponent,
-    NetComponent,
-    CartComponent,
-    GenomComponent,
-    NeuronComponent,
+
     OrderComponent,
     TicketComponent,
     LedgerComponent,
-    LayoutpagecubeComponent,
-    IssueComponent,
     SVGComponent,
     ProximityinfoComponent,
     ChiefExecutiveOfficerComponent,
@@ -106,8 +93,9 @@ import { routes} from './app-routing.module';
     HttpClientModule,
     MatSidenavModule,
       MatListModule,
- MediaPlayerComponent,
-   
+      MediaPlayerComponent,
+      LayoutstartpointComponent,
+          SelfTestOnLaunchComponent,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
