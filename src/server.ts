@@ -153,8 +153,8 @@ class IssueRecord implements TableHead,TableTail, Issue{
 	this._id=_id;
 	this._userid=_userid;
 	this.name=name;
-	 this.issuetext=issuetext;
-	 this.issuefragment=issuefragment;
+	this.issuetext=issuetext;
+	this.issuefragment=issuefragment;
      }
 
     
@@ -178,11 +178,11 @@ class CodeRecord implements TableHead,TableTail,Code
 {
     constructor(public _id: CodeId, public _userid: UserId, public dateandtime: Date ,
 		public codelevel: string,public codebody:string){
-	this._id=_id;
-	this.dateandtime=dateandtime;
+    this._id=_id;
+    this.dateandtime=dateandtime;
     this._userid=_userid;
     this.codelevel=codelevel;
-	this.codebody=codebody;//store as a graph
+    this.codebody=codebody;//store as a graph
 	
     }
     selectrow():void{}
@@ -208,7 +208,7 @@ class MessageRecord implements TableHead,TableTail,Message
     
     constructor(public _id: MessageId, public name: string, public messagelevel: string,public messagebody:string,
 		public    _from: UserId,
-	public	_to: UserId,
+   public	_to: UserId,
    public about: any
 	       ){
 	    this._id=_id;
@@ -311,19 +311,25 @@ class MotherBoard implements plugin,addon,devicedriver{
 	      redirect: false,
 	  }),
       );
-
  
 	/**
  * Handle all other requests by rendering the Angular application.
  */
       app.use((req, res, next) => {
+	  console.log("req.path:",req.path);
+	  console.log("req.baseUrl:",req.baseUrl);
+	  console.log("req.url:",req.url);
+	  console.log("browserDistFolder:",browserDistFolder);
+	  console.log(":",join(browserDistFolder,'/../../../src/index.html'));
+		  
 	  angularApp
 	      .handle(req)
 	      .then((response) =>
 		  response ? writeResponseToNodeResponse(response, res) : next(),
 		   ).catch(next);
-      });
-	
+      
+	  });
+
       app.use(express.json());
 
       app.get('/api/selftest/:syntax', (req, res) => {

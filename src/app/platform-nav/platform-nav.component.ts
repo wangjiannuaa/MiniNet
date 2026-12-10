@@ -27,7 +27,7 @@ export class PlatformNavComponent {
 
     ngAfterViewInit():void{
 
-	const measure={left:this.host.nativeElement.firstChild.offsetWidth};
+	const measure={left:this.host.nativeElement.firstChild.firstChild.offsetWidth};
 	this.eventemitter.emit(measure);
     }
     constructor(private router: Router){

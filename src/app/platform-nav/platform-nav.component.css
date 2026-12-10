@@ -3,10 +3,10 @@
     position: fixed;
     left:0px;
     top: 0px;
-    width: fit-content;/*窗口尺寸的50%*/
+    width: 100%;/*窗口尺寸%*/
 }/*菜单和菜新环境*/
 .fixurenav{
-    position:static;display:block;width:50%;height:100%;
+    position:static;display:block;width:fit-content;height:100%;
 }
 
 .sidenav-container {/*菜单新位置样式*/

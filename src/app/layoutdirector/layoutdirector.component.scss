@@ -16,8 +16,9 @@
   flex: 1 1 auto;
 }
 .layoutdirector{
+    margin:auto;
     display:block;
-    width:100%;
+    width:fit-content;
 }
 .layoutdirectorbuttonup {
     position:fixed;
