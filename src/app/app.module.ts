@@ -50,6 +50,10 @@ import { PlatformNavComponent } from './platform-nav/platform-nav.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { MediaPlayerComponent } from "./Media/media-player/media-player.component";
+import { provideRouter} from '@angular/router';
+import { routes} from './app-routing.module';
+
+
 @NgModule({
   declarations: [
     App,
@@ -109,7 +113,7 @@ import { MediaPlayerComponent } from "./Media/media-player/media-player.componen
     provideBrowserGlobalErrorListeners(),
     provideClientHydration(),
     provideNativeDateAdapter(),
-    //    provideHttpClient(),
+      provideRouter(routes),
   ],
   bootstrap: [App],
 })

@@ -1,4 +1,5 @@
 @let isHandset = this.isHandset();
+
 <div class="platformnav"><!--ship engine -->
 <div class="fixurenav"><!--fixure static控制节点 -->
     
@@ -11,8 +12,8 @@
   >
     <mat-toolbar>Platform</mat-toolbar>
     <mat-nav-list>
-      <a mat-list-item href="messagehub">Message Hub</a>
-      <a mat-list-item href="#">SVG Library</a>
+      <a mat-list-item routerLink="messagehub" routerLinkActive="active">Message Hub</a>
+      <a mat-list-item routerLink="mediaplayer" routerLinkActive="active">SVG Library</a>
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>  <!-- Add Content Here -->
@@ -22,10 +23,11 @@
        <button type="button" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
           <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
        </button>
-       
     </mat-toolbar>
-    
- 
+    @if(isNavigating()){
+<div class="loading-bar">Loading... </div>
+}
+    <router-outlet />
   </mat-sidenav-content><!--drawer-->
 </mat-sidenav-container><!--container in line -->
 
