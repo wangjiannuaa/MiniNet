@@ -16,6 +16,7 @@ width:var(--genomwidth)} .genom::before{content:"🧬"}
   styleUrl: './genom.component.scss',
     templateUrl: './genom.component.html',
     imports:[MatButtonModule],
+    providers:[MessageHub],
 })
     //changeDetection: ChangeDetectionStrategy.OnPush,,ChangeDetectionStrategy
 

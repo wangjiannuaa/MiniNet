@@ -22,9 +22,7 @@ import { AICommandHistoryListComponent } from './facade/aicommand-history-list/a
 import { REPLComponent } from './facade/repl/repl.component';
 import { SelfTestOnLaunchComponent } from './self-test-on-launch/self-test-on-launch.component';
 import { MatTableModule } from '@angular/material/table';
-import { LayoutdirectorComponent } from './layoutdirector/layoutdirector.component';
 import { LayoutpageComponent } from './layoutpage/layoutpage.component';
-import { LayoutpagegroupComponent } from './layoutpagegroup/layoutpagegroup.component';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatInputModule } from '@angular/material/input';
 import { LayoutstartpointComponent } from './layoutstartpoint/layoutstartpoint.component';
@@ -37,10 +35,9 @@ import { NeuronComponent } from './neuron/neuron.component';
 import { OrderComponent } from './order/order.component';
 import { TicketComponent } from './ticket/ticket.component';
 import { LedgerComponent } from './ledger/ledger.component';
-import { LayoutpagecubeComponent } from './layoutpagecube/layoutpagecube.component';
 import { IssueComponent } from './issue/issue.component';
 import { SVGComponent } from './svg/svg.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule,provideHttpClient } from '@angular/common/http';
 import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component';
 import { SignoutComponent } from './inside/signout/signout.component';
 import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component';
@@ -50,8 +47,9 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { MediaPlayerComponent } from "./Media/media-player/media-player.component";
 import { provideRouter} from '@angular/router';
-import { routes} from './app-routing.module';
-
+import { RealityinfoComponent } from './realityinfo/realityinfo.component';
+//import { routes} from './app-routing.module';
+//import { provideHttpClient } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -62,7 +60,6 @@ import { routes} from './app-routing.module';
     AttendeeComponent,
     AICommandHistoryListComponent,
     REPLComponent,
-
     OrderComponent,
     TicketComponent,
     LedgerComponent,
@@ -75,7 +72,7 @@ import { routes} from './app-routing.module';
   ],
   imports: [
     BrowserModule,
-    FacadeModule,
+      FacadeModule,
     MatAutocompleteModule,
     AppRoutingModule,
     MatDatepickerModule,
@@ -92,16 +89,16 @@ import { routes} from './app-routing.module';
     MatProgressBarModule,
     HttpClientModule,
     MatSidenavModule,
-      MatListModule,
-      MediaPlayerComponent,
-      LayoutstartpointComponent,
-          SelfTestOnLaunchComponent,
+    MatListModule,
+    MediaPlayerComponent,
+    LayoutstartpointComponent,
+      SelfTestOnLaunchComponent,
+      RealityinfoComponent,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideClientHydration(),
     provideNativeDateAdapter(),
-      provideRouter(routes),
   ],
   bootstrap: [App],
 })

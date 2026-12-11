@@ -1,18 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Observable, of as ObservableOf } from 'rxjs';
-import { HttpClient,HttpHeaders} from '@angular/common/http';
-@Injectable({
-  providedIn: 'root',
-})
+import { HttpClient } from '@angular/common/http';
+@Injectable()
 export class LauncherService {
     constructor(private http:HttpClient){}
   observeLauncherTest():Observable<any>{
-
-	let observableany = this.http.get<any>(
-	    '/api/selftest/syntax');
-
-
-	return observableany;
-    }
-
+      return this.http.get<any>('/api/selftest/syntax',{observe:"body",responseType:"json"});}
 }

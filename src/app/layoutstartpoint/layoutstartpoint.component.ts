@@ -16,13 +16,13 @@ import {NgIf } from '@angular/common';
 export class LayoutstartpointComponent implements OnInit {
 
     layoutpagecubecomponent=viewChild(LayoutpagecubeComponent);
-    messagehistory!:any;
+    messagehistory:any=[];
     messagesearchresult!:any;
     messages:any=[];
     focusmessagerecord:string="Ex. It makes me feel...";
     ngOnInit() {
-	this.http.get<any>(`/api/manager/messagehistory`).subscribe((res)=> {this.messagehistory=res.messagehistory;});
-	this.http2.get<any>(`/abi/message/genom`).subscribe((res)=> {this.messages=res.resmessages;});
+	this.http.get<any>(`/api/manager/messagehistory`).subscribe((res)=> {this.messagehistory=res.messagehistoryserver;});
+	this.http2.get<any>(`/abi/message/genom`).subscribe((res)=> {this.messages=res.messagesserver;});
 	
     }
     constructor(private http:HttpClient,private http2:HttpClient){}

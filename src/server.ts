@@ -265,7 +265,7 @@ class MotherBoard implements plugin,addon,devicedriver{
 
 
 
-    return "brandname:"+this.brandname+"typename:"+this.typename+this.devicedrivername+"devicedrivername"+"pass";}
+      return "brandname:"+this.brandname+"typename:"+this.typename+"devicedrivername:"+this.devicedrivername+"state:"+"pass";}
   plugin():void{}
   plugout():void{}
   register():void{}
@@ -332,13 +332,13 @@ class MotherBoard implements plugin,addon,devicedriver{
 
       app.use(express.json());
 
-      app.get('/api/selftest/:syntax', (req, res) => {
+      app.get('/api/selftest/:syntax', async (req, res) => {
    
-      res.status(200).json({selftest:[{position:1,name:"motherboard",status:instance.selftest()}]});
+       await res.status(200).json({selftest:[{position:1,name:"motherboard",status:instance.selftest()}]});
       });
-      app.get('/api/manager/:messagehistory', (req, res) => {
+      app.get('/api/manager/:messagehistory', async (req, res) => {
 
-	res.status(200).json({messagehistory:[{position:1,name:"w",phase:"genom",status:"dev"},
+	await res.status(200).json({messagehistoryserver:[{position:1,name:"w",phase:"genom",status:"dev"},
 					      {position:2,name:"e",phase:"cart",status:"2020"}]});
       });
       
@@ -360,7 +360,7 @@ class MotherBoard implements plugin,addon,devicedriver{
 	    const messageoptions=req.query;
 	    try{
 		const allmessages = await dbmessages.find({ name: messagename }).toArray();
-		let resjson={resmessages:allmessages};
+		let resjson={messagesserver:allmessages};
 		console.log(resjson);
 		res.status(200).json(resjson);
 	    } catch(error){next(error) }
