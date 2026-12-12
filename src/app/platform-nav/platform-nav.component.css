@@ -7,11 +7,10 @@
 
 }/*菜单和菜新环境*/
 .fixurenav{
-    position:relative;display:block;width:fit-content;height:100%;overflow: scroll;
+    display:block;width:fit-content;height:100%;overflow: scroll;
 }
 
 .sidenav-container {/*菜单新位置样式*/
-   
     background-color: violet;
     width:fit-content;height:fit-content;
     
@@ -31,8 +30,7 @@
     background: inherit;
 }
 mat-sidenav-content{
-    
-       width: fit-content;
+     width: fit-content;
 }
 mat-sidenav-content  mat-toolbar {
     background: inherit;
@@ -46,4 +44,12 @@ mat-toolbar mat-primary {
   position: sticky;
   top: 0;
   z-index: 1;
+}
+.layoutdirectorbuttonup {
+    position:fixed;
+    background-color: greenyellow;
+}
+.layoutdirectorbuttondown{
+    position:fixed;
+    background-color: greenyellow;
 }

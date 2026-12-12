@@ -1,4 +1,4 @@
-import { Component,signal,OnChanges,AfterContentInit,AfterContentChecked,AfterViewInit,ViewContainerRef,ComponentRef,ViewChild,ViewEncapsulation,Input,AfterViewChecked,inject,OnInit,HostListener,Output, EventEmitter,ElementRef } from '@angular/core';
+import { Component,signal,OnChanges,AfterContentInit,AfterContentChecked,AfterViewInit,ViewContainerRef,ComponentRef,ViewChild,ViewEncapsulation,Input,AfterViewChecked,inject,OnInit,Output, EventEmitter,ElementRef } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -48,8 +48,7 @@ export class LayoutdirectorComponent {
     showFirstLastButtons = signal(true);
     disabled = signal(false);
     pageEvent = signal<PageEvent | undefined>(undefined);
-    isnotfirstpage:boolean=false;
-    isnotlastpage:boolean=true;
+
  //   @Output() transfocusevent: EventEmitter<any>;
 
     get downwardleft(){return window.innerWidth/2.0+"px";}
@@ -94,10 +93,7 @@ export class LayoutdirectorComponent {
 	let thiscomponent=this;
     }
 
-    @HostListener('window:scroll')
-    onWindowScroll():void{
-	this.hideorshowlogics(this);
-    }
+
 
     ngAfterContentInit():void{
 	this.layoutpagecubeed =this.pagerize(this.layoutpagecube);
@@ -151,26 +147,7 @@ export class LayoutdirectorComponent {
     }
 
 
-    upward():void{
-	let ycoord=window.pageYOffset-(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
-	window.scroll(window.pageYOffset,ycoord);
-	
-	this.hideorshowlogics(this);}
-    
-    downward():void{
-	let ycoord=window.pageYOffset+(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
-	window.scroll(window.pageYOffset,ycoord);
 
-	this.hideorshowlogics(this);
-
-
-   }
-
-
-    hideorshowlogics(thiscomponent:LayoutdirectorComponent):void{
-	if(window.pageYOffset <= thiscomponent.aview.LAYOUTPAGEHEIGHT*(thiscomponent.aview.acturallayoutpages-1)) {thiscomponent.isnotlastpage=true;}else {thiscomponent.isnotlastpage=false;}
-	if(window.pageYOffset >= thiscomponent.aview.LAYOUTPAGEHEIGHT){ thiscomponent.isnotfirstpage=true;}
-	else {thiscomponent.isnotfirstpage=false;}}
  
     transfocus(something:any):boolean{
 	let ret=false;

@@ -1,7 +1,7 @@
 @let isHandset = this.isHandset();
 
 <div class="platformnav"><!--XUMI mountain -->
-<div class="fixurenav"><!--fixure static控制节点 -->
+<div class="fixurenav" ><!--fixure static控制节点 -->
     
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #drawer class="sidenav"
@@ -38,7 +38,23 @@
      @if(isNavigating()){
 <div class="loading-bar">Loading... </div>
 }
-    
+    <div id="updownbuttongroup">
+  @if (isnotfirstpage){
+  <div class="layoutdirectorbuttonup">
+      <button matIconButton (click)="upward()">
+        <mat-icon>arrow_upward</mat-icon>
+      </button>
+  </div>
+  }
+
+   @if (isnotlastpage){
+  <div class="layoutdirectorbuttondown">
+      <button matIconButton  (click)="downward()">
+        <mat-icon>arrow_downward</mat-icon>
+      </button>
+  </div>
+  }
+</div>
 
 
 
