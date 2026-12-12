@@ -4,7 +4,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { LayoutpagecubeComponent } from '../layoutpagecube/layoutpagecube.component';
-import {NgIf } from '@angular/common';
+import { NgIf } from '@angular/common';
 @Component({
   selector: 'bw-layoutstartpoint',
   standalone: true,

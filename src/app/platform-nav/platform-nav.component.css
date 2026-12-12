@@ -11,12 +11,13 @@
 }
 
 .sidenav-container {/*菜单新位置样式*/
+   
     background-color: violet;
     width:fit-content;height:fit-content;
     
 }
 .signnewstyle{/*上菜的新位置位于菜单旁doesntwork,因为嵌入式ng-container由施工地（厨房）的环境决定*/
-    width:fit-content;height:fit-content;display: float;float:right;
+    width:fit-content;height:fit-content; /*absolute可以置顶,比如一座庙*//*出列的旗手，也是置顶*/
 }
 
 
@@ -29,7 +30,10 @@
 .sidenav mat-toolbar {
     background: inherit;
 }
-
+mat-sidenav-content{
+    
+       width: fit-content;
+}
 mat-sidenav-content  mat-toolbar {
     background: inherit;
 }
