@@ -13,13 +13,23 @@ export class Aspectofview {
     private _layoutpagecapacity:number=1;
     private _layoutpagegroupquote:number=3;
     private _acturallayoutpages:number=0;
+    private _layoutpagebrowservelocity:number=0.025;
  
     public flowtotalmessageorder!:number;
     public flownowmessageorder!:number;
     public flownowpageorder!:number;
     public flownowpagegrouporder!:number;
     
-    constructor(){this.flowtotalmessageorder=0;this.flownowmessageorder=0;this.flownowpageorder=0;this.flownowpagegrouporder=0}
+    constructor(){this.flowtotalmessageorder=0;this.flownowmessageorder=0;this.flownowpageorder=0;this.flownowpagegrouporder=0}    public get LAYOUTPAGEBROWSERVELOCITY() {
+    return this._layoutpagebrowservelocity;
+    }
+        public set LAYOUTPAGEBROWSERVELOCITY(theLAYOUTPAGEBROWSERVELOCITY: number) {
+	if (theLAYOUTPAGEBROWSERVELOCITY <= 0 || theLAYOUTPAGEBROWSERVELOCITY >= 1) {
+	    throw new Error('The LAYOUTPAGEBROWSERVELOCITY is invalid');
+	}
+	this._layoutpagebrowservelocity = theLAYOUTPAGEBROWSERVELOCITY;
+	}
+    
     public get LAYOUTPAGEGROUPQUOTE() {
     return this._layoutpagegroupquote;
     }

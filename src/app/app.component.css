@@ -1,6 +1,6 @@
 main {
     display: grid;
-    grid-template-columns: auto auto; /* Three columns */
+    grid-template-columns: auto auto; /* const two columns */
     background-color: lightgoldenrodyellow;
     width: 100%;
     min-height: 100%;

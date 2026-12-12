@@ -1,17 +1,19 @@
 .platformnav{
-    height: 100%;
     position: fixed;
+    height: 100%;
     left:0px;
     top: 0px;
-    width: 100%;/*窗口尺寸%*/
+    width: fit-content;/*窗口尺寸%*/
+
 }/*菜单和菜新环境*/
 .fixurenav{
-    position:static;display:block;width:fit-content;height:100%;
+    position:relative;display:block;width:fit-content;height:100%;overflow: scroll;
 }
 
 .sidenav-container {/*菜单新位置样式*/
     background-color: violet;
     width:fit-content;height:fit-content;
+    
 }
 .signnewstyle{/*上菜的新位置位于菜单旁doesntwork,因为嵌入式ng-container由施工地（厨房）的环境决定*/
     width:fit-content;height:fit-content;display: float;float:right;

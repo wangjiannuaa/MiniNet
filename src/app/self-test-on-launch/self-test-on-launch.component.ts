@@ -4,6 +4,7 @@ import { LauncherService } from './launcher-service.service';
 import { Componentlife }from '../componentlife';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { MatButtonModule} from '@angular/material/button';
 export interface PeriodicElement {
   name: string;
   position: number;
@@ -24,7 +25,7 @@ export interface PeriodicElement {
   standalone:true,
   styleUrl: './self-test-on-launch.component.scss',
     templateUrl: './self-test-on-launch.component.html',
-    imports:[MatTableModule,AsyncPipe],
+    imports:[MatTableModule,MatButtonModule],
     providers:[LauncherService],
 })
 export class SelfTestOnLaunchComponent extends Componentlife {

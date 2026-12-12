@@ -1,4 +1,4 @@
-import { Component,signal,OnChanges,AfterContentInit,AfterContentChecked,AfterViewInit,ViewContainerRef,ComponentRef,ViewChild,ViewEncapsulation,Input,AfterViewChecked,inject,OnInit,HostListener,Output, EventEmitter } from '@angular/core';
+import { Component,signal,OnChanges,AfterContentInit,AfterContentChecked,AfterViewInit,ViewContainerRef,ComponentRef,ViewChild,ViewEncapsulation,Input,AfterViewChecked,inject,OnInit,HostListener,Output, EventEmitter,ElementRef } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -36,6 +36,7 @@ height:50;
 export class LayoutdirectorComponent {
     @Input() layoutpagecube!:any;
     public aview = inject(Aspectofview);
+    private host =inject(ElementRef<HTMLElement>);
     layoutpagecubeed:any=[];
     @ViewChild('pcChild5',{read:ViewContainerRef}) containerref!:ViewContainerRef;
     layoutpagegroupcomponentref!:ComponentRef<LayoutpagegroupComponent>;
@@ -151,14 +152,14 @@ export class LayoutdirectorComponent {
 
 
     upward():void{
-	let ycoord=window.pageYOffset-(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE)/40;
-	window.scroll(window.pageXOffset,ycoord);
+	let ycoord=window.pageYOffset-(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
+	window.scroll(window.pageYOffset,ycoord);
 	
 	this.hideorshowlogics(this);}
     
     downward():void{
-	let ycoord=window.pageYOffset+(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE)/40;
-	window.scroll(window.pageXOffset,ycoord);
+	let ycoord=window.pageYOffset+(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
+	window.scroll(window.pageYOffset,ycoord);
 
 	this.hideorshowlogics(this);
 
