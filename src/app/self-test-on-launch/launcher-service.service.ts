@@ -1,9 +1,13 @@
 import { Injectable } from '@angular/core';
-import { Observable, of as ObservableOf } from 'rxjs';
+import { Observable, of as ObservableOf, firstValueFrom } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+
 @Injectable()
 export class LauncherService {
     constructor(private http:HttpClient){}
-  observeLauncherTest():Observable<any>{
-      return this.http.get<any>('/api/selftest/syntax',{observe:"body",responseType:"json"});}
+//  async observeLauncherTest():Observable<any>{
+    //    return firstValueFrom(this.http.get<any>('/api/selftest/syntax',{observe:"body",responseType:"json"}));}
+    async observeLauncherTest():Promise<any> {
+     return await firstValueFrom(this.http.get<any>('/api/selftest/syntax',{observe:"response",responseType:"json"}));}
+    
 }

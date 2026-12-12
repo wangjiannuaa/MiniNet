@@ -3,6 +3,7 @@ import { MatTableModule } from '@angular/material/table';
 import { LauncherService } from './launcher-service.service';
 import { Componentlife }from '../componentlife';
 import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 export interface PeriodicElement {
   name: string;
   position: number;
@@ -23,12 +24,13 @@ export interface PeriodicElement {
   standalone:true,
   styleUrl: './self-test-on-launch.component.scss',
     templateUrl: './self-test-on-launch.component.html',
-    imports:[MatTableModule],
+    imports:[MatTableModule,AsyncPipe],
     providers:[LauncherService],
 })
 export class SelfTestOnLaunchComponent extends Componentlife {
   displayedColumns: string[] = ['position', 'name', 'status'];
    // as PeriodicElement[];
+    datasourcepromise!:Promise<any>;
     datasource!:any;
     //  observabledatasource$:Observable<any>;
     //$ is hot observable
@@ -37,16 +39,20 @@ export class SelfTestOnLaunchComponent extends Componentlife {
     
   };
    override  ngOnInit():void{
-       this.launcherservice.observeLauncherTest().subscribe((response:{selftest:[{
+       this.datasourcepromise = this.launcherservice.observeLauncherTest();
+    }
+   hurry(event:Event):void{//cold observable
+  /*    this.datasourcepromise.subscribe((response:{selftest:[{
   name: string;
   position: number;
   status: string;
-       }]})=>{this.datasource=response.selftest});
+  }]})=>{this.datasource=response.selftest});*/
 
-       console.log("response.selftest:",this.datasource);
+  this.datasourcepromise.then(data => {this.datasource = data.body ;}).catch(error =>{console.error(error);});
+       //     console.log("response.selftest:",this.datasource);
+       
    }
 
-    displaycontent(event:Event):void{
+ 
 	
-    }
 }

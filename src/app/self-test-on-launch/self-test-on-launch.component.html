@@ -1,6 +1,7 @@
+@if(datasource){
 <div>
-  <button  (click)="displaycontent($event)" > Test </button>
-<table mat-table [dataSource]="datasource" class="mat-shadow-2">
+   <button  (click)="hurry($event)" > Test </button>
+<table mat-table [dataSource]="datasource.selftest" class="mat-shadow-2">
 
   <!--- Note that these columns can be defined in any order.
         The actual rendered columns are set as a property on the row definition" -->
@@ -28,3 +29,10 @@
 </table>
 
 </div>
+}
+@else {
+<div>
+ <button  (click)="hurry($event)" > Test </button>
+ <p>Loading...</p>
+</div>
+}
