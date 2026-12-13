@@ -9,22 +9,7 @@ import { Aspectofview } from '../aspectofview.llm';
 @Component({
     selector: 'bw-layoutdirector',
     standalone: true,
-    host:{'[style.--downwardtop]':'downwardtop','[style.--downwardleft]':'downwardleft',
-	  '[style.--upwardtop]':'upwardtop','[style.--upwardleft]':'upwardleft'
-	 },
-    styles:[`.layoutdirectorbuttonup{
-top:var(--upwardtop);
-left:var(--upwardleft);
-width:50;
-height:50;
-}
-.layoutdirectorbuttondown{
-top:var(--downwardtop);
-left:var(--downwardleft);
-width:50;
-height:50;
-}
-`],
+
     
     styleUrl: './layoutdirector.component.scss',
     templateUrl: './layoutdirector.component.html',
@@ -51,10 +36,6 @@ export class LayoutdirectorComponent {
 
  //   @Output() transfocusevent: EventEmitter<any>;
 
-    get downwardleft(){return window.innerWidth/2.0+"px";}
-    get downwardtop(){return window.innerHeight-50+"px";}
-    get upwardleft(){return window.innerWidth/2.0+"px";}
-    get upwardtop(){return 0+"px";}
 
     handlePageEvent(e: PageEvent) {
 	this.pageEvent.set(e);

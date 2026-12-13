@@ -9,10 +9,26 @@ import { Aspectofview } from '../aspectofview.llm';
 @Component({
   selector: 'bw-platform-nav',
   templateUrl: './platform-nav.component.html',
-  styleUrl: './platform-nav.component.css',
+    styleUrl: './platform-nav.component.css',
+        host:{'[style.--downwardtop]':'downwardtop','[style.--downwardleft]':'downwardleft',
+	  '[style.--upwardtop]':'upwardtop','[style.--upwardleft]':'upwardleft'
+	 },
+    styles:[`.layoutdirectorbuttonup{
+top:var(--upwardtop);
+left:var(--upwardleft);
+width:50;
+height:50;
+}
+.layoutdirectorbuttondown{
+top:var(--downwardtop);
+left:var(--downwardleft);
+width:50;
+height:50;
+}
+`],
   standalone: false,
 })
-export class PlatformNavComponent {
+export class PlatformNavComponent {/*software shell*/
     private readonly breakpointObserver = inject(BreakpointObserver);
     	isNavigating=computed(()=>!!this.router.currentNavigation());
        private host=inject(ElementRef<HTMLElement>);
@@ -20,6 +36,12 @@ export class PlatformNavComponent {
     isnotfirstpage:boolean=false;
     isnotlastpage:boolean=true;
        public aview = inject(Aspectofview);
+    get downwardleft(){return window.innerWidth/2.0+"px";}
+    get downwardtop(){return window.innerHeight-50+"px";}
+    get upwardleft(){return window.innerWidth/2.0+"px";}
+    get upwardtop(){return 0+"px";}
+
+
     
   readonly isHandset = toSignal(
     this.breakpointObserver.observe(Breakpoints.Handset).pipe(map((result) => result.matches)),
@@ -33,24 +55,25 @@ export class PlatformNavComponent {
     }
     constructor(private router: Router){
     }
-    @HostListener('scroll')
-    onWindowScroll():void{
+  //  @HostListener('scroll',['$event'])
+    onScroll(event:Event):void{
 	this.hideorshowlogics(this);
-    }
+	}
+   
     
         upward():void{
-	let ycoord=this.host.nativeElement.querySelector('.fixturenav').scrollTop-(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
-	this.host.nativeElement.querySelector('.fixturenav').scroll(this.host.nativeElement.querySelector('.fixturenav').scrollTop,ycoord);
+	let ycoord=this.host.nativeElement.querySelector('.platformnav').scrollTop-(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
+	this.host.nativeElement.querySelector('.platformnav').scroll(this.host.nativeElement.querySelector('.platformnav').scrollTop,ycoord);
 	
 	this.hideorshowlogics(this);}
     downward():void{
-	let ycoord=this.host.nativeElement.querySelector('.fixturenav').scrollTop+(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
-	this.host.nativeElement.querySelector('.fixturenav').scroll(this.host.nativeElement.querySelector('.fixturenav').scrollTop,ycoord);
+	let ycoord=this.host.nativeElement.querySelector('.platformnav').scrollTop+(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
+	this.host.nativeElement.querySelector('.platformnav').scroll(this.host.nativeElement.querySelector('.platformnav').scrollTop,ycoord);
 	this.hideorshowlogics(this);
    }
     hideorshowlogics(thiscomponent:PlatformNavComponent):void{
-	if(this.host.nativeElement.querySelector('.fixturenav').scrollTop <= thiscomponent.aview.LAYOUTPAGEHEIGHT*(thiscomponent.aview.acturallayoutpages-1)) {thiscomponent.isnotlastpage=true;}else {thiscomponent.isnotlastpage=false;}
-	if(this.host.nativeElement.querySelector('.fixturenav').scrollTop >= thiscomponent.aview.LAYOUTPAGEHEIGHT){ thiscomponent.isnotfirstpage=true;}
+	if(this.host.nativeElement.querySelector('.platformnav').scrollTop <= thiscomponent.aview.LAYOUTPAGEHEIGHT*(thiscomponent.aview.acturallayoutpages-1)) {thiscomponent.isnotlastpage=true;}else {thiscomponent.isnotlastpage=false;}
+	if(this.host.nativeElement.querySelector('.platformnav').scrollTop >= thiscomponent.aview.LAYOUTPAGEHEIGHT){ thiscomponent.isnotfirstpage=true;}
 	else {thiscomponent.isnotfirstpage=false;}}
     
 }

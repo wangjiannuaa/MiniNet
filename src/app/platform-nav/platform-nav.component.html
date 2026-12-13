@@ -1,7 +1,7 @@
 @let isHandset = this.isHandset();
 
-<div class="platformnav"><!--XUMI mountain -->
-<div class="fixurenav" ><!--fixure static控制节点 -->
+<div class="platformnav" (scroll)="onScroll($event)"><!--XUMI mountain -->
+<div class="fixturenav" ><!--fixture static控制节点 -->
     
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #drawer class="sidenav"
@@ -54,7 +54,8 @@
       </button>
   </div>
   }
-</div>
+  </div>
+
 
 
 
