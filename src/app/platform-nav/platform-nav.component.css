@@ -6,6 +6,8 @@
     width: fit-content;/*窗口尺寸%*/
     overflow-y: scroll;
 }/*菜单和菜新环境*/
+
+
 .fixturenav{/*whether static is a flow or serveral flowparts,answer is former，不能另起页面虚拟地址空间*/
     position:relative;display:block;width:fit-content;height:100%;
 }
@@ -15,7 +17,7 @@
     width:fit-content;height:fit-content;
 }
 .signnewstyle{/*上菜的新位置位于菜单旁doesntwork,因为嵌入式ng-container由施工地（厨房）的环境决定*/
-    width:fit-content;height:fit-content; /*absolute可以置顶,比如一座庙*//*出列的旗手，也是置顶*/
+    position:relative;width:fit-content;height:fit-content; /*absolute可以置顶,比如一座庙*//*出列的旗手，也是置顶*/
 }
 
 

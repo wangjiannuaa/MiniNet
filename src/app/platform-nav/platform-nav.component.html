@@ -26,19 +26,12 @@
           <mat-icon aria-label="Side nav toggle icon">toggle</mat-icon>
        </button>
     </mat-toolbar>
-<router-outlet />
-  </mat-sidenav-content><!--drawer-->
-</mat-sidenav-container><!--container in line -->
-
-<div class="signnewstyle"><!--container in line -->
-  <ng-content select="[signnewplace]" >
-  </ng-content> <!--菜单点上的菜摆在菜单旁-->
-</div>
-</div>
      @if(isNavigating()){
-<div class="loading-bar">Loading... </div>
-}
-    <div id="updownbuttongroup">
+       <div class="loading-bar">Loading... </div>
+      }
+    <router-outlet />
+
+  <div id="updownbuttongroup">
   @if (isnotfirstpage){
   <div class="layoutdirectorbuttonup">
       <button matIconButton (click)="upward()">
@@ -55,8 +48,13 @@
   </div>
   }
   </div>
-
-
-
-
+<div class="signnewstyle"><!--container in line -->
+  <ng-content select="[signnewplace]" >
+  </ng-content> <!--菜单点上的菜摆在菜单旁-->
 </div>
+
+  </mat-sidenav-content><!--drawer-->
+</mat-sidenav-container><!--container in line -->
+</div>
+</div>
+
