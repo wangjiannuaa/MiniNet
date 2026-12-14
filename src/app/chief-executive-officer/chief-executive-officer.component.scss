@@ -1,12 +1,12 @@
 @use '@angular/material' as mat;
+@import '@angular/cdk/overlay-prebuilt.css';
+
 .ceo{
     position: fixed;
     top: 0;
     left: 0;
     border:2px solid whitesmoke;
     background-color: white;
-    
-
 }
 
 

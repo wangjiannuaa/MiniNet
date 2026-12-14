@@ -1,7 +1,7 @@
 import { Component , Input,inject } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { LauncherService } from './launcher-service.service';
-import { Componentlife }from '../componentlife';
+import { Componentlife }from '../componentlife.com';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { MatButtonModule} from '@angular/material/button';

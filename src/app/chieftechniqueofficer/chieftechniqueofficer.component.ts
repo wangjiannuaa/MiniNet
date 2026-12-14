@@ -1,4 +1,4 @@
-import {Component,inject,ElementRef,Input,SimpleChanges,OnInit} from '@angular/core';
+import {Component,inject,ElementRef,Input,SimpleChanges,OnInit,EventEmitter,Output} from '@angular/core';
 import {NgStyle } from '@angular/common';
 import {FormBuilder, FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {Observable} from 'rxjs';
@@ -8,7 +8,7 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
-import { Componentlife } from '../componentlife';
+import { Componentlife } from '../componentlife.com';
 export interface StateGroup {
   letter: string;
   names: string[];
@@ -165,9 +165,10 @@ export class ChieftechniqueofficerComponent extends Componentlife  {
 
     return this.stateGroups;
   }
-  protagnistbyebye(event:Event){
-	this.host.nativeElement.remove();
-    }
+    @Output() eventemitter = new EventEmitter<any>();
+    protagnistbyebye(event:Event){
+	this.eventemitter.emit('out');
+	this.host.nativeElement.remove();}
 
     override  ngAfterContentInit():void{
 	super.ngAfterContentInit();

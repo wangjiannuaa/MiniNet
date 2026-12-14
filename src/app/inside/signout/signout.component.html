@@ -1,7 +1,9 @@
-<div class="signout" [ngStyle]="{'left.px':measure.left}">       
-  <div class="button-row">
-  <button matButton (click)="signout($event)">Signout</button>
-  <button matButton (click)="signoutbyebye($event)">close</button>
-</div>
+<div class="signout" > <!-- [ngStyle]="{'left.px':measure.left}"-->
+  <h2 mat-dialog-title>{{boxtitle}}</h2>
+  <div mat-dialog-content><label>{{data.signinname}} </label></div>
+  <div mat-dialog-actions>
+  <button matButton (click)="dialogRef.close(data.signinname)">Signout</button>
+  <button matButton (click)="dialogRef.close()">close</button>
+  </div>
 </div>
 

@@ -9,11 +9,10 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class PresidentComponent {
     private host=inject(ElementRef<HTMLElement>);
+    @Input() measure!:any;
+    
     @Output() eventemitter = new EventEmitter<any>();
-     @Input() measure!:any;
     presidentbyebye(event:Event){
-
-	this.eventemitter.emit('');
-	this.host.nativeElement.remove();
-    }
+	this.eventemitter.emit('out');
+	this.host.nativeElement.remove();}
 }

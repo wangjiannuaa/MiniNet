@@ -48,9 +48,10 @@ import { MatListModule } from '@angular/material/list';
 import { MediaPlayerComponent } from "./Media/media-player/media-player.component";
 import { provideRouter} from '@angular/router';
 import { RealityinfoComponent } from './realityinfo/realityinfo.component';
+import { OverlayModule } from '@angular/cdk/overlay';
 //import { routes} from './app-routing.module';
 //import { provideHttpClient } from '@angular/common/http';
-
+import { MatDialogModule } from '@angular/material/dialog';
 @NgModule({
   declarations: [
     App,
@@ -89,11 +90,13 @@ import { RealityinfoComponent } from './realityinfo/realityinfo.component';
     MatProgressBarModule,
     HttpClientModule,
     MatSidenavModule,
-    MatListModule,
+      MatListModule,
+      OverlayModule,
     MediaPlayerComponent,
     LayoutstartpointComponent,
       SelfTestOnLaunchComponent,
       RealityinfoComponent,
+      MatDialogModule,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
