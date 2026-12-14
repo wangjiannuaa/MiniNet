@@ -1,1 +1,40 @@
-<p>media-player works!</p>
+<div class="mediaplayer" >
+  <div>
+  <h2>{{boxtitle}}</h2>
+  <video #player
+	 width="640" height="360"
+	 autoplay loop controls
+	 (pause)="isplaying =false" 
+	 (play)="isplaying =true;isplayed = true"
+	 (stop)="isplayed = false"
+	 (timeupdate)="currentTime = player.currentTime"
+	 (loadedmetadata)="duration = player.duration"
+	 >
+     <source src="assets/video.MOV" type="video/quicktime">
+     Your browser does not support the video tag.
+  </video>
+  </div>
+  <div>
+
+    <div class="display:block">
+    <p>time:<time>{{currentTime}}</time></p>
+    </div>
+    <div class="display:block">
+     <p>duration:<span>{{duration}}</span></p></div>
+     <button matIconButton (click)="player.controls=!player.controls">
+        <mat-icon>developer_mode</mat-icon>
+     </button>  
+     <button matIconButton (click)="playorpause(player)">
+       @if(isplaying){
+       <mat-icon>pause</mat-icon>}@else{
+       <mat-icon>play_circle_outline</mat-icon>
+       }
+     </button>
+     @if(isplayed){
+     <button matIconButton (click)="stop(player)">
+       <mat-icon>stop</mat-icon>
+     </button>}
+
+
+  </div>
+</div>

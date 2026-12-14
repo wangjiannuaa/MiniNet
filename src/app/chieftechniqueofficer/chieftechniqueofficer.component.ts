@@ -8,7 +8,8 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
-import { Componentlife } from '../componentlife.com';
+import { Boxinlife } from '../boxinlife.com';
+
 export interface StateGroup {
   letter: string;
   names: string[];
@@ -40,7 +41,7 @@ export const _filter = (opt: string[], value: string): string[] => {
 }
 
 	  )
-export class ChieftechniqueofficerComponent extends Componentlife  {
+export class ChieftechniqueofficerComponent extends Boxinlife  {
            @Input() measure!:any;
     private host=inject(ElementRef<HTMLElement>);
     private _formBuilder = inject(FormBuilder);
@@ -149,7 +150,7 @@ export class ChieftechniqueofficerComponent extends Componentlife  {
   stateGroupOptions: Observable<StateGroup[]>;
 
     constructor() {
-	super();
+	super("Protagnist");
     this.stateGroupOptions = this.stateForm.get('stateGroup')!.valueChanges.pipe(
       startWith(''),
       map(value => this._filterGroup(value || '')),
