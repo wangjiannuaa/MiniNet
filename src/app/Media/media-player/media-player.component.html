@@ -6,13 +6,14 @@
       <div>
       <video #player
 	 width="640" height="360"
-	 autoplay loop controls
+	 autoplay  controls loop
 	 (pause)="isplaying =false" 
 	 (play)="isplaying =true;isplayed = true"
 	 (stop)="isplayed = false"
 	 (timeupdate)="currentTime = player.currentTime;TimeUpdate()"
 	 (loadedmetadata)="duration = player.duration"
-	 (seeked)="manualseeked($event)"
+	     (seeked)="manualseeked($event)"
+	     (ended)="playnext(player)"
 	 >
       <source [src]="src" type="video/quicktime">
        Your browser does not support the video tag.
@@ -48,5 +49,19 @@
       <button matIconButton (click)="jumpplay(player)">
         <mat-icon>replay</mat-icon>
       </button>
-     </div></div>
+      @if(isplaycycle){
+      <button matIconButton (click)="playcycle(player,false)">
+        <mat-icon>repeat</mat-icon>
+      </button>}
+      @else{
+      <button matIconButton (click)="playcycle(player,true)">
+        <mat-icon>repeat_one</mat-icon>
+      </button>}
+
+      
+
+      
+      </div>
+
+  </div>
 </div>

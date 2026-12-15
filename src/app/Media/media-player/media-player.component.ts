@@ -25,8 +25,21 @@ export class MediaPlayerComponent extends Boxinlife {
     understa = 0;
     underend = 0;
     playback= false;
+    isplaycycle =false;
     segmentsrc=`assets/video.MOV#t=${this.understa},${this.underend}`;
-    src=`assets/video.MOV`;
+    src=`assets/video2.MOV`;
+    private videos = [`assets/video1.MOV`,`assets/video2.MOV`];
+    private index=1;
+    playnext(video:HTMLVideoElement){
+
+	if(this.isplaycycle){this.index++;
+	if(this.index >=this.videos.length) {this.index=0;}
+	
+	video.src=this.videos[this.index];
+	video.load();
+	    video.play();
+	}
+    }
 
     stop(video:HTMLVideoElement):void{
 	if(!video.controls){
@@ -54,8 +67,11 @@ export class MediaPlayerComponent extends Boxinlife {
 	this.understa=(event.target as HTMLVideoElement).currentTime;
 	
     }
-    autoseeking(video:HTMLVideoElement):void{
+    playcycle(video:HTMLVideoElement,flag:boolean):void{
+	this.isplaycycle = flag;
 
+	video.loop= !flag;
+	
 	const buf=video.buffered;
 	const numofrange=buf.length;
 	if(numofrange == 1){
