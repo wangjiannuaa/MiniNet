@@ -1,4 +1,23 @@
-.mediaplayer{
+@use '@angular/material' as mat;
+.mediaplayerhead{
+    display: grid;
+    grid-template-rows: auto auto;
+}
+.mediaplayerbody{
     display: grid;
     grid-template-columns: auto auto;
+}
+
+
+:host {
+  @include mat.progress-spinner-overrides((
+    active-indicator-color: orange,
+  ));
+}
+
+.example-margin {
+  margin: 0 10px;
+}
+.example-card {
+  margin: auto;
 }

@@ -1,40 +1,53 @@
-<div class="mediaplayer" >
+<div class="mediaplayerhead" >
   <div>
-  <h2>{{boxtitle}}</h2>
-  <video #player
+    <h2>{{boxtitle}}</h2>
+  </div>
+  <div class="mediaplayerbody">
+      <div>
+      <video #player
 	 width="640" height="360"
 	 autoplay loop controls
 	 (pause)="isplaying =false" 
 	 (play)="isplaying =true;isplayed = true"
 	 (stop)="isplayed = false"
-	 (timeupdate)="currentTime = player.currentTime"
+	 (timeupdate)="currentTime = player.currentTime;TimeUpdate()"
 	 (loadedmetadata)="duration = player.duration"
+	 (seeking)="manualseeking($event)"
+	 (seeked)="manualseeked($event)"
 	 >
-     <source src="assets/video.MOV" type="video/quicktime">
-     Your browser does not support the video tag.
-  </video>
-  </div>
-  <div>
-
-    <div class="display:block">
-    <p>time:<time>{{currentTime}}</time></p>
-    </div>
-    <div class="display:block">
-     <p>duration:<span>{{duration}}</span></p></div>
-     <button matIconButton (click)="player.controls=!player.controls">
+      <source [src]="src" type="video/quicktime">
+       Your browser does not support the video tag.
+      </video>
+      </div>
+      <div>
+      <mat-card class="example-card">
+      <mat-card-content>
+      <h2 class="example-h2">Result</h2>
+      <div class="display:block">
+      <p>time:<time>{{currentTime.toFixed(2)}}</time></p>
+      </div>
+      <div class="display:block">
+      <p>duration:<span>{{duration.toFixed(2)}}</span></p></div>
+      <mat-progress-spinner class="example-margin" 
+        [mode]="mode()"
+        [value]="value()" />
+      </mat-card-content>
+      </mat-card>
+      <button matIconButton (click)="player.controls=!player.controls">
         <mat-icon>developer_mode</mat-icon>
-     </button>  
-     <button matIconButton (click)="playorpause(player)">
+      </button>  
+      <button matIconButton (click)="playorpause(player)">
        @if(isplaying){
        <mat-icon>pause</mat-icon>}@else{
        <mat-icon>play_circle_outline</mat-icon>
        }
-     </button>
-     @if(isplayed){
-     <button matIconButton (click)="stop(player)">
-       <mat-icon>stop</mat-icon>
-     </button>}
-
-
-  </div>
+      </button>
+      @if(isplayed){
+      <button matIconButton (click)="stop(player)">
+        <mat-icon>stop</mat-icon>
+      </button>}
+      <button matIconButton (click)="jumpplay(player)">
+        <mat-icon>replay</mat-icon>
+      </button>
+     </div></div>
 </div>
