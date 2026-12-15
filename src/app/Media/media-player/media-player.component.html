@@ -12,7 +12,6 @@
 	 (stop)="isplayed = false"
 	 (timeupdate)="currentTime = player.currentTime;TimeUpdate()"
 	 (loadedmetadata)="duration = player.duration"
-	 (seeking)="manualseeking($event)"
 	 (seeked)="manualseeked($event)"
 	 >
       <source [src]="src" type="video/quicktime">

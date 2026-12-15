@@ -42,26 +42,20 @@ export class MediaPlayerComponent extends Boxinlife {
 	}
     }
     volume():void{}
-    manualseeking(event:Event){
-	this.understa=(event.target as HTMLVideoElement).currentTime;
-	console.log(event);
-    }
 
     TimeUpdate(){
 	this.value.set(100*this.currentTime/this.duration);
     }
     jumpplay(video:HTMLVideoElement){
-	video.currentTime = video.duration/2.0;
+	video.currentTime=this.understa;
 	
     }
     manualseeked(event:Event){
-	this.underend=(event.target as HTMLVideoElement).currentTime;
-	console.log(event);
+	this.understa=(event.target as HTMLVideoElement).currentTime;
+	
     }
     autoseeking(video:HTMLVideoElement):void{
-/*	let starttime = new startPoints(this.understa).select(value => {return value;});
-	video.seek(starttime);
-*/
+
 	const buf=video.buffered;
 	const numofrange=buf.length;
 	if(numofrange == 1){
