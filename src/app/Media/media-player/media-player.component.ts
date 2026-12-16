@@ -1,4 +1,4 @@
-import { Component,signal } from '@angular/core';
+import { Component,signal,Renderer2,inject,Host,ElementRef } from '@angular/core';
 import { Boxinlife } from '../../boxinlife.com';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -15,10 +15,50 @@ type ProgressSpinnerMode = 'determinate' | 'indeterminate';
 export class MediaPlayerComponent extends Boxinlife {
     mode = signal<ProgressSpinnerMode>('determinate');
     value = signal(50);
+    private host=inject(ElementRef<HTMLElement>);
     
-    constructor(){
-	super("MediaPlayer");
+    vtt=`WEBVTT 
+00:00:01.000 --> 00:00:10.500
+Hello, welcome to the video.
+00:00:04.000 --> 00:00:06.00
+This is the next subtitle.
+`;
+
+    isplayVTT:boolean =false;
+    //
+    toggleplayVTT(video:HTMLVideoElement)
+    {
+
+	
+	if(this.isplayVTT !=true){
+	    this.isplayVTT=true;
+
+    const blob = new Blob([this.vtt], {type:'text/vtt'});
+    const vttUrl = URL.createObjectURL(blob);
+	   
+	    const track = this.renderer2.createElement('track');
+	    track.kind = 'subtitles';
+            track.label = 'English';
+            track.srclang = 'en';
+            track.src= vttUrl;
+            track.default =true;
+	    video.append(track);
+	}else{
+	    this.isplayVTT=false;
+	    // URL.revokeObjectURL(vttUrl);
+	    video.querySelector('track')?.remove();
+	}}
+
+    override  ngOnInit():void{
+	 
     }
+    
+    constructor(private renderer2:Renderer2){
+	super("MediaPlayer");
+
+   
+    }
+    
     isplaying:boolean=false;  isplayed:boolean=false;
     currentTime =0;
     duration =0;
