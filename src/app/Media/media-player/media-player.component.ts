@@ -49,16 +49,41 @@ This is the next subtitle.
 	    video.querySelector('track')?.remove();
 	}}
 
-    override  ngOnInit():void{
-	 
+    override  ngAfterViewInit():void{
+const	video=this.host.nativeElement.querySelector('video');
+	video.addEventListener("enterpictureinpicture",(event:any)=>{
+		    const pipwindow= event.pictureInPictureWindow;
+
+				 pipwindow.addEventListener("resize",this.onPipWindowResize);		
+	});
+	video.addEventListener("leavepictureinpicture",(event: any)=>{
+		    const pipwindow= event.pictureInPictureWindow;
+		    pipwindow.removeEventListener("resize",this.onPipWindowResize);
+		});
     }
+	
     
     constructor(private renderer2:Renderer2){
 	super("MediaPlayer");
-
-   
     }
-    
+    onPipWindowResize(event:Event){
+	console.log("",event.target);
+
+    }    
+    async togglepip(video:HTMLVideoElement):Promise<void>{
+	if(!document.pictureInPictureElement && video.disablePictureInPicture){console.warn('browser not support pip');return;}
+	try{
+	    if(document.pictureInPictureElement === video){
+		await document.exitPictureInPicture();
+	    }else {
+		await video.requestPictureInPicture();
+	    }
+	}catch (error){
+	    console.error('pip changeover error',error);
+	}
+    }
+
+
     isplaying:boolean=false;  isplayed:boolean=false;
     currentTime =0;
     duration =0;
