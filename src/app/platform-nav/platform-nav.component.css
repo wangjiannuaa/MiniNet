@@ -3,10 +3,8 @@
     left:0px;
     top: 0px;
     /*窗口尺寸%*/
-    padding:20px;
-    background-color: lightgreen;
-    background-clip: padding-box;
 
+    margin-top:20px;
 
 }/*菜单和菜新环境*/
 
@@ -17,7 +15,7 @@
     top:0;
     left:0;
     display: block;
-    background-color: Olive;
+    background-color: Olive;    
 }
 
 /*whether static is a flow or several flowparts,answer is former，不能另起页面虚拟地址空间*/

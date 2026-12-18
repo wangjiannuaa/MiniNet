@@ -61,7 +61,12 @@ const	video=this.host.nativeElement.querySelector('video');
 	video.addEventListener("leavepictureinpicture",(event: any)=>{
 		    const pipwindow= event.pictureInPictureWindow;
 		    pipwindow.removeEventListener("resize",this.onPipWindowResize);
-		});
+	});
+    }
+    override ngOnInit():void{
+	const	video=this.host.nativeElement.querySelector('video');
+	this.src=this.videos[0];
+	video.load();
     }
 	
     
@@ -94,7 +99,7 @@ const	video=this.host.nativeElement.querySelector('video');
     playback= false;
     isplaycycle =false;
     segmentsrc=`assets/video.MOV#t=${this.understa},${this.underend}`;
-    src="assets/video2.MOV";
+    src!:string;
     private videos = ["assets/video1.MOV","assets/video2.MOV"];
     private index=1;
     playnext(video:HTMLVideoElement){
@@ -143,6 +148,6 @@ const	video=this.host.nativeElement.querySelector('video');
 	const numofrange=buf.length;
 	if(numofrange == 1){
 	    if(buf.start(0) == 0 && buf.end(0) == video.duration){
+		console.log("buffer0:",buf.end(0));
 	    }}}
-    
 }
