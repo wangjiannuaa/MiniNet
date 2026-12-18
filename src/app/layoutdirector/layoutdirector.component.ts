@@ -51,14 +51,14 @@ export class LayoutdirectorComponent {
 	this.layoutpagecubeed =this.pagerize(this.layoutpagecube);
 	this.layoutpagegroupcomponentref.setInput('layoutpagegroup',
 						  this.layoutpagecubeed[this.pageIndex()]);
-	    	    	    	this.layoutpagegroupcomponentref.setInput('thepagegrouporder',
+	    	    	    	this.layoutpagegroupcomponentref.setInput('layoutpagegrouporder',
 							  this.pageIndex());
 	}
 
 	if(oldpageindex != this.pageIndex() && oldpagesize == this.pageSize()){
 	    	this.layoutpagegroupcomponentref.setInput('layoutpagegroup',
 							  this.layoutpagecubeed[this.pageIndex()]);
-	    	    	this.layoutpagegroupcomponentref.setInput('thepagegrouporder',
+	    	    	this.layoutpagegroupcomponentref.setInput('layoutpagegrouporder',
 							  this.pageIndex());
 	}
     }

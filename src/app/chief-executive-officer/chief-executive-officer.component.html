@@ -6,7 +6,7 @@
       <mat-menu #menu="matMenu">
 	@if(!login){
 	<button mat-menu-item  (click)="askSignup($event)">Signup</button>
-	<button mat-menu-item (click)="askSignin($event)">Signin</button>
+	<button mat-menu-item  (click)="askSignin($event)">Signin</button>
 	}
 	@if(login){
 	<button mat-menu-item (click)="askPresident($event)">President</button>

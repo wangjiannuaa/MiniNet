@@ -55,7 +55,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 @NgModule({
   declarations: [
     App,
-    PresidentComponent,
+ 
     DatepickerInlineCalendarComponent,
     StorieeComponent,
     AttendeeComponent,
@@ -97,6 +97,7 @@ import { MatDialogModule } from '@angular/material/dialog';
       SelfTestOnLaunchComponent,
       RealityinfoComponent,
       MatDialogModule,
+         PresidentComponent,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

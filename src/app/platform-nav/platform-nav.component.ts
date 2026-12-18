@@ -6,6 +6,8 @@ import { map } from 'rxjs/operators';
 import { RouterOutlet,Router,RouterLink}from '@angular/router';
 import { LayoutstartpointComponent} from '../layoutstartpoint/layoutstartpoint.component';
 import { Aspectofview } from '../aspectofview.llm';
+import { MatSidenavModule } from '@angular/material/sidenav';
+
 @Component({
   selector: 'bw-platform-nav',
   templateUrl: './platform-nav.component.html',
@@ -50,30 +52,36 @@ export class PlatformNavComponent {/*software shell*/
 
     ngAfterViewInit():void{
 
-	const measure={left:this.host.nativeElement.firstChild.firstChild.offsetWidth};
+	const measure={left:this.host.nativeElement.querySelector('.sidenav').offsetWidth};
 	this.eventemitter.emit(measure);
     }
     constructor(private router: Router){
     }
   //  @HostListener('scroll',['$event'])
-    onScroll(event:Event):void{
+    onmatScroll(event:Event):void{
 	this.hideorshowlogics(this);
 	}
    
     
         upward():void{
-	let ycoord=this.host.nativeElement.querySelector('.platformnav').scrollTop-(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
-	this.host.nativeElement.querySelector('.platformnav').scroll(this.host.nativeElement.querySelector('.platformnav').scrollTop,ycoord);
+	let ycoord=this.host.nativeElement.querySelector('mat-sidenav-content').scrollTop-(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
+	this.host.nativeElement.querySelector('mat-sidenav-content').scrollTo({
+  top: ycoord,
+  behavior: "auto",
+});
 	
 	this.hideorshowlogics(this);}
     downward():void{
-	let ycoord=this.host.nativeElement.querySelector('.platformnav').scrollTop+(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
-	this.host.nativeElement.querySelector('.platformnav').scroll(this.host.nativeElement.querySelector('.platformnav').scrollTop,ycoord);
+	let ycoord=this.host.nativeElement.querySelector('mat-sidenav-content').scrollTop+(this.aview.LAYOUTPAGEHEIGHT*this.aview.LAYOUTPAGEGROUPQUOTE*this.aview.LAYOUTPAGEBROWSERVELOCITY);
+	this.host.nativeElement.querySelector('mat-sidenav-content').scrollTo({
+  top: ycoord,
+  behavior: "auto",
+	});
 	this.hideorshowlogics(this);
    }
     hideorshowlogics(thiscomponent:PlatformNavComponent):void{
-	if(this.host.nativeElement.querySelector('.platformnav').scrollTop <= thiscomponent.aview.LAYOUTPAGEHEIGHT*(thiscomponent.aview.acturallayoutpages-1)) {thiscomponent.isnotlastpage=true;}else {thiscomponent.isnotlastpage=false;}
-	if(this.host.nativeElement.querySelector('.platformnav').scrollTop >= thiscomponent.aview.LAYOUTPAGEHEIGHT){ thiscomponent.isnotfirstpage=true;}
+	if(this.host.nativeElement.querySelector('mat-sidenav-content').scrollTop <= thiscomponent.aview.LAYOUTPAGEHEIGHT*(thiscomponent.aview.acturallayoutpages-1)) {thiscomponent.isnotlastpage=true;}else {thiscomponent.isnotlastpage=false;}
+	if(this.host.nativeElement.querySelector('mat-sidenav-content').scrollTop >= thiscomponent.aview.LAYOUTPAGEHEIGHT){ thiscomponent.isnotfirstpage=true;}
 	else {thiscomponent.isnotfirstpage=false;}}
     
 }

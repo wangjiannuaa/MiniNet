@@ -46,10 +46,12 @@ signinComponentref!:ComponentRef<SigninComponent>;
 	if(this.overlayRef) return;
 
 	const ref= this.overlay.create({
+	    width:'1000px',
+	    height:'650px',
 	    hasBackdrop:true,
 	    backdropClass: 'cdk-overlay-transparent-backdrop',
 	  /*  positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),*/
-	    scrollStrategy:this.overlay.scrollStrategies.block(),
+	    scrollStrategy:this.overlay.scrollStrategies.noop(),
 	});
 	this.overlayRef=ref;
 	this.presidentComponentref=ref.attach(new ComponentPortal(PresidentComponent,this.viewContainerRef));

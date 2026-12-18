@@ -1,7 +1,39 @@
 <div class="president" [ngStyle]="{'left.px':measure.left}">
-      <mat-label><h2>{{boxtitle}}</h2></mat-label>
+      <label><h2>{{boxtitle}}</h2></label>
     
 <div class="button-row">
   <button matButton (click)="presidentbyebye($event)">close</button>
 </div>
+<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+  <mat-tab label="maketime">
+<mat-tree #tree [dataSource]="dataSource()" [childrenAccessor]="childrenAccessor">
+  <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+    <button matIconButton disabled></button>
+    {{node.name}}
+  </mat-tree-node>
+  <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding matTreeNodeToggle
+    [cdkTreeNodeTypeaheadLabel]="node.name" (expandedChange)="onNodeExpanded(node, $event)"
+    isExpandable>
+    <button matIconButton [attr.aria-label]="'Toggle ' + node.name" matTreeNodeToggle>
+      <mat-icon class="mat-icon-rtl-mirror">
+        {{tree.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+      </mat-icon>
+    </button>
+    {{node.name}}
+    @if (node.isLoading()) {
+    <mat-progress-bar mode="indeterminate" class="example-tree-progress-bar" />
+    }
+  </mat-tree-node>
+</mat-tree>
+
+
+
+  </mat-tab>
+  <mat-tab label="makeshift">Content 2</mat-tab>
+  <mat-tab label="makeover">Content 3</mat-tab>
+</mat-tab-group>
+
+
+
+
 </div>

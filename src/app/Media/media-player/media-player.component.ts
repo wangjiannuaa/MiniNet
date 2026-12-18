@@ -4,10 +4,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule} from '@angular/material/card';
 import { MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import {MatTooltipModule} from '@angular/material/tooltip';
+
 
 type ProgressSpinnerMode = 'determinate' | 'indeterminate';
 @Component({
-    imports: [MatIconModule,MatButtonModule,MatCardModule,MatProgressSpinnerModule],
+    imports: [MatIconModule,MatButtonModule,MatCardModule,MatProgressSpinnerModule,MatTooltipModule],
   selector: 'bw-media-player',
   styleUrl: './media-player.component.scss',
   templateUrl: './media-player.component.html',
@@ -92,8 +94,8 @@ const	video=this.host.nativeElement.querySelector('video');
     playback= false;
     isplaycycle =false;
     segmentsrc=`assets/video.MOV#t=${this.understa},${this.underend}`;
-    src=`assets/video2.MOV`;
-    private videos = [`assets/video1.MOV`,`assets/video2.MOV`];
+    src="assets/video2.MOV";
+    private videos = ["assets/video1.MOV","assets/video2.MOV"];
     private index=1;
     playnext(video:HTMLVideoElement){
 

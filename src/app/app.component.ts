@@ -12,7 +12,7 @@ import { DomSanitizer } from "@angular/platform-browser";
     templateUrl: './app.component.html',
 })
 export class App implements AfterViewInit,AfterViewChecked{
-    protected readonly title = signal('米尼网络');
+    protected readonly title = signal('米粒网络');
     protected isLoggedin = false;
     debut:boolean=true;
     

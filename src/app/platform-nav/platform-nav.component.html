@@ -1,8 +1,8 @@
 @let isHandset = this.isHandset();
 
-<div class="platformnav" (scroll)="onScroll($event)"><!--XUMI mountain -->
-<div class="fixturenav" ><!--fixture static控制节点 -->
-    
+<div  class="platformnav"   ><!--XUMI mountain -->
+
+   
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #drawer class="sidenav"
     fixedInViewport
@@ -15,10 +15,11 @@
        <a mat-list-item routerLink="realityinfo" routerLinkActive="active">Realityinfo</a>
       <a mat-list-item routerLink="selftestonlaunch" routerLinkActive="active">SeftTest</a>
       <a mat-list-item routerLink="messagehub" routerLinkActive="active">Message Hub</a>
-      <a mat-list-item routerLink="mediaplayer" routerLinkActive="active">SVG Library</a>
+      <a mat-list-item routerLink="mediaplayer" routerLinkActive="active">MediaPlayer</a>
+      <a mat-list-item >SVG Library</a>
     </mat-nav-list>
   </mat-sidenav>
-  <mat-sidenav-content>  <!-- Add Content Here -->
+  <mat-sidenav-content #scrollbar (scroll)="onmatScroll($event)">  <!-- Add Content Here -->
     
     <ng-content></ng-content><!--菜单新位置-->
     <mat-toolbar>
@@ -28,8 +29,11 @@
     </mat-toolbar>
      @if(isNavigating()){
        <div class="loading-bar">Loading... </div>
-      }
+       }
+ <div class="playgroundfixture"> <!--fixture static相对控制节点 -->
     <router-outlet />
+          </div>
+
 
   <div id="updownbuttongroup">
   @if (isnotfirstpage){
@@ -55,6 +59,7 @@
 
   </mat-sidenav-content><!--drawer-->
 </mat-sidenav-container><!--container in line -->
+
 </div>
-</div>
+
 

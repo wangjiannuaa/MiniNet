@@ -1,13 +1,15 @@
 .president{/*菜*/
-    position:absolute;
+    position:sticky;
     display: block;
-    width:200px;
-    height:250px;
-    border:2px solid whitesmoke;
-    background-color: violet;
+    background-color: darksalmon;
+    width:100%;
+    height:100%;
+    overflow-y:auto;
 }
 
 
 .button-row {
-  max-width: 100px;
+    min-width: 100px;
+    display: flex;
+    flex-direction: row;
 }

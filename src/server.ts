@@ -12,7 +12,7 @@ import {
 import {BlockchainService} from './server-modules/blockchain.service';
 import express from 'express';
 import { join} from 'node:path';
-//import path from 'node:path'; 
+import path from 'node:path'; 
 import { MongoClient, ObjectId, WithId, Filter, UpdateFilter } from 'mongodb';
 import { EABI } from './app/eabi.message';
 //import { fileURLToPath } from 'node:url';
@@ -311,7 +311,8 @@ class MotherBoard implements plugin,addon,devicedriver{
 	      redirect: false,
 	  }),
       );
- 
+ /*     app.use('/mediaplayer',
+	      express.static(path.join(import.meta.dirname,'../browser')));*/
 	/**
  * Handle all other requests by rendering the Angular application.
  */
@@ -321,6 +322,8 @@ class MotherBoard implements plugin,addon,devicedriver{
 	  console.log("req.url:",req.url);
 	  console.log("browserDistFolder:",browserDistFolder);
 	  console.log(":",join(browserDistFolder,'/../../../src/index.html'));
+	  console.log("import.meta.dirname:",import.meta.dirname);
+	  console.log("import.meta.url:",import.meta.url);
 		  
 	  angularApp
 	      .handle(req)
@@ -328,7 +331,8 @@ class MotherBoard implements plugin,addon,devicedriver{
 		  response ? writeResponseToNodeResponse(response, res) : next(),
 		   ).catch(next);
       
-	  });
+      });
+
 
       app.use(express.json());
 

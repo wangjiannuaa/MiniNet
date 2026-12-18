@@ -6,7 +6,7 @@
       <div>
       <video #player
 	 width="640" height="360"
-	 autoplay  controls loop
+	   controls loop
 	 (pause)="isplaying =false" 
 	 (play)="isplaying =true;isplayed = true"
 	 (stop)="isplayed = false"
@@ -14,8 +14,9 @@
 	 (loadedmetadata)="duration = player.duration"
 	     (seeked)="manualseeked($event)"
 	     (ended)="playnext(player)"
+	     
 	 >
-      <source [src]="src" type="video/quicktime">
+      <source [src]="src" type="video/quicktime" >
        Your browser does not support the video tag.
       </video>
       </div>
@@ -33,7 +34,7 @@
         [value]="value()" />
       </mat-card-content>
       </mat-card>
-      <button matIconButton (click)="player.controls=!player.controls">
+      <button matIconButton (click)="player.controls=!player.controls" matTooltip="control byitself ornot">
         <mat-icon>developer_mode</mat-icon>
       </button>  
       <button matIconButton (click)="playorpause(player)">

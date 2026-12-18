@@ -2,11 +2,10 @@
 @import '@angular/cdk/overlay-prebuilt.css';
 
 .ceo{
-    position: fixed;
+    position: fixed;/*typeI menu*/
+    /*menu sheet content and its real content are both so-called model CTO,they are routed*/
     top: 0;
     left: 0;
-    border:2px solid whitesmoke;
-    background-color: white;
 }
 
 
@@ -23,12 +22,10 @@
     background-color: violet;
 }
 
-
 .presidentouterdiv{
     display: block;
     background-color: violet;
 }
-
 
 :host {
   @include mat.menu-overrides((

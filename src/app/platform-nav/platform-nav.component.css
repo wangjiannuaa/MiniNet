@@ -1,29 +1,38 @@
 .platformnav{
-    position: fixed;
-    height: 100%;
+    position: fixed;/*fixed gate spot*/
     left:0px;
     top: 0px;
-    width: fit-content;/*窗口尺寸%*/
-    overflow-y: scroll;
+    /*窗口尺寸%*/
+    padding:20px;
+    background-color: lightgreen;
+    background-clip: padding-box;
+
+
 }/*菜单和菜新环境*/
 
 
-.fixturenav{/*whether static is a flow or serveral flowparts,answer is former，不能另起页面虚拟地址空间*/
-    position:relative;display:block;width:fit-content;height:100%;
+
+.playgroundfixture{
+    position:relative;/*agaist an area such as square, mobile base(一个舞台) cover*/
+    top:0;
+    left:0;
+    display: block;
+    background-color: Olive;
+}
+
+/*whether static is a flow or several flowparts,answer is former，不能另起页面虚拟地址空间*/
+
+
+
+.signnewstyle{/*上菜的新位置位于菜单旁doesntwork,因为嵌入式ng-container由施工地（厨房）的环境决定*/
+    /*absolute可以置顶,比如一座庙*//*出列的旗手，也是置顶*/
 }
 
 .sidenav-container {/*菜单新位置样式*/
-    background-color: violet;
-    width:fit-content;height:fit-content;
+  
 }
-.signnewstyle{/*上菜的新位置位于菜单旁doesntwork,因为嵌入式ng-container由施工地（厨房）的环境决定*/
-    width:fit-content;height:fit-content; /*absolute可以置顶,比如一座庙*//*出列的旗手，也是置顶*/
-}
-
-
 .sidenav {
-    width: fit-content;
-    background-color: violet;
+    width:fit-content;background-color: Magenta;
 }
 
 
@@ -31,8 +40,26 @@
     background: inherit;
 }
 mat-sidenav-content{
-     width: fit-content;
+    overflow: scroll;/*平台如剧院位置方程参数所在*/
+    scroll-padding:20px;
+    width:1050px;
+    height:650px;
+    background-color: lightcyan;
 }
+mat-sidenav-content::-webkit-scrollbar{
+    width:10px;
+}
+mat-sidenav-content::-webkit-scrollbar-track{
+    background: #123;
+}
+mat-sidenav-content::-webkit-scrollbar-thumb{
+    background: #321;
+    border-radius: 5px;
+}
+mat-sidenav-content::-webkit-scrollbar-thumb:hover{
+    background: #231;
+}
+
 mat-sidenav-content  mat-toolbar {
     background: inherit;
 }
@@ -41,11 +68,7 @@ mat-sidenav-content  mat-toolbar  * {
     display:block;
 }
 
-mat-toolbar mat-primary {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
+
 .layoutdirectorbuttonup {
     position:fixed;
     background-color: greenyellow;

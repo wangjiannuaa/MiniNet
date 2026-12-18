@@ -5,6 +5,7 @@ import { Componentlife }from '../componentlife.com';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { MatButtonModule} from '@angular/material/button';
+import { Boxinlife } from '../boxinlife.com';
 export interface PeriodicElement {
   name: string;
   position: number;
@@ -28,7 +29,7 @@ export interface PeriodicElement {
     imports:[MatTableModule,MatButtonModule],
     providers:[LauncherService],
 })
-export class SelfTestOnLaunchComponent extends Componentlife {
+export class SelfTestOnLaunchComponent extends Boxinlife {
   displayedColumns: string[] = ['position', 'name', 'status'];
    // as PeriodicElement[];
     datasourcepromise!:Promise<any>;
@@ -36,7 +37,7 @@ export class SelfTestOnLaunchComponent extends Componentlife {
     //  observabledatasource$:Observable<any>;
     //$ is hot observable
     constructor(private launcherservice:LauncherService){
-      super();
+      super("SelfTest");
     
   };
    override  ngOnInit():void{
