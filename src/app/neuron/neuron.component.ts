@@ -1,4 +1,9 @@
 import { Component } from '@angular/core';
+import { Boxinlife } from '../boxinlife.com';
+import { Aspectofanimation }from '../aspectofanimation.llm';
+
+
+
 
 @Component({
   selector: 'bw-neuron',
@@ -7,11 +12,12 @@ import { Component } from '@angular/core';
     templateUrl: './neuron.component.html',
     imports:[],
 })
-export class NeuronComponent {
+export class NeuronComponent extends Boxinlife{
     infocusing:boolean=false;
+    constructor(){super("Neuron");}
 
     setfocus(focusstate:boolean):void{
 	this.infocusing=focusstate;
     }
 
-}////embeded fragment片段，事件驱动 repository
+}////embeded fragment code片段，由事件驱动repository

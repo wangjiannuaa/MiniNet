@@ -38,10 +38,8 @@ export const _filter = (opt: string[], value: string): string[] => {
       MatButtonModule,
       NgStyle,
   ],
-}
-
-	  )
-export class ChieftechniqueofficerComponent extends Boxinlife  {
+})
+export class ChieftechniqueofficerComponent extends Boxinlife  {/*EVERY CTO is A party leader determined Project specification*/
            @Input() measure!:any;
     private host=inject(ElementRef<HTMLElement>);
     private _formBuilder = inject(FormBuilder);
