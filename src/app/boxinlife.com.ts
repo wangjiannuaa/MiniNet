@@ -8,7 +8,7 @@ export abstract class Boxinlife implements OnDestroy{
     };
 
     /*custom events*/
-    ngOnChanges(changes: SimpleChanges):void{console.log("ngAfterviewchecked:",this.somehint);}
+    ngOnChanges(changes: SimpleChanges):void{console.log("ngOnChanges:",this.somehint);}
     ngOnInit():void{console.log("ngOninit:",this.somehint);}
     /*host events*/
     ngAfterViewChecked():void{console.log("ngAfterviewchecked:",this.somehint);}

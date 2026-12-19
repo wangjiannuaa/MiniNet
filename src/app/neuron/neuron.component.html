@@ -1,7 +1,18 @@
 <div class="neuron" >
-  <label><h2>{{boxtitle}}</h2></label>
+  <div><label><h2>{{widgettitle}}</h2></label></div>
+  <div class="neuroneditheader">
+    
+          <button matIconButton >
+      <mat-icon>edit</mat-icon >
+	  </button>
+	  <button matIconButton >
+        <mat-icon>computer</mat-icon>
+      </button>
 
-
-
-
+ </div>
+<div class="neuroneditor">
+  <div class="editbuffer" contenteditable="true" (keydown)="KeydownHandler($event)">
+       {{buffercontent}}
+</div>
+</div>
 </div>

@@ -72,6 +72,7 @@ signinComponentref!:ComponentRef<SigninComponent>;
 		console.log('Dialog result:',result);
 	    }
 	});
+	window.location.href = "http://localhost:4200";
     }
     PresidentoutEvent(value:string):void{
 	this.close();

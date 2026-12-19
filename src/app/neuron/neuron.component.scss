@@ -1,1 +1,30 @@
-.neuron{}
+.neuron{
+    display:grid;
+    grid-template-rows: 20px 40px 260px;
+    border-color:white;
+    border-width: 2px;
+    box-shadow: 10px 5px 5px red;/*box-shadow: h-shadow v-shadow blur spread color inset;*/
+    background-color: darkcyan;
+    width: 700px;
+    height:320px;
+
+}
+.neuron *{
+    padding:0;margin:0;
+}
+.editbuffer{
+    padding:10px;
+    inline-size:700px;
+    color:black;
+    font-size: 20px;
+}
+.neuroneditheader{
+    width: 100%;
+}
+.neuroneditor{
+
+    width: 100%;
+        background-color: lightblue;
+ 
+    
+}
