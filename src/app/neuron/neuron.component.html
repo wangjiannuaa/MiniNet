@@ -10,9 +10,13 @@
       </button>
 
  </div>
-<div class="neuroneditor">
-  <div class="editbuffer" contenteditable="true" (keydown)="KeydownHandler($event)">
-       {{buffercontent}}
+<div class="neuroneditor" >
+  <p class="editbuffer"
+      contenteditable="plaintext-only"
+      (keydown)="KeydownHandler($event)"
+      (keydown.enter)="KeydownEnterHandler($event)"
+      (keydown.shift.enter)="KeydownShiftEnterHandler($event)">{{buffercontent}}</p>
+
 </div>
 </div>
-</div>
+

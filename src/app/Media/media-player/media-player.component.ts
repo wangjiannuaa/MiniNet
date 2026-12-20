@@ -100,7 +100,7 @@ const	video=this.host.nativeElement.querySelector('video');
     isplaycycle =false;
     segmentsrc=`assets/video.MOV#t=${this.understa},${this.underend}`;
     src!:string;
-    private videos = ["assets/video1.MOV","assets/video2.MOV"];
+    private videos = ["assets/video1.MOV","assets/video2.MOV","assets/video3.MOV"];
     private index=1;
     playnext(video:HTMLVideoElement){
 

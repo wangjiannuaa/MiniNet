@@ -17,6 +17,9 @@ export class NeuronComponent extends Widgetinline{
     private host=inject(ElementRef<HTMLDivElement>);
     infocusing:boolean=false;
     @Input() buffercontent!:string;/*由更新事件负责更新 */
+    key!:string;
+    lines:number=0;
+    chars:number=0;
     constructor(){super("Neuron");}
     override ngOnInit():void{
 	this.buffercontent="code here";
@@ -30,8 +33,14 @@ export class NeuronComponent extends Widgetinline{
 
     }
     KeydownHandler(event:Event){
-
-	this.buffercontent=(event.target as any).innerText+(event as any).key;
-    	console.log(this.buffercontent);
+	this.key=(event as any).key;
     }
+
+    KeydownEnterHandler(event:Event){
+//	this.buffercontent=(event.target as any).innerText+"\n";
+    }
+    KeydownShiftEnterHandler(event:Event){
+	event.preventDefault();
+    }
+    
 }////embeded fragment code片段，由事件驱动repository

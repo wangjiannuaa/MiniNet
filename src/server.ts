@@ -14,6 +14,7 @@ import express from 'express';
 import { join} from 'node:path';
 import path from 'node:path'; 
 import { MongoClient, ObjectId, WithId, Filter, UpdateFilter } from 'mongodb';
+import { readFile } from "node:fs/promises";
 import { EABI } from './app/eabi.message';
 //import { fileURLToPath } from 'node:url';
 //cloud
@@ -272,7 +273,11 @@ class MotherBoard implements plugin,addon,devicedriver{
   deregister():void{}
 
   precommand():void{
-
+    (async function():Promise<any>{
+      const text= await readFile(join(browserDistFolder,'/../../../animation.json'),"utf8");
+      console.log("text",text);
+   })();
+      
   const uri = process.env['MONGO_URI'] || 'mongodb://localhost:27017';
   const client = new MongoClient(uri);
   client.connect();
@@ -336,9 +341,12 @@ class MotherBoard implements plugin,addon,devicedriver{
 
       app.use(express.json());
 	  
-      app.get('/api/animation/syntax', async (req, res) => {
-   
+      app.get('/api/animation/syntaxtree', async (req, res) => {
 	  await res.status(200).json({regextitle:"startpoint",regexbody:"/O\{\d{1,3}\,\d{1,3}\};/"});/*"what" problem*/
+
+
+
+	  
       });
       app.get('/api/selftest/:syntax', async (req, res) => {
    
