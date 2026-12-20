@@ -42,7 +42,7 @@ interface addon extends selftestonlaunch{
 }
 interface devicedriver extends selftestonlaunch{
   devicedrivername:string;
-  precommand():void;
+    precommand():void;/*presence state life cycle ,i.e. ecosystem cause,"WHY" problem*/
   timerstart():void;
   timerstop():void;
   command():void;
@@ -335,7 +335,11 @@ class MotherBoard implements plugin,addon,devicedriver{
 
 
       app.use(express.json());
-
+	  
+      app.get('/api/animation/syntax', async (req, res) => {
+   
+	  await res.status(200).json({regextitle:"startpoint",regexbody:"/O\{\d{1,3}\,\d{1,3}\};/"});/*"what" problem*/
+      });
       app.get('/api/selftest/:syntax', async (req, res) => {
    
        await res.status(200).json({selftest:[{position:1,name:"motherboard",status:instance.selftest()}]});
@@ -396,19 +400,13 @@ class MotherBoard implements plugin,addon,devicedriver{
 	    
 
 	    try{
-		
 	/*	const possibles= await dbusers.find({name:name,email:email} as Filter<User>).toArray();
-		
-		
 		res.status(200).json({confirmed:possibles});*/
-		
 		const result =await dbusers.updateOne({ name: name} as Filter<User>,{$set: {role:role,password:password,email:email}})as UpdateFilter<User>;
 		console.log(result); 
 		res.status(200).json({confirmed:result});
 	    } catch(error){next(error) }
 	});
-      
-
 	app.get('/absi/stream/:start', async(req, res,next) => {
 	    try{
 		res.status(200).json(await blockchainservice.startStream());

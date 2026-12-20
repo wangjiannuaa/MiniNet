@@ -1,4 +1,4 @@
-import { Component,inject,Host,ElementRef } from '@angular/core';
+import { Component,Input,inject,Host,ElementRef } from '@angular/core';
 import { Widgetinline } from '../widgetinline.com';
 import { Aspectofanimation }from '../aspectofanimation.llm';
 import { MatIconModule } from '@angular/material/icon';
@@ -16,8 +16,11 @@ import { SimpleChanges} from '@angular/core';
 export class NeuronComponent extends Widgetinline{
     private host=inject(ElementRef<HTMLDivElement>);
     infocusing:boolean=false;
-    buffercontent:string="code here";
+    @Input() buffercontent!:string;/*由更新事件负责更新 */
     constructor(){super("Neuron");}
+    override ngOnInit():void{
+	this.buffercontent="code here";
+    }
 
     setfocus(focusstate:boolean):void{
 	this.infocusing=focusstate;
@@ -27,7 +30,8 @@ export class NeuronComponent extends Widgetinline{
 
     }
     KeydownHandler(event:Event){
-	console.log(this.buffercontent);
-	console.log((event.target as any).innerText+(event as any).key);
+
+	this.buffercontent=(event.target as any).innerText+(event as any).key;
+    	console.log(this.buffercontent);
     }
 }////embeded fragment code片段，由事件驱动repository
