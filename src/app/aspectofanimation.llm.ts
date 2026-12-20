@@ -29,11 +29,12 @@ export enum ouvw{
 }
 
 export class Aspectofanimation {
-    sportsequation!:SportsEquation;
-    constructor(private sportsequationservice: LauncherService){
+    sportsequation!:Promise<SportsEquation>;
+    urlstring:string='/api/animation/syntax';
+    constructor(private sportsequationservice: LauncherService<SportsEquation>){
     }
-    async precommand():Promise<any>{
-	this.sportsequation = await this.sportsequationservice.observeLauncherAnimation();
+    precommand():void{
+	this.sportsequation =  this.sportsequationservice.observeLauncher(this.urlstring);
     }
     
 

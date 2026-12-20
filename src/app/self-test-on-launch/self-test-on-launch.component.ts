@@ -6,11 +6,7 @@ import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { MatButtonModule} from '@angular/material/button';
 import { Boxinlife } from '../boxinlife.com';
-export interface PeriodicElement {
-  name: string;
-  position: number;
-  status: string;
-}
+import { PeriodicElement } from '../genericsofclient.inf';
 
 /*const ELEMENT_DATA: PeriodicElement[] = [
   {position: 1, name: 'Hydrogen', status: 'H'},
@@ -32,16 +28,17 @@ export interface PeriodicElement {
 export class SelfTestOnLaunchComponent extends Boxinlife {
   displayedColumns: string[] = ['position', 'name', 'status'];
    // as PeriodicElement[];
-    datasourcepromise!:Promise<any>;
+    datasourcepromise!:Promise<PeriodicElement>;
     datasource!:any;
+    urlstring:string="/api/selftest/syntax";
     //  observabledatasource$:Observable<any>;
     //$ is hot observable
-    constructor(private launcherservice:LauncherService){
+    constructor(private launcherservice:LauncherService<PeriodicElement>){
       super("SelfTest");
     
   };
    override  ngOnInit():void{
-       this.datasourcepromise = this.launcherservice.observeLauncherTest();
+       this.datasourcepromise = this.launcherservice.observeLauncher(this.urlstring);
     }
    hurry(event:Event):void{//cold observable
   /*    this.datasourcepromise.subscribe((response:{selftest:[{
@@ -50,7 +47,7 @@ export class SelfTestOnLaunchComponent extends Boxinlife {
   status: string;
   }]})=>{this.datasource=response.selftest});*/
 
-  this.datasourcepromise.then(data => {this.datasource = data.body ;}).catch(error =>{console.error(error);});
+  this.datasourcepromise.then(data => {this.datasource = data ;}).catch(error =>{console.error(error);});
        //     console.log("response.selftest:",this.datasource);
        
    }
