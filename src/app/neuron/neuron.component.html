@@ -12,7 +12,7 @@
  </div>
 <div class="neuroneditor" >
   <p class="editbuffer"
-      contenteditable="plaintext-only"
+      contenteditable="true"
       (keydown)="KeydownHandler($event)"
       (keydown.enter)="KeydownEnterHandler($event)"
       (keydown.shift.enter)="KeydownShiftEnterHandler($event)">{{buffercontent}}</p>
