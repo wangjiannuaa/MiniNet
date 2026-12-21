@@ -1,4 +1,4 @@
-{bigworld:[ns:number,ew:number]}
-{smallworld:[fb:number,rl:number]}
-{walk:[direction:number,velocity:number]}
-{run:[direction:number,velocity:number]}
+{bigworld:{value:[ns:number,ew:number],color:red,tagName:'STRONG'}}
+{smallworld:{value:[fb:number,rl:number],color:black,tagName:'EM'}}
+{walk:{value:[direction:number,velocity:number],color:green,tagName:'B'}}
+{run:{value:[direction:number,velocity:number],color:blue,tagName:'I'}}

@@ -16,13 +16,14 @@ import { SimpleChanges} from '@angular/core';
 export class NeuronComponent extends Widgetinline{
     private host=inject(ElementRef<HTMLDivElement>);
     infocusing:boolean=false;
-    @Input() buffercontent!:string;/*由更新事件负责更新 */
+    @Input() buffercontent!:string;/*由更新事件负责更新HTML*/
     key!:string;
     lines:number=0;
     chars:number=0;
+    placeholdertext:string='<p>code <B> here</B></p>';
     constructor(){super("Neuron");}
     override ngOnInit():void{
-	this.buffercontent="code here";
+	this.buffercontent=this.placeholdertext;
     }
 
     setfocus(focusstate:boolean):void{
@@ -41,6 +42,9 @@ export class NeuronComponent extends Widgetinline{
     }
     KeydownShiftEnterHandler(event:Event){
 	event.preventDefault();
+    }
+    InputHandler(event:Event){
+	console.log(event.target);
     }
     
 }////embeded fragment code片段，由事件驱动repository

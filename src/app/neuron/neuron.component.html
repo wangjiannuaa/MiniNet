@@ -10,12 +10,15 @@
       </button>
 
  </div>
-<div class="neuroneditor" >
-  <p class="editbuffer"
-      contenteditable="true"
+<div class="neuroneditor" contenteditable="true"
       (keydown)="KeydownHandler($event)"
       (keydown.enter)="KeydownEnterHandler($event)"
-      (keydown.shift.enter)="KeydownShiftEnterHandler($event)">{{buffercontent}}</p>
+     (keydown.shift.enter)="KeydownShiftEnterHandler($event)"
+     (input)="InputHandler($event)"
+     [innerHTML]="buffercontent"
+     >
+
+
 
 </div>
 </div>

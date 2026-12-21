@@ -19,7 +19,21 @@ import { App } from './app.component';
 			      {path:'mediaplayer',component:MediaPlayerComponent,pathMatch:'full'},
 	 {path:'selftestonlaunch' ,component:SelfTestOnLaunchComponent,pathMatch:'full'},]
      },
-    ];			/*appmodule is background desktop,and startup component is taskbar
+ ];
+/*const routes: Routes =[
+     {path:'' ,component:App,
+     children:[
+	 {path:'realityinfo',component:RealityinfoComponent},
+                              {path:'messagehub',component:LayoutstartpointComponent},
+			      {path:'mediaplayer',component:MediaPlayerComponent},
+	 {path:'selftestonlaunch' ,component:SelfTestOnLaunchComponent},]
+     },
+    ];	*/
+
+
+
+
+/*appmodule is background desktop,and startup component is taskbar
                           or, route is a customElementRegistry.define record
 			  autonomous custom elements (standalone) or customized built-in elements
 			  (extending existing HTML elements)
