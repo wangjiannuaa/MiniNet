@@ -30,9 +30,19 @@ export enum ouvw{/*在此世界上的*/
     v="v",
     w="w",/*altitude*/
 }
+
+export type animationend =  "DONE" | "GONE" ;
+export type animationproceeding = "DOING" | "GOING" ;
+export type animationspace= " " | "\t";
+
+
+
+
 @Service()
 export class Aspectofanimation {
-
+    endofclause: animationend = "DONE";
+    spaceofclause: animationspace = " " ;
+    proceedingofclause: animationproceeding = "DOING";
 
     constructor(){/*tools set*/
     }
@@ -44,4 +54,5 @@ export class Aspectofanimation {
     command():void{}
     postcommand():void{}
 
+    
 }

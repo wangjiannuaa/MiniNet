@@ -17,7 +17,7 @@ import {  SportsEquation } from '../genericsofclient.inf';
 )
 export class NeuronComponent extends Widgetinline{/*作为交互接口slave组件，称为useragent，一方面与master服务aspect咨询，一方面提供服务点于user*//*master对slave是顶层向下设计*/
     private host=inject(ElementRef<HTMLDivElement>);
-    public aanimation = inject(Aspectofanimation);
+    public ananimation = inject(Aspectofanimation);
     infocusing:boolean=false;
     @Input() buffercontent!:string;/*由更新事件负责更新HTML*/
     key!:string;
@@ -28,7 +28,7 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     urlbase:string="/api/animation/syntaxtree";
     constructor(private launcherservice:LauncherService<SportsEquation>){super("Neuron");}
     override ngOnInit():void{
-	//this.aanimation.precommand();
+	//this.ananimation.precommand();
 		this.sportsequation =  this.launcherservice.observeLauncher(this.urlbase);
     }
     override ngAfterContentInit():void{
@@ -64,11 +64,43 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     KeydownShiftEnterHandler(event:Event){
 	event.preventDefault();
     }
+    edit(event:Event){
+	this.buffercontent="";/*相当于setInput*/
+    }/*CMM5 procedure management i.e. compiling level*/
+
+
+    /*-> CMM1 feature catelog engineering ->   2-4 neuron engineering  -> CMM5: devops script engineering  */
+    steponeagreed:boolean=true;
+    currenttoken:string="";
+    stepone(event:Event):void{
+	if((event as any).key == this.ananimation.spaceofclause.toString()) {
+	    this.currenttoken="";
+	}else if(/[a-zA-Z]/.test((event as any).key)){this.currenttoken=this.currenttoken+(event as any).key;}
+	else {
+	    console.error("undefined key",(event as any).key);
+	    this.steponeagreed=false;
+	}
+    }
+    steptwoagreed:boolean=false;
+    currentclause:string="";
+    steptwo(event:Event):void{
+	if(this.ananimation.endofclause.toString() == this.currenttoken )
+	{}
+	else if(this.ananimation.spaceofclause.toString() == this.currenttoken){ }
+	else {
+	    console.error("undefined feature",this.currenttoken);
+	    this.steptwoagreed=false;
+	}
+    }
+    stepthree(event:Event):void{}
+    stepfour(event:Event):void{}
+    stepfive(event:Event):void{}
     InputHandler(event:Event){
 	console.log(event.target);/*compiling slave from master interpreter*/
+	if(this.steponeagreed)this.stepone(event);else{};
+	if(this.steptwoagreed)this.steptwo(event);else{};
 	
 
-	
 	
     }
     
