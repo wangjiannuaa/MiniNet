@@ -1,6 +1,8 @@
 export interface SportsEquation{
-    regextitle:string;
-    regexbody:string;
+    command:string;
+    augument:string;
+    style:string;
+    example:string;
 }
 
 type innerElement =

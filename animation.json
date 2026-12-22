@@ -1,4 +1,6 @@
-{bigworld:{value:[ns:number,ew:number],color:red,tagName:'STRONG'}}
-{smallworld:{value:[fb:number,rl:number],color:black,tagName:'EM'}}
-{walk:{value:[direction:number,velocity:number],color:green,tagName:'B'}}
-{run:{value:[direction:number,velocity:number],color:blue,tagName:'I'}}
+{command:"bigword",
+ argument:"/ns\d+,ew\d+/",
+ style:"color:blue;font-size:30px",
+ example:"",
+}
+

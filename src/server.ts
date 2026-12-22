@@ -16,6 +16,7 @@ import path from 'node:path';
 import { MongoClient, ObjectId, WithId, Filter, UpdateFilter } from 'mongodb';
 import { readFile } from "node:fs/promises";
 import { EABI } from './app/eabi.message';
+import {  SportsEquation } from './app/genericsofclient.inf';
 //import { fileURLToPath } from 'node:url';
 //cloud
 //1data piper
@@ -255,7 +256,7 @@ class MotherBoard implements plugin,addon,devicedriver{
  public brandname:string;
   public typename:string;
   declare public devicedrivername:string;
-
+    public animationsyntaxobject!:string;
   constructor(brandname:string,typename:string,devicedrivername:string){
     this.brandname=brandname;
     this.typename=typename;
@@ -271,11 +272,13 @@ class MotherBoard implements plugin,addon,devicedriver{
   plugout():void{}
   register():void{}
   deregister():void{}
-
-  precommand():void{
+   
+    precommand():void{
+	let thismotherboard=this;
     (async function():Promise<any>{
       const text= await readFile(join(browserDistFolder,'/../../../animation.json'),"utf8");
-      console.log("text",text);
+	console.log("text",text);
+	if(text != undefined) thismotherboard.animationsyntaxobject=text;
    })();
       
   const uri = process.env['MONGO_URI'] || 'mongodb://localhost:27017';
@@ -343,11 +346,19 @@ class MotherBoard implements plugin,addon,devicedriver{
 	  
       app.get('/api/animation/syntaxtree', async (req, res) => {
 //	  await res.status(200).json({regextitle:"startpoint",regexbody:"/O\{\d{1,3}\,\d{1,3}\};/"});/*"what" problem*/
-	  await res.status(200).json({regextitle:"placeholder",regexbody:"<p>code <B>here</B></p>"});
-
-
-	  
+	  await res.status(200).json({command:"placeholder",example:"<p>code <B>here</B></p>"} as SportsEquation);
       });
+      app.get('/api/animation/syntaxtree/:command', async (req, res) => {
+	  //	  await res.status(200).json({regextitle:"startpoint",regexbody:"/O\{\d{1,3}\,\d{1,3}\};/"});/*"what" problem*/
+          let style=JSON.parse(this.animationsyntaxobject,function(key,value){
+	      if(key == req.params.command) {
+		  return value;}
+	  });
+	  
+	  await res.status(200).json({command:req.params.command,style:style} as SportsEquation);
+      });
+
+      
       app.get('/api/selftest/:syntax', async (req, res) => {
    
        await res.status(200).json({selftest:[{position:1,name:"motherboard",status:instance.selftest()}]});

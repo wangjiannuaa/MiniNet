@@ -37,7 +37,7 @@ import { TicketComponent } from './ticket/ticket.component';
 import { LedgerComponent } from './ledger/ledger.component';
 import { IssueComponent } from './issue/issue.component';
 import { SVGComponent } from './svg/svg.component';
-import { HttpClientModule,provideHttpClient } from '@angular/common/http';
+import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { ProximityinfoComponent } from './proximityinfo/proximityinfo.component';
 import { SignoutComponent } from './inside/signout/signout.component';
 import { ChiefExecutiveOfficerComponent } from './chief-executive-officer/chief-executive-officer.component';
@@ -45,17 +45,17 @@ import { RolesComponent } from './roles/roles.component';
 import { PlatformNavComponent } from './platform-nav/platform-nav.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
-import { MediaPlayerComponent } from "./Media/media-player/media-player.component";
-import { provideRouter} from '@angular/router';
+import { MediaPlayerComponent } from './Media/media-player/media-player.component';
+import { provideRouter } from '@angular/router';
 import { RealityinfoComponent } from './realityinfo/realityinfo.component';
 import { OverlayModule } from '@angular/cdk/overlay';
 //import { routes} from './app-routing.module';
 //import { provideHttpClient } from '@angular/common/http';
 import { MatDialogModule } from '@angular/material/dialog';
+import { ExecutionEnvStackComponent } from './execution-env/execution-env.stack';
 @NgModule({
   declarations: [
     App,
- 
     DatepickerInlineCalendarComponent,
     StorieeComponent,
     AttendeeComponent,
@@ -69,11 +69,12 @@ import { MatDialogModule } from '@angular/material/dialog';
     ChiefExecutiveOfficerComponent,
     SignoutComponent,
     RolesComponent,
-    PlatformNavComponent,     
+    PlatformNavComponent,
+
   ],
   imports: [
     BrowserModule,
-      FacadeModule,
+    FacadeModule,
     MatAutocompleteModule,
     AppRoutingModule,
     MatDatepickerModule,
@@ -90,14 +91,15 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatProgressBarModule,
     HttpClientModule,
     MatSidenavModule,
-      MatListModule,
-      OverlayModule,
+    MatListModule,
+    OverlayModule,
     MediaPlayerComponent,
     LayoutstartpointComponent,
-      SelfTestOnLaunchComponent,
-      RealityinfoComponent,
-      MatDialogModule,
-         PresidentComponent,
+    SelfTestOnLaunchComponent,
+    RealityinfoComponent,
+    MatDialogModule,
+      PresidentComponent,
+      ExecutionEnvStackComponent,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

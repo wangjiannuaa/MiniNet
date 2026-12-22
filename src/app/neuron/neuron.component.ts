@@ -35,9 +35,9 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 
 	
     }
-    hurry(event:Event):void{/*before ng Event*/
+    hurry(event:Event):void{/*before all ng Events*/
     
-		this.sportsequation.then(data => {this.placeholdertext = data.regexbody ;}).catch(error =>{console.error(error);});
+	this.sportsequation.then(data => {this.placeholdertext = data.example;}).catch(error =>{console.error(error);});
 	    
 		if(this.placeholdertext ==undefined) return;
 	this.buffercontent=this.placeholdertext;
