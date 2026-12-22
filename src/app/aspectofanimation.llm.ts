@@ -1,5 +1,4 @@
-import { LauncherService } from './self-test-on-launch/launcher-service.service';
-import {  SportsEquation } from './genericsofclient.inf';
+import { Service,inject }from '@angular/core';
 
 /*design basis system of seeds(keywords) for coarse matching executable environments such as css/siml*/
 
@@ -31,14 +30,15 @@ export enum ouvw{/*在此世界上的*/
     v="v",
     w="w",/*altitude*/
 }
-
+@Service()
 export class Aspectofanimation {
-    sportsequation!:Promise<SportsEquation>;
-    urlbase:string="/api/animation/syntaxtree";
-    constructor(private sportsequationservice: LauncherService<SportsEquation>){/*tools set*/
+
+
+    constructor(){/*tools set*/
     }
     precommand():void{
-	this.sportsequation =  this.sportsequationservice.observeLauncher(this.urlbase);}
+	
+    }
     timerstart():void{}
     timerstop():void{}
     command():void{}

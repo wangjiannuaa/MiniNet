@@ -342,8 +342,8 @@ class MotherBoard implements plugin,addon,devicedriver{
       app.use(express.json());
 	  
       app.get('/api/animation/syntaxtree', async (req, res) => {
-	  await res.status(200).json({regextitle:"startpoint",regexbody:"/O\{\d{1,3}\,\d{1,3}\};/"});/*"what" problem*/
-
+//	  await res.status(200).json({regextitle:"startpoint",regexbody:"/O\{\d{1,3}\,\d{1,3}\};/"});/*"what" problem*/
+	  await res.status(200).json({regextitle:"placeholder",regexbody:"<p>code <B>here</B></p>"});
 
 
 	  
