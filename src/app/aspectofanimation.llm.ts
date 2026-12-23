@@ -31,18 +31,15 @@ export enum ouvw{/*在此世界上的*/
     w="w",/*altitude*/
 }
 
-export type animationend =  "DONE" | "GONE" ;
-export type animationproceeding = "DOING" | "GOING" ;
-export type animationspace= " " | "\t";
 
-
-
+export const   animationend = ["DONE", "DOING"] ;
+export const   animationtokens = ["BIGWORLD" , "SMALLWORLD" , "WALK" , "RUN"];
+export const   animationalphabet: RegExp = /[a-zA-Z]/;
+export const   animationspacedesigned: string = " ";
+export const   animationspace = [" " , "\t"];
 
 @Service()
 export class Aspectofanimation {
-    endofclause: animationend = "DONE";
-    spaceofclause: animationspace = " " ;
-    proceedingofclause: animationproceeding = "DOING";
 
     constructor(){/*tools set*/
     }

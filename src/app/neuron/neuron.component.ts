@@ -1,6 +1,6 @@
-import { Component,Input,inject,Host,ElementRef } from '@angular/core';
+import { Component,Input,inject,Host,ElementRef,Renderer2 } from '@angular/core';
 import { Widgetinline } from '../widgetinline.com';
-import { Aspectofanimation } from '../aspectofanimation.llm';
+import { Aspectofanimation,animationend,animationspace,animationtokens,animationalphabet,animationspacedesigned} from '../aspectofanimation.llm';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { SimpleChanges} from '@angular/core';
@@ -19,14 +19,16 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     private host=inject(ElementRef<HTMLDivElement>);
     public ananimation = inject(Aspectofanimation);
     infocusing:boolean=false;
-    @Input() buffercontent!:string;/*由更新事件负责更新HTML*/
+    @Input() buffercontent!:string;/*innerText,由更新事件负责更新HTML*/
     key!:string;
     lines:number=0;
     chars:number=0;
     placeholdertext!:string;
         sportsequation!:Promise<SportsEquation>;
     urlbase:string="/api/animation/syntaxtree";
-    constructor(private launcherservice:LauncherService<SportsEquation>){super("Neuron");}
+   
+    
+    constructor(private launcherservice:LauncherService<SportsEquation>,renderer2:Renderer2){super("Neuron");}
     override ngOnInit():void{
 	//this.ananimation.precommand();
 		this.sportsequation =  this.launcherservice.observeLauncher(this.urlbase);
@@ -72,29 +74,37 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     /*-> CMM1 feature catelog engineering，以太坊startpoint ->   2-4 neuron engineering（widget，page及pagegroup）  -> CMM5: devops script(数量最多最终用户的活动) engineering(评价rank云计算，director)  */
     steponeagreed:boolean=true;
     currenttoken:string="";
+
+   
     stepone(event:Event):void{
-	if((event as InputEvent).data == this.ananimation.spaceofclause.toString()) {
+	if( animationspace.includes( ((event as InputEvent).data) as string ) ) {
 	    this.steptwoagreed=true;
 	    
-	}else if(/[a-zA-Z]/.test(((event as InputEvent).data) as string)){this.currenttoken=this.currenttoken+(event as InputEvent).data;
-						      this.steptwoagreed=false;
-						     }
-	else {
-	    console.error("undefined key",(event as InputEvent).data);
-	    this.steponeagreed=false;
-	}
+	 }else if(animationalphabet.test(((event as InputEvent).data) as string)){
+	     this.currenttoken=this.currenttoken+(event as InputEvent).data;
+	     this.steptwoagreed=false;
+	 }
+	// else {
+	//     console.error("undefined key",(event as InputEvent).data);
+	//     this.steponeagreed=false;
+	// }
     }
     steptwoagreed:boolean=false;/*relationship */
     currentclause:string="";
+    clauses!:string[];
     steptwo(event:Event):void{
-	if(this.ananimation.endofclause.toString() == this.currenttoken )
-	{this.currentclause = this.currentclause+this.currenttoken;
-	 this.stepthreeagreed =true;
-	}
-	else {
-	    console.error("undefined feature",this.currenttoken);
-	    this.steptwoagreed=false;
-	}
+	// if(Aspectofanimation.animationend == this.currenttoken )
+	// {
+	//     this.clauses.push(`<B>+this.currentclause+</B>+<em>+this.currenttoken+</em>`);
+	//  this.stepthreeagreed =true;
+	// }
+	// else if(Aspectofanimation.animationtokens  ==  this.currenttoken ){
+	//     this.currentclause =this.currentclause+Aspectofanimation.animationspacedesigned+this.currenttoken;
+	// }
+	// else {
+	//     console.error("undefined feature",this.currenttoken);
+	//     this.steptwoagreed=false;
+	// }
     }
     stepthreeagreed:boolean=false;
     stepthree(event:Event):void{}
@@ -109,6 +119,8 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 	if(this.stepthreeagreed)this.stepthree(event);else{return};
 	if(this.stepfouragreed)this.stepfour(event);else{return};
 	if(this.stepfiveagreed)this.stepfive(event);else{return};
+
+	this.buffercontent=this.clauses.join();
     }
     steponerecoverhint(event:Event):void{
 	alert((event as InputEvent).data);

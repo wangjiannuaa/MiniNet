@@ -52,17 +52,17 @@ mat-sidenav-content{
     height:650px;
     background-color: lightcyan;
 }
-mat-sidenav-content::-webkit-scrollbar{
+mat-sidenav-content::-moz-scrollbar{
     width:10px;
 }
-mat-sidenav-content::-webkit-scrollbar-track{
+mat-sidenav-content::-moz-scrollbar-track{
     background: #123;
 }
-mat-sidenav-content::-webkit-scrollbar-thumb{
+mat-sidenav-content::-moz-scrollbar-thumb{
     background: #321;
     border-radius: 5px;
 }
-mat-sidenav-content::-webkit-scrollbar-thumb:hover{
+mat-sidenav-content::-moz-scrollbar-thumb:hover{
     background: #231;
 }
 
