@@ -69,39 +69,48 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     }/*CMM5 procedure management i.e. compiling level*/
 
 
-    /*-> CMM1 feature catelog engineering ->   2-4 neuron engineering  -> CMM5: devops script engineering  */
+    /*-> CMM1 feature catelog engineering，以太坊startpoint ->   2-4 neuron engineering（widget，page及pagegroup）  -> CMM5: devops script(数量最多最终用户的活动) engineering(评价rank云计算，director)  */
     steponeagreed:boolean=true;
     currenttoken:string="";
     stepone(event:Event):void{
-	if((event as any).key == this.ananimation.spaceofclause.toString()) {
-	    this.currenttoken="";
-	}else if(/[a-zA-Z]/.test((event as any).key)){this.currenttoken=this.currenttoken+(event as any).key;}
+	if((event as InputEvent).data == this.ananimation.spaceofclause.toString()) {
+	    this.steptwoagreed=true;
+	    
+	}else if(/[a-zA-Z]/.test(((event as InputEvent).data) as string)){this.currenttoken=this.currenttoken+(event as InputEvent).data;
+						      this.steptwoagreed=false;
+						     }
 	else {
-	    console.error("undefined key",(event as any).key);
+	    console.error("undefined key",(event as InputEvent).data);
 	    this.steponeagreed=false;
 	}
     }
-    steptwoagreed:boolean=false;
+    steptwoagreed:boolean=false;/*relationship */
     currentclause:string="";
     steptwo(event:Event):void{
 	if(this.ananimation.endofclause.toString() == this.currenttoken )
-	{}
-	else if(this.ananimation.spaceofclause.toString() == this.currenttoken){ }
+	{this.currentclause = this.currentclause+this.currenttoken;
+	 this.stepthreeagreed =true;
+	}
 	else {
 	    console.error("undefined feature",this.currenttoken);
 	    this.steptwoagreed=false;
 	}
     }
+    stepthreeagreed:boolean=false;
     stepthree(event:Event):void{}
+    stepfouragreed:boolean=false;
     stepfour(event:Event):void{}
+    stepfiveagreed:boolean=false;
     stepfive(event:Event):void{}
     InputHandler(event:Event){
 	console.log(event.target);/*compiling slave from master interpreter*/
-	if(this.steponeagreed)this.stepone(event);else{};
-	if(this.steptwoagreed)this.steptwo(event);else{};
-	
-
-	
+	if(this.steponeagreed)this.stepone(event);else{this.steponerecoverhint(event);return};
+	if(this.steptwoagreed)this.steptwo(event);else{return};
+	if(this.stepthreeagreed)this.stepthree(event);else{return};
+	if(this.stepfouragreed)this.stepfour(event);else{return};
+	if(this.stepfiveagreed)this.stepfive(event);else{return};
     }
-    
+    steponerecoverhint(event:Event):void{
+	alert((event as InputEvent).data);
+    }
 }////embeded fragment code片段，由事件驱动repository
