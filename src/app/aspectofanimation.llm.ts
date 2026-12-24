@@ -37,15 +37,31 @@ export const   animationtokens = ["bigworld" , "smallworld" , "walk" , "run","ba
 export const   animationalphabet  = /[a-zA-Z]/;
 export const   animationdesignedspace: string = " ";
 export const   animationwhitespace = [" " , "\t"];
-export function animationexpecting(partialtoken:string):string[]{
+export const   animationenter="\n";
+export function animationexpectingcommand(partialtoken:string):string[]{
 
     
     const expectedset:string[]=[];
     
-    animationtokens.forEach((value) => { if(partialtoken == "") {expectedset.push(value[0]); } else if(value.indexOf(partialtoken)==0) {expectedset.push(value[partialtoken.length]);}});
-					     return expectedset;
+    animationtokens.forEach((value) => { if(partialtoken == "")
+					 {expectedset.push(value[0]); }
+					 else if(value.indexOf(partialtoken)==0)
+					 {if(value == partialtoken) {expectedset.push(" ");}
+					  else {expectedset.push(value[partialtoken.length]);}
+					 }
+				       });
+    return expectedset;
 }
-
+export function animationexpectingend(partialtoken:string):string[]{
+       const expectedset:string[]=[];
+        animationend.forEach((value)=>{
+	if(partialtoken == " "){expectedset.push(value[0]); }
+	else if(value.indexOf(partialtoken) ==0){if(value == partialtoken){expectedset.push("\n");}
+	 else {expectedset.push(value[partialtoken.length]);}
+	}
+    });
+    return expectedset;
+}
 
 
 @Service()

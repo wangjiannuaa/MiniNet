@@ -1,4 +1,4 @@
-import {Directive,SimpleChanges,OnChanges,OnInit,AfterContentInit,AfterViewInit} from '@angular/core';
+import {Directive,SimpleChanges,OnChanges,OnInit,AfterContentInit,AfterViewInit,AfterViewChecked } from '@angular/core';
 @Directive()
 export abstract class Widgetinline implements OnChanges,OnInit {
     somehint:string="";
@@ -6,5 +6,6 @@ export abstract class Widgetinline implements OnChanges,OnInit {
     ngOnChanges(changes: SimpleChanges):void{console.log("ngOnChanges:",this.somehint);}
     ngOnInit():void{console.log("ngOnInit:",this.somehint);}
     ngAfterContentInit():void{console.log(" ngAfterContentInit:",this.somehint);}
-     ngAfterViewInit():void{console.log("ngAfterViewInit:",this.somehint);}
+    ngAfterViewInit():void{console.log("ngAfterViewInit:",this.somehint);}
+    ngAfterViewChecked():void{console.log("ngAfterViewChecked:",this.somehint);}
 }

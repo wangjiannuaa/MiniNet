@@ -1,6 +1,6 @@
 import { Component,Input,inject,Host,ElementRef,Renderer2 } from '@angular/core';
 import { Widgetinline } from '../widgetinline.com';
-import { Aspectofanimation,animationexpecting,animationend,animationwhitespace,animationtokens,animationalphabet,animationdesignedspace} from '../aspectofanimation.llm';
+import { Aspectofanimation,animationexpectingend,animationenter,animationexpectingcommand,animationend,animationwhitespace,animationtokens,animationalphabet,animationdesignedspace} from '../aspectofanimation.llm';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { SimpleChanges} from '@angular/core';
@@ -33,10 +33,7 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 	//this.ananimation.precommand();
 		this.sportsequation =  this.launcherservice.observeLauncher(this.urlbase);
     }
-    override ngAfterContentInit():void{
 
-	
-    }
     hurry(event:Event):void{/*before all ng Events*/
     
 	this.sportsequation.then(data => {this.placeholdertext = data.example;}).catch(error =>{console.error(error);});
@@ -45,19 +42,15 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 	this.buffercontent=this.placeholdertext;
     }
 
-    override ngAfterViewInit():void{
-
+    override ngAfterViewChecked():void{
+    	console.log("ngAfterViewChecked:",this.buffercontent);
     }
 
     setfocus(focusstate:boolean):void{
 	this.infocusing=focusstate;
     }
-    override ngOnChanges(changes: SimpleChanges){
-	console.log("changes:",this.buffercontent);
 
-    }
     KeydownHandler(event:Event){
-	this.key=(event as any).key;
 		if(!this.steponeagreed) event.preventDefault();
     }
 
@@ -76,9 +69,18 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     steponeagreed:boolean=true;
     currenttoken:string="";
 
-    done():void{}
-    undo():void{}
-    redo():void{}
+    undostepone(event:Event):void{
+	
+	let nbc=this.host.nativeElement.innerHTML.substring(0,this.host.nativeElement.innerHTML.length-2);
+	this.host.nativeElement.innerHTML=nbc;
+	
+	this.steponeagreed=true;
+	this.steponeback=false;
+    }
+    undosteptwo(event:Event):void{
+	
+    }
+    
         resetstepone(){
 	this.steponeagreed=true;
     }
@@ -89,35 +91,52 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 	this.currentclause="";
 	this.clauses=[];
 	this.buffercontent="";
-    }
+    }/*override avoiding topdown resulttin composite overload*/
+    /*different flags have inheritance*/
+    steponecommandagreed=true;
     stepone(event:Event):void{
-	
-	 if( animationwhitespace.includes( ((event as InputEvent).data) as string ) ) {
-	    this.steptwoagreed=true;
-	    
+	if( this.steponecommandagreed && animationexpectingcommand(this.currenttoken).includes((event as InputEvent).data as string)){
+	 if( animationwhitespace.includes( ((event as InputEvent).data) as string )) {
+	     this.steptwoagreed=true;
+	     this.steponecommandagreed=false;
 	 }else if((event as InputEvent).data? animationalphabet.test(((event as InputEvent).data) as string ):false){
-	     if( animationexpecting(this.currenttoken).includes((event as InputEvent).data as string))
-	     {this.currenttoken=this.currenttoken+(event as InputEvent).data;}
-	     else{
-		 this.steponeagreed =false;
-	     }
-	     
-	 }
-	 else {
-	     this.steponeagreed=false;//token error
-	 }
+	     this.currenttoken=this.currenttoken+(event as InputEvent).data;}
+	    else{this.steponeagreed =false;}
+	}else if(animationexpectingend(this.currenttoken).includes((event as InputEvent).data as string)){
+	    if(animationenter == ((event as InputEvent).data as string)){
+		this.steponeagreed=false;
+		this.steptwoagreed=true;
+		this.steponecommandagreed=true;
+	    }else if((event as InputEvent).data? animationalphabet.test(((event as InputEvent).data) as string ):false){
+		if(this.currenttoken == " ") { this.currenttoken=(event as InputEvent).data as string;}
+	        else {this.currenttoken=this.currenttoken+(event as InputEvent).data as string;}
+	    }
+	    else{this.steponeagreed =false;
+		 this.steponeback=true;
+		}
+	}else{
+	    this.steponeagreed=false;//token error
+	    this.steponeback=true;
+	}
     }
+ 
     steptwoagreed:boolean=false;/*relationship */
     currentclause:string="";
     clauses!:string[];
     steptwo(event:Event):void{
+	
 	if(animationend.includes(this.currenttoken) )
-	 {
-	     this.clauses.push(`<B>+this.currentclause+</B>+<em>+this.currenttoken+</em>`);
+	{
+	    this.buffercontent=`<p><B>${this.currentclause}</B>+<em>${this.currenttoken}</em></p>`;
+	    this.clauses.push(this.buffercontent);
 	     this.stepthreeagreed =true;
-	 }
+	}
 	else if(animationtokens.includes(this.currenttoken) ){
-	     this.currentclause =this.currentclause+animationdesignedspace+this.currenttoken;
+	    this.currentclause =this.currentclause?(this.currentclause+animationdesignedspace+this.currenttoken):(this.currenttoken+animationdesignedspace);
+	    this.buffercontent=`<p><B>${this.currentclause}</B></p>`;
+	    this.currenttoken=" ";
+	    this.steptwoagreed=false;
+	    
 	}
 	else {this.steptwoagreed = false;}// clause error
     }
@@ -127,17 +146,39 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     stepfour(event:Event):void{}
     stepfiveagreed:boolean=false;
     stepfive(event:Event):void{}
+
+    steponeback=false;
     InputHandler(event:Event){
 
 
 	console.log(event.target);/*compiling slave from master interpreter*/
-	if(this.steponeagreed){this.stepone(event);}else{return};
-	if(this.steptwoagreed){this.steptwo(event);}else{return};
+	if(this.steponeagreed){this.stepone(event);}
+//	if(this.steponeback){this.undostepone(event);return};
+	if(this.steptwoagreed){this.steptwo(event);}
 	if(this.stepthreeagreed){this.stepthree(event);this.buffercontent=this.clauses.join();}else{return};
 	if(this.stepfouragreed){this.stepfour(event);}else{return};
 	if(this.stepfiveagreed){this.stepfive(event);}else{return};
+    }
+    // override ngOnChanges(changes:SimpleChanges){
+    // 	if(changes["buffercontent"].currentValue){
+    // 	    this.setCaretPosition();
+	
+    // 	}
+    // }
+    setCaretPosition(){
+	const editableDiv=this.host.nativeElement.querySelector('.neuroneditor');
+	editableDiv.focus();
+	const selection = window.getSelection();
+	const range= document.createRange();
 
+	range.selectNodeContents(editableDiv);
+//	range.setEnd(editableDiv.lastChild,editableDiv.lastChild.length);
+//	range.collapse(true);/*start==end*/
+	range.collapse(false);
 
+	
+	selection?.removeAllRanges();
+	selection?.addRange(range);
     }
 
 }////embeded fragment code片段，由事件驱动repository
