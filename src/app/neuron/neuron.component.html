@@ -9,8 +9,13 @@
 	  </button>
 	  <button matIconButton >
         <mat-icon>computer</mat-icon>
-      </button>
-
+	  </button>
+	  @if(!steponeagreed){     
+	     	  <button matButton (click)="resetstepone()"> 1 </button>
+		  }
+		  <button matButton (click)="resetallstep()"> all </button>
+	  
+		  
  </div>
 <div class="neuroneditor" contenteditable="true"
       (keydown)="KeydownHandler($event)"

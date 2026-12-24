@@ -32,11 +32,21 @@ export enum ouvw{/*在此世界上的*/
 }
 
 
-export const   animationend = ["DONE", "DOING"] ;
-export const   animationtokens = ["BIGWORLD" , "SMALLWORLD" , "WALK" , "RUN"];
-export const   animationalphabet: RegExp = /[a-zA-Z]/;
-export const   animationspacedesigned: string = " ";
-export const   animationspace = [" " , "\t"];
+export const   animationend = ["done", "doing"] ;
+export const   animationtokens = ["bigworld" , "smallworld" , "walk" , "run","background"];
+export const   animationalphabet  = /[a-zA-Z]/;
+export const   animationdesignedspace: string = " ";
+export const   animationwhitespace = [" " , "\t"];
+export function animationexpecting(partialtoken:string):string[]{
+
+    
+    const expectedset:string[]=[];
+    
+    animationtokens.forEach((value) => { if(partialtoken == "") {expectedset.push(value[0]); } else if(value.indexOf(partialtoken)==0) {expectedset.push(value[partialtoken.length]);}});
+					     return expectedset;
+}
+
+
 
 @Service()
 export class Aspectofanimation {

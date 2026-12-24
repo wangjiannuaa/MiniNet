@@ -1,6 +1,6 @@
 import { Component,Input,inject,Host,ElementRef,Renderer2 } from '@angular/core';
 import { Widgetinline } from '../widgetinline.com';
-import { Aspectofanimation,animationend,animationspace,animationtokens,animationalphabet,animationspacedesigned} from '../aspectofanimation.llm';
+import { Aspectofanimation,animationexpecting,animationend,animationwhitespace,animationtokens,animationalphabet,animationdesignedspace} from '../aspectofanimation.llm';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { SimpleChanges} from '@angular/core';
@@ -58,6 +58,7 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     }
     KeydownHandler(event:Event){
 	this.key=(event as any).key;
+		if(!this.steponeagreed) event.preventDefault();
     }
 
     KeydownEnterHandler(event:Event){
@@ -75,36 +76,50 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     steponeagreed:boolean=true;
     currenttoken:string="";
 
-   
+    done():void{}
+    undo():void{}
+    redo():void{}
+        resetstepone(){
+	this.steponeagreed=true;
+    }
+    resetallstep(){
+	this.steponeagreed=true;
+	this.steptwoagreed=false;
+	this.currenttoken="";
+	this.currentclause="";
+	this.clauses=[];
+	this.buffercontent="";
+    }
     stepone(event:Event):void{
-	if( animationspace.includes( ((event as InputEvent).data) as string ) ) {
+	
+	 if( animationwhitespace.includes( ((event as InputEvent).data) as string ) ) {
 	    this.steptwoagreed=true;
 	    
-	 }else if(animationalphabet.test(((event as InputEvent).data) as string)){
-	     this.currenttoken=this.currenttoken+(event as InputEvent).data;
-	     this.steptwoagreed=false;
+	 }else if((event as InputEvent).data? animationalphabet.test(((event as InputEvent).data) as string ):false){
+	     if( animationexpecting(this.currenttoken).includes((event as InputEvent).data as string))
+	     {this.currenttoken=this.currenttoken+(event as InputEvent).data;}
+	     else{
+		 this.steponeagreed =false;
+	     }
+	     
 	 }
-	// else {
-	//     console.error("undefined key",(event as InputEvent).data);
-	//     this.steponeagreed=false;
-	// }
+	 else {
+	     this.steponeagreed=false;//token error
+	 }
     }
     steptwoagreed:boolean=false;/*relationship */
     currentclause:string="";
     clauses!:string[];
     steptwo(event:Event):void{
-	// if(Aspectofanimation.animationend == this.currenttoken )
-	// {
-	//     this.clauses.push(`<B>+this.currentclause+</B>+<em>+this.currenttoken+</em>`);
-	//  this.stepthreeagreed =true;
-	// }
-	// else if(Aspectofanimation.animationtokens  ==  this.currenttoken ){
-	//     this.currentclause =this.currentclause+Aspectofanimation.animationspacedesigned+this.currenttoken;
-	// }
-	// else {
-	//     console.error("undefined feature",this.currenttoken);
-	//     this.steptwoagreed=false;
-	// }
+	if(animationend.includes(this.currenttoken) )
+	 {
+	     this.clauses.push(`<B>+this.currentclause+</B>+<em>+this.currenttoken+</em>`);
+	     this.stepthreeagreed =true;
+	 }
+	else if(animationtokens.includes(this.currenttoken) ){
+	     this.currentclause =this.currentclause+animationdesignedspace+this.currenttoken;
+	}
+	else {this.steptwoagreed = false;}// clause error
     }
     stepthreeagreed:boolean=false;
     stepthree(event:Event):void{}
@@ -113,16 +128,16 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     stepfiveagreed:boolean=false;
     stepfive(event:Event):void{}
     InputHandler(event:Event){
-	console.log(event.target);/*compiling slave from master interpreter*/
-	if(this.steponeagreed)this.stepone(event);else{this.steponerecoverhint(event);return};
-	if(this.steptwoagreed)this.steptwo(event);else{return};
-	if(this.stepthreeagreed)this.stepthree(event);else{return};
-	if(this.stepfouragreed)this.stepfour(event);else{return};
-	if(this.stepfiveagreed)this.stepfive(event);else{return};
 
-	this.buffercontent=this.clauses.join();
+
+	console.log(event.target);/*compiling slave from master interpreter*/
+	if(this.steponeagreed){this.stepone(event);}else{return};
+	if(this.steptwoagreed){this.steptwo(event);}else{return};
+	if(this.stepthreeagreed){this.stepthree(event);this.buffercontent=this.clauses.join();}else{return};
+	if(this.stepfouragreed){this.stepfour(event);}else{return};
+	if(this.stepfiveagreed){this.stepfive(event);}else{return};
+
+
     }
-    steponerecoverhint(event:Event):void{
-	alert((event as InputEvent).data);
-    }
+
 }////embeded fragment code片段，由事件驱动repository
