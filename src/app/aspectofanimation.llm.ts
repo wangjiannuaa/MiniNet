@@ -31,18 +31,18 @@ export enum ouvw{/*在此世界上的*/
     w="w",/*altitude*/
 }
 
-
-export const   animationend = ["done", "doing"] ;
-export const   animationtokens = ["bigworld" , "smallworld" , "walk" , "run","background"];
+export const   animationwhitespace = [" " , "\t"];
+export const   animationenter="done";
+export const   animationend = ["done", "doing"];
+export const   animationendofpart=["section","sector"];
+export const   animationendofwhole=["service","product"];
+export const   animationtokens = ["bigworld" , "smallworld" , "walk" , "run", "background"];
 export const   animationalphabet  = /[a-zA-Z]/;
 export const   animationdesignedspace: string = " ";
-export const   animationwhitespace = [" " , "\t"];
-export const   animationenter="\n";
-export function animationexpectingcommand(partialtoken:string):string[]{
 
-    
+
+export function animationexpectingcommand(partialtoken:string):string[]{
     const expectedset:string[]=[];
-    
     animationtokens.forEach((value) => { if(partialtoken == "")
 					 {expectedset.push(value[0]); }
 					 else if(value.indexOf(partialtoken)==0)

@@ -71,11 +71,12 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 
     undostepone(event:Event):void{
 	
-	let nbc=this.host.nativeElement.innerHTML.substring(0,this.host.nativeElement.innerHTML.length-2);
-	this.host.nativeElement.innerHTML=nbc;
-	
-	this.steponeagreed=true;
-	this.steponeback=false;
+	// let nbc=this.host.nativeElement.innerHTML.substring(0,this.host.nativeElement.innerHTML.length-2);
+	// this.host.nativeElement.innerHTML=nbc;
+	if((event as InputEvent).inputType == "deleteContentBackward" && (event as InputEvent).isTrusted == true){
+	    this.steponeagreed=true;
+	    this.steponeback=false;
+	}
     }
     undosteptwo(event:Event):void{
 	
@@ -103,20 +104,20 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 	     this.currenttoken=this.currenttoken+(event as InputEvent).data;}
 	    else{this.steponeagreed =false;}
 	}else if(animationexpectingend(this.currenttoken).includes((event as InputEvent).data as string)){
-	    if(animationenter == ((event as InputEvent).data as string)){
+	    if((event as InputEvent).data? animationalphabet.test(((event as InputEvent).data) as string ):false){
+		if(this.currenttoken == " ") { this.currenttoken=(event as InputEvent).data as string;}
+	        else {this.currenttoken=this.currenttoken+(event as InputEvent).data as string;}
+
+			    if(animationenter == this.currenttoken){
 		this.steponeagreed=false;
 		this.steptwoagreed=true;
 		this.steponecommandagreed=true;
-	    }else if((event as InputEvent).data? animationalphabet.test(((event as InputEvent).data) as string ):false){
-		if(this.currenttoken == " ") { this.currenttoken=(event as InputEvent).data as string;}
-	        else {this.currenttoken=this.currenttoken+(event as InputEvent).data as string;}
 	    }
-	    else{this.steponeagreed =false;
-		 this.steponeback=true;
+	    }
+	    else { this.undostepone(event);
 		}
 	}else{
-	    this.steponeagreed=false;//token error
-	    this.steponeback=true;
+	    this.undostepone(event);
 	}
     }
  
@@ -127,14 +128,14 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 	
 	if(animationend.includes(this.currenttoken) )
 	{
-	    this.buffercontent=`<p><B>${this.currentclause}</B>+<em>${this.currenttoken}</em></p>`;
+	    this.buffercontent=`<p><B>${this.currentclause}</B> <em>${this.currenttoken}</em></p>`;
 	    this.clauses.push(this.buffercontent);
 	     this.stepthreeagreed =true;
 	}
 	else if(animationtokens.includes(this.currenttoken) ){
 	    this.currentclause =this.currentclause?(this.currentclause+animationdesignedspace+this.currenttoken):(this.currenttoken+animationdesignedspace);
 	    this.buffercontent=`<p><B>${this.currentclause}</B></p>`;
-	    this.currenttoken=" ";
+	    this.currenttoken=" ";/*reiterate*/
 	    this.steptwoagreed=false;
 	    
 	}
@@ -153,7 +154,6 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 
 	console.log(event.target);/*compiling slave from master interpreter*/
 	if(this.steponeagreed){this.stepone(event);}
-//	if(this.steponeback){this.undostepone(event);return};
 	if(this.steptwoagreed){this.steptwo(event);}
 	if(this.stepthreeagreed){this.stepthree(event);this.buffercontent=this.clauses.join();}else{return};
 	if(this.stepfouragreed){this.stepfour(event);}else{return};
