@@ -10,6 +10,15 @@
 	  <button matIconButton (click)="computer($event)">
         <mat-icon>computer</mat-icon>
 	  </button>
+	  	  <button matIconButton (click)="save($event)">
+        <mat-icon>cloud_upload</mat-icon>
+		  </button>
+		  	  <button matIconButton (click)="load($event)">
+        <mat-icon>cloud_download</mat-icon>
+			  </button>
+			  	  <button matIconButton (click)="help($event)">
+        <mat-icon>help</mat-icon>
+	  </button>
 	  @if(!steponeagreed){     
 	     	  <button matButton (click)="resetstepone()"> 1 </button>
 		  }

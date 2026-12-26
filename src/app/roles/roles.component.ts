@@ -1,20 +1,21 @@
 import { Component,inject,ElementRef,AfterContentInit,Renderer2,Output,EventEmitter } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { SportsEquation, ControlsEquation, innerKeys,linecommand } from '../genericsofclient.inf';
+import { SportsEquation, ControlsEquation, innerKey,linecommand } from '../genericsofclient.inf';
 
 class RECTSVG implements SportsEquation{
     command="rect";
-    augument="0 0 20 20";
+    argument="0 0 20 20";
     style="background-color:blue";
     example="<rect> </rect>"
     constructor(){}
     plusplus(size:number):void{}
     minusminus(size:number):void{}
+    dragon(mousedir:{dir:number[]}):void{}
 }
 class CIRCLESVG implements SportsEquation{
         command="circle";
-    augument="0 0 20 20";
-    style="background-color:blue";
+    argument="0 0 20";
+    style="background-color:red";
     example="<circle> </circle>"
     constructor(){}
     plusplus(size:number):void{}
@@ -23,11 +24,17 @@ class CIRCLESVG implements SportsEquation{
 
 
 class RolesComponentSVG implements ControlsEquation{
-        command=linecommand.curve;
-    augument=[];
-    style="color:green";
-    example="";
-    constructor(){}
+        command:linecommand=linecommand.curve;
+    argument0:innerKey={ centeru:0,centerv:0,edgesize:0};
+    argument1:innerKey={ centeru:0,centerv:0,edgesize:0};
+    style:string="color:green";
+    example:string="";
+
+        constructor(start: SportsEquation,end: SportsEquation){
+	
+
+    }
+    
     dragon(dist:number):void{}
 }
 
@@ -51,9 +58,19 @@ export class RolesComponent {
     prefillcolor="blue";
     manfillcolor="blue";
     role:any={};
-    
+    presidentgraph=new RECTSVG();
+    managergraph=new CIRCLESVG();
+    controlcurve=new RolesComponentSVG(this.presidentgraph,this.managergraph);
 
     constructor(private renderer2:Renderer2){};
+
+    rectdragon(event:Event){
+	if(((event as MouseEvent).buttons & 1) != 0){
+	(event.target as SVGElement).style.fill="yellow";
+	this.presidentgraph.dragon({dir:[(event as MouseEvent).movementX,(event as MouseEvent).movementY]});
+    }
+    }
+    
     ngAfterContentInit():void{
 
 	console.log(this.host);}

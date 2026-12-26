@@ -182,5 +182,7 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     computer(event:Event){/*morphsvg*/
 	
     }
-
+    save(event:Event){}
+    load(event:Event){}
+    help(event:Event){}
 }////embeded fragment code片段，由事件驱动repository

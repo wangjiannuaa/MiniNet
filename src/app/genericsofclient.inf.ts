@@ -1,13 +1,13 @@
 export interface SportsEquation{
     command:string;
-    augument:string;/*state*/
+    argument:string;/*state*/
     style:string;
     example:string;
     plusplus(size:number):void;
     minusminus(size:number):void;
 }
 
-export type innerKeys ={
+export type innerKey ={
     centeru:number;
     centerv:number;
     edgesize:number;
@@ -16,7 +16,8 @@ export type innerKeys ={
 export enum linecommand {line="line" ,curve="curve"};
 export interface ControlsEquation{
     command:linecommand;
-    augument:innerKeys[];
+    argument0:innerKey;
+    argument1:innerKey;
     style:string;
     example:string;
     dragon(dist:number):void;
