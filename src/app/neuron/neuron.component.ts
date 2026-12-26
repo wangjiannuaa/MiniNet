@@ -5,7 +5,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { SimpleChanges} from '@angular/core';
 import { LauncherService } from '../self-test-on-launch/launcher-service.service';
-import {  SportsEquation } from '../genericsofclient.inf';
+import { SportsEquation } from '../genericsofclient.inf';
+import { ExecutionEnvStackComponent } from '../execution-env/execution-env.stack';
 
 @Component({
   selector: 'bw-neuron',
@@ -13,7 +14,7 @@ import {  SportsEquation } from '../genericsofclient.inf';
   styleUrl: './neuron.component.scss',
     templateUrl: './neuron.component.html',
     imports:[MatIconModule,MatButtonModule],
-    providers:[LauncherService,Aspectofanimation],}
+    providers:[LauncherService,Aspectofanimation],}/*provision injection*/
 )
 export class NeuronComponent extends Widgetinline{/*作为交互接口slave组件，称为useragent，一方面与master服务aspect咨询，一方面提供服务点于user*//*master对slave是顶层向下设计*/
     private host=inject(ElementRef<HTMLDivElement>);
@@ -175,10 +176,11 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 //	range.setEnd(editableDiv.lastChild,editableDiv.lastChild.length);
 //	range.collapse(true);/*start==end*/
 	range.collapse(false);
-
-	
 	selection?.removeAllRanges();
 	selection?.addRange(range);
+    }
+    computer(event:Event){/*morphsvg*/
+	
     }
 
 }////embeded fragment code片段，由事件驱动repository
