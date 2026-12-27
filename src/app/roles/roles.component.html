@@ -3,22 +3,23 @@
 <svg   viewBox="0 0 100 100">
   @if(presidentgraph){
   @let rectdata = this.presidentgraph.argumentparsed;
+  @let recttextdata =this.presidentgraph.recttextdata;
   <g role="button" tabindex="0"  >
     <rect [attr.x]=rectdata[0] [attr.y]=rectdata[1]
 	  [attr.width]=rectdata[2] [attr.height]=rectdata[3]
-	  rx="3" fill="#1976d2" [attr.fill]="prefillcolor"
+	  rx="3"  [attr.fill]="prefillcolor"
 	  pointer-events="painted"
 	  (click)="President($event)" (mousemove)="rectdragon($event)"/>
-    <text x="20" y="30" text-anchor="middle" fill="white" font-size="5">
+    <text [attr.x]=recttextdata[0] [attr.y]=recttextdata[1] text-anchor="middle" fill="silver" font-size="5">
       President</text>
   </g>}
   @if(managergraph){
-   @let circledata = this.managergraph.CircleStringData();
+   @let circledata = this.managergraph.argumentparsed;
   <g role="button" tabindex="1"  >
-    <circle cx="10" cy="10" r="10" fill="green" [attr.fill]="manfillcolor"
-	    (click)="Manager($event)"
+    <circle [attr.cx]=circledata[0] [attr.cy]=circledata[1] [attr.r]=circledata[2]  [attr.fill]="manfillcolor"
+	    (click)="Manager($event)" (mousemove)="circledragon($event)"
 	    pointer-events="painted"/>
-	<text x="10" y="10" text-anchor="middle" fill="white" font-size="5">
+	<text [attr.x]=circledata[0] [attr.y]=circledata[1] text-anchor="middle" fill="silver" font-size="5">
       Manager</text>
   </g>
   }

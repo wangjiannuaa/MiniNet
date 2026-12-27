@@ -4,12 +4,13 @@ import { SportsEquation, ControlsEquation, innerKey,linecommand } from '../gener
 
 class RECTSVG implements SportsEquation{
     command="rect";
-    argument="10 20 20 40";
+    argument="36 41 20 60";
     argumentparsed:string[]=[];
     argumentparseInt:number[]=[];
     argumentunderstanding=/(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/;
     style="background-color:blue";
     example="<rect> </rect>";
+    recttextdata:string[]=["46", "71"];
     constructor(){}
     plusplus(size:number):void{}
     minusminus(size:number):void{}
@@ -19,7 +20,9 @@ class RECTSVG implements SportsEquation{
 	this.argumentparsed=[(r[0]+mousedir.dir[0]).toString(),(r[1]+mousedir.dir[1]).toString()
 			     ,r[2].toString(),r[3].toString()];
         this.argumentparseInt=[(r[0]+mousedir.dir[0]),(r[1]+mousedir.dir[1])
-			     ,r[2],r[3]];
+			       ,r[2],r[3]];
+
+	this.recttextdata=[(r[0]+mousedir.dir[0]+r[2]/2.0).toString(),(r[1]+mousedir.dir[1]+r[3]/2.0).toString()];
     }
     RectData():number[]{
 
@@ -36,8 +39,10 @@ class RECTSVG implements SportsEquation{
 }
 class CIRCLESVG implements SportsEquation{
         command="circle";
-    argument="0 0 20";
+    argument="47 18 20";
     argumentunderstanding=/(\d+)\s+(\d+)\s+(\d+)/;
+        argumentparsed:string[]=[];
+    argumentparseInt:number[]=[];
     style="background-color:red";
     example="<circle> </circle>"
     constructor(){}
@@ -54,6 +59,14 @@ class CIRCLESVG implements SportsEquation{
 	if(array = this.argumentunderstanding.exec(this.argument)){
 	return [`${array[1]}`,`${array[2]}`,`${array[3]}`];
     }return [];
+    }
+        dragon(mousedir:{dir:number[]}):void{
+
+	let r=this.argumentparseInt;
+	this.argumentparsed=[(r[0]+mousedir.dir[0]).toString(),(r[1]+mousedir.dir[1]).toString()
+			     ,r[2].toString()];
+        this.argumentparseInt=[(r[0]+mousedir.dir[0]),(r[1]+mousedir.dir[1])
+			     ,r[2]];
     }
 }
 
@@ -90,8 +103,9 @@ export class RolesComponent {
     @Output() eventemitter = new EventEmitter<any>();
     originalfillcolor="blue";
     activefillcolor="red";
-    prefillcolor="blue";
-    manfillcolor="blue";
+    transitfillcolor="yellow";
+    manfillcolor=this.originalfillcolor;
+    prefillcolor=this.originalfillcolor;
     role:any={};
     presidentgraph=new RECTSVG();
     managergraph=new CIRCLESVG();
@@ -102,26 +116,40 @@ export class RolesComponent {
 
     rectdragon(event:Event){
 	if(((event as MouseEvent).buttons & 1) != 0){
-	(event.target as SVGElement).style.fill="yellow";
-	this.presidentgraph.dragon({dir:[(event as MouseEvent).movementX,(event as MouseEvent).movementY]});
+	    this.presidentgraph.dragon({dir:[(event as MouseEvent).movementX,(event as MouseEvent).movementY]});
+	    
+	}
+    }
+    	rectdragover(event:Event){(event.target as SVGElement).style.fill=this.prefillcolor;
+	}
+    circledragon(event:Event){
+	if(((event as MouseEvent).buttons & 1) != 0){
+//	(event.target as SVGElement).style.fill=this.transitfillcolor;
+	    this.managergraph.dragon({dir:[(event as MouseEvent).movementX,(event as MouseEvent).movementY]});
     }
     }
+    	circledragover(event:Event){(event.target as SVGElement).style.fill=this.manfillcolor;
+	}
     
     ngAfterContentInit():void{
 	this.presidentgraph.argumentparsed=this.presidentgraph.RectStringData();
 	this.presidentgraph.argumentparseInt=this.presidentgraph.RectData();
-	console.log(this.host);}
+		this.managergraph.argumentparsed=this.managergraph.CircleStringData();
+	this.managergraph.argumentparseInt=this.managergraph.CircleData();
+	
+	}
     President(event:Event){
-	this.prefillcolor=this.activefillcolor;
 	this.manfillcolor=this.originalfillcolor;
+	this.prefillcolor=this.activefillcolor;
 		this.role={mininet:"manager",
 		   mongo:"manager"
 			  };
 	this.eventemitter.emit(this.role);
     }
     Manager(event:Event){
-		this.prefillcolor=this.originalfillcolor;
 	this.manfillcolor=this.activefillcolor;
+	this.prefillcolor=this.originalfillcolor;
+   
 	this.role={mininet:"manager",
 		   mongo:"normal"
 		  };
