@@ -4,22 +4,57 @@ import { SportsEquation, ControlsEquation, innerKey,linecommand } from '../gener
 
 class RECTSVG implements SportsEquation{
     command="rect";
-    argument="0 0 20 20";
+    argument="10 20 20 40";
+    argumentparsed:string[]=[];
+    argumentparseInt:number[]=[];
+    argumentunderstanding=/(\d+)\s+(\d+)\s+(\d+)\s+(\d+)/;
     style="background-color:blue";
-    example="<rect> </rect>"
+    example="<rect> </rect>";
     constructor(){}
     plusplus(size:number):void{}
     minusminus(size:number):void{}
-    dragon(mousedir:{dir:number[]}):void{}
+    dragon(mousedir:{dir:number[]}):void{
+
+	let r=this.argumentparseInt;
+	this.argumentparsed=[(r[0]+mousedir.dir[0]).toString(),(r[1]+mousedir.dir[1]).toString()
+			     ,r[2].toString(),r[3].toString()];
+        this.argumentparseInt=[(r[0]+mousedir.dir[0]),(r[1]+mousedir.dir[1])
+			     ,r[2],r[3]];
+    }
+    RectData():number[]{
+
+	if(this.argumentunderstanding.test(this.argument)){
+	    return [parseInt(RegExp.$1, 10),parseInt(RegExp.$2, 10),parseInt(RegExp.$3, 10),parseInt(RegExp.$4, 10)];
+	}else return [];
+    }
+    RectStringData():string[]{
+	let array;
+	if(array = this.argumentunderstanding.exec(this.argument)){
+	    return [`${array[1]}`,`${array[2]}`,`${array[3]}`,`${array[4]}`];
+    }return [];
+    }
 }
 class CIRCLESVG implements SportsEquation{
         command="circle";
     argument="0 0 20";
+    argumentunderstanding=/(\d+)\s+(\d+)\s+(\d+)/;
     style="background-color:red";
     example="<circle> </circle>"
     constructor(){}
     plusplus(size:number):void{}
     minusminus(size:number):void{}
+      CircleData():number[]{
+
+	if(this.argumentunderstanding.test(this.argument)){
+	    return [parseInt(RegExp.$1, 10),parseInt(RegExp.$2, 10),parseInt(RegExp.$3, 10)];
+	}else return [];
+      }
+    CircleStringData():string[]{
+	let array;
+	if(array = this.argumentunderstanding.exec(this.argument)){
+	return [`${array[1]}`,`${array[2]}`,`${array[3]}`];
+    }return [];
+    }
 }
 
 
@@ -60,6 +95,7 @@ export class RolesComponent {
     role:any={};
     presidentgraph=new RECTSVG();
     managergraph=new CIRCLESVG();
+    
     controlcurve=new RolesComponentSVG(this.presidentgraph,this.managergraph);
 
     constructor(private renderer2:Renderer2){};
@@ -72,7 +108,8 @@ export class RolesComponent {
     }
     
     ngAfterContentInit():void{
-
+	this.presidentgraph.argumentparsed=this.presidentgraph.RectStringData();
+	this.presidentgraph.argumentparseInt=this.presidentgraph.RectData();
 	console.log(this.host);}
     President(event:Event){
 	this.prefillcolor=this.activefillcolor;

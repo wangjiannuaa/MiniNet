@@ -1,6 +1,7 @@
 export interface SportsEquation{
     command:string;
     argument:string;/*state*/
+    argumentunderstanding: RegExp;
     style:string;
     example:string;
     plusplus(size:number):void;
