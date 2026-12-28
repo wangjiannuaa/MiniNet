@@ -1,4 +1,4 @@
-import { Component,Input,inject,Host,ElementRef,Renderer2 } from '@angular/core';
+import { Component,Input,inject,Host,ElementRef,Renderer2,ViewContainerRef,ViewChild,ComponentRef } from '@angular/core';
 import { Widgetinline } from '../widgetinline.com';
 import { Aspectofanimation,animationexpectingend,animationenter,animationexpectingcommand,animationend,animationwhitespace,animationtokens,animationalphabet,animationdesignedspace} from '../aspectofanimation.llm';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,7 +7,9 @@ import { SimpleChanges} from '@angular/core';
 import { LauncherService } from '../self-test-on-launch/launcher-service.service';
 import { SportsEquation } from '../genericsofclient.inf';
 import { ExecutionEnvStackComponent } from '../execution-env/execution-env.stack';
-
+import { filter,Subscription} from 'rxjs';
+import { Overlay,OverlayModule,OverlayRef } from '@angular/cdk/overlay';
+import { ComponentPortal } from '@angular/cdk/portal';
 @Component({
   selector: 'bw-neuron',
   standalone: true,
@@ -25,10 +27,16 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
     lines:number=0;
     chars:number=0;
     placeholdertext!:string;
-        sportsequation!:Promise<SportsEquation>;
-    urlbase:string="/api/animation/syntaxtree";
-   
+    sportsequation!:Promise<SportsEquation>;
     
+    urlbase:string="/api/animation/syntaxtree";
+    private overlay= inject(Overlay);
+    private viewContainerRef=inject(ViewContainerRef);
+    private overlayRef?: OverlayRef;
+        private subscriptions = new Subscription();
+    @ViewChild('exeenv',{read:ViewContainerRef}) containerref!:ViewContainerRef;
+    
+    ExeEnvComponentref!:ComponentRef<ExecutionEnvStackComponent>;
     constructor(private launcherservice:LauncherService<SportsEquation>,renderer2:Renderer2){super("Neuron");}
     override ngOnInit():void{
 	//this.ananimation.precommand();
@@ -180,9 +188,32 @@ export class NeuronComponent extends Widgetinline{/*作为交互接口slave组�
 	selection?.addRange(range);
     }
     computer(event:Event){/*morphsvg*/
-	
+	if(this.overlayRef) return;
+
+	const ref= this.overlay.create({
+	    hasBackdrop:true,
+	    backdropClass: 'cdk-overlay-transparent-backdrop',
+	    positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
+	    scrollStrategy:this.overlay.scrollStrategies.noop(),
+	});
+	this.overlayRef=ref;
+	this.ExeEnvComponentref=ref.attach(new ComponentPortal(ExecutionEnvStackComponent,this.viewContainerRef));
+//	this.presidentComponentref.instance.eventemitter.subscribe((value:string)=> {this.PresidentoutEvent(value);});
+//	this.presidentComponentref.setInput('measure',this.measureforsignoutcomp);
+	this.subscriptions.add(ref.backdropClick().subscribe(()=>this.close()));
+	this.subscriptions.add(ref.keydownEvents().pipe(filter(event => event.key === 'Escape')).subscribe(()=> this.close()));
     }
     save(event:Event){}
     load(event:Event){}
     help(event:Event){}
+
+        close():void{
+	this.subscriptions.unsubscribe();
+	this.subscriptions = new Subscription();
+	this.overlayRef?.dispose();
+	this.overlayRef = undefined;
+	}
+    override    ngOnDestroy():void{
+	this.close();
+    }
 }////embeded fragment code片段，由事件驱动repository

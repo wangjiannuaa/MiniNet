@@ -1,6 +1,7 @@
 
 <div class="roles">
-<svg   viewBox="0 0 100 100">
+  <svg   viewBox="0 0 100 100">
+  
   @if(presidentgraph){
   @let rectdata = this.presidentgraph.argumentparsed;
   @let recttextdata =this.presidentgraph.recttextdata;
@@ -9,7 +10,11 @@
 	  [attr.width]=rectdata[2] [attr.height]=rectdata[3]
 	  rx="3"  [attr.fill]="prefillcolor"
 	  pointer-events="painted"
-	  (click)="President($event)" (mousemove)="rectdragon($event)"/>
+	  (click)="President($event)" (mousemove)="rectdragon($event)"
+	  >
+        <title>President is super user in the website</title>
+          <desc>core for properties choreograph and activatable (re)assembly animation</desc>
+      </rect>
     <text [attr.x]=recttextdata[0] [attr.y]=recttextdata[1] text-anchor="middle" fill="silver" font-size="5">
       President</text>
   </g>}
@@ -18,7 +23,10 @@
   <g role="button" tabindex="1"  >
     <circle [attr.cx]=circledata[0] [attr.cy]=circledata[1] [attr.r]=circledata[2]  [attr.fill]="manfillcolor"
 	    (click)="Manager($event)" (mousemove)="circledragon($event)"
-	    pointer-events="painted"/>
+	    pointer-events="painted">
+             <title>Manager is normal user in the website</title>
+         <desc>plugin for events handling static session such as boxinlife</desc>
+      </circle>
 	<text [attr.x]=circledata[0] [attr.y]=circledata[1] text-anchor="middle" fill="silver" font-size="5">
       Manager</text>
   </g>
