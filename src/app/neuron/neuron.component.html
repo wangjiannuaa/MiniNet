@@ -1,4 +1,4 @@
-<div class="neuron" >
+<div class="neuronhtml" >
   <div><label><h2>{{widgettitle}}</h2></label></div>
   <div class="neuroneditheader">
          <button matIconButton (click)="hurry($event)">
@@ -26,7 +26,7 @@
 	   <button matButton (click)="setCaretPosition()"> caret </button>
 		  
  </div>
-<div class="neuroneditor" contenteditable="true"
+<div class="neuroneditorbody" contenteditable="true"
       (keydown)="KeydownHandler($event)"
       (keydown.enter)="KeydownEnterHandler($event)"
      (keydown.shift.enter)="KeydownShiftEnterHandler($event)"

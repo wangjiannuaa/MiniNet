@@ -1,4 +1,6 @@
 import { Component,ElementRef,ViewChild } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 import { Boxinlife } from '../boxinlife.com';
 import { gsap } from 'gsap';
 @Component({
@@ -6,7 +8,7 @@ import { gsap } from 'gsap';
   standalone: true,
   styleUrl: './execution-env.stack.scss',
     templateUrl: './execution-env.stack.html',
-    imports:[],
+    imports:[MatIconModule,MatButtonModule],
 })
 export class ExecutionEnvStackComponent extends Boxinlife {
     @ViewChild('box') box!:ElementRef<HTMLElement>;

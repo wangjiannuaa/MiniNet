@@ -1,4 +1,4 @@
-.neuron{
+.neuronhtml{
     display:grid;
     grid-template-rows: 20px 40px 260px;
     border-color:white;
@@ -9,13 +9,13 @@
     height:320px;
 
 }
-.neuron *{
+.neuronhtml *{
     padding:0;margin:0;
 }
 .neuroneditheader{
     width: 100%;
 }
-.neuroneditor{
+.neuroneditorbody{
     padding:10px;
     color:black;
     font-size: 20px;
