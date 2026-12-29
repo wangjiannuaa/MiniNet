@@ -228,8 +228,9 @@ class MessageRecord implements TableHead,TableTail,Message
 }//很明显，消息来自于三角关系：USER，Issue，Code
 //message称为包括了smartcontract，order，cart等各种与客户设备交互的复杂信息。
 //本系统的use case，就是 message
-				   const id=new ObjectId();
-				   const uidfrom=new ObjectId();
+
+const id=new ObjectId();
+const uidfrom=new ObjectId();
 const uidto=new ObjectId();
 
 
@@ -243,11 +244,13 @@ const uidto2=new ObjectId();
 const about2=JSON.stringify({html:{element:'rect',attributes:[['x',"10"],['height',"180"],['y',"10"],['width',"180"],['id',"MyRect"],['class',"rect"]]},styles:[['stroke', "black"],['fill',"blue"],['paint-order',"stroke"],['animation',"grow-and-color 10s ease-in-out forwards"]],cssacontent:'@keyframes grow-and-color{from {transform:scale(0.2);background-color:#4285f4;}to {transform:scale(1);background-color: #f44336;}}'});
 const testmessage2=new MessageRecord(id2,EABI.genom,"css","",uidfrom2,uidto2,about2);
 
+const id3=new ObjectId();
+const uidfrom3=new ObjectId();
+const uidto3=new ObjectId();/*阿西莫夫三原则消息*/
 
 
-
-const about3=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animate',attributes:[['attributeName',"cx"],['attributeType',"auto"],['from',"50"],['to',"150"],['dur',"5s"],['repeatCount',"indefinite"]]}}},styles:[['fill',"blue"],['animation',"grow-and-color 10s ease-in-out forwards"]],cssacontent:'@keyframes grow-and-color{from {transform:scale(0.2);background-color:#4285f4;}to {transform:scale(1);background-color: #f44336;}}'});
-							
+const about3=JSON.stringify({html:{element:'circle',properties:[[]],attributes:[['cx',"50"],['cy',"50"],['r',"20"],['id',"MyCircle"],['class',"circle"]],smilcontent:{html:{element:'animateMotion',attributes:[['path',"M0,0 Q20,33 40,0"],['dur',"6s"],['repeatCount',"indefinite"]]}}},styles:[['fill',"green"]]});
+const testmessage3=new MessageRecord(id3,EABI.genom,"smil","",uidfrom3,uidto3,about3);							
 
 
 
@@ -290,10 +293,11 @@ class MotherBoard implements plugin,addon,devicedriver{
       dbmessages.drop();
       const insertmessage1=testmessage1 as Message;
       const insertmessage2=testmessage2 as Message;
-   
+	const insertmessage3=testmessage3 as Message;
+	
       (async function():Promise<any>{
 	 
-	  const insertResult1 = await dbmessages.insertMany([insertmessage1,insertmessage2]);	  
+	  const insertResult1 = await dbmessages.insertMany([insertmessage1,insertmessage2,insertmessage3]);	  
       })();
 
       const supercubedb = client.db('supercubedb');
