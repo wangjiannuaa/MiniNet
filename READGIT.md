@@ -1,3 +1,9 @@
+#Clone the repository and initialize and update submodules
+git clone --recurse-submodules <repository_url>
+
+# Update the submodule to the latest commit and merge changes
+git submodule update --remote --merge
+
 git format-patch -3  --stdout  | git imap-send 以及.gitconfig配置imap
 //故事特点：三个纸杯的魔术和若干观众的模仿,以及对parity的醍醐，比如主要分支开发商，从远端分支（祖）pull古董，作为开发基础；
 其他运营商也就是若干观众，从远端分支（祖）fetch新产品，与本地特色分支运营产品融合merge后上传push改进新产品。
