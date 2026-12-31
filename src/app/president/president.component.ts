@@ -70,7 +70,7 @@ export class PresidentComponent extends Boxinlife{
     
     @Output() eventemitter = new EventEmitter<any>();
         constructor(){
-	super("President");
+	super("President SPT");
 	}
     
     presidentbyebye(event:Event){
