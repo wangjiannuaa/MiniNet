@@ -1,0 +1,3 @@
+[submodule "vendor/MiniAnimation"]
+	path = vendor/MiniAnimation
+	url = git@github.com:wangjiannuaa/MiniAnimation.git
