@@ -1,3 +1,21 @@
+@use '@angular/material' as mat;
+
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+:host {
+  @include mat.card-overrides((
+    elevated-container-color: orange,
+    elevated-container-elevation: red,
+  ));
+}
+.example-card {
+  max-width: 100px;
+}
+
+.example-header-image {
+  background-image: url('https://c8.alamy.com/comp/FCGCAW/earth-from-space-this-true-color-image-shows-north-and-south-america-FCGCAW.jpg');
+  background-size: cover;
+}
+
 .president{/*菜*/
     position:sticky;
     display: block;

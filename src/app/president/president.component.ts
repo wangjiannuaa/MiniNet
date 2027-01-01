@@ -6,6 +6,8 @@ import {NgStyle } from '@angular/common';
 import {MatTreeModule} from '@angular/material/tree';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import {MatIconModule} from '@angular/material/icon';
+import {MatCardModule} from '@angular/material/card';
+
 /** Node with expandable and level information */
 interface DynamicNode {
   name: string;
@@ -62,7 +64,7 @@ export class DynamicDatabase {
   standalone: true,
   styleUrl: './president.component.css',
     templateUrl: './president.component.html',
-    imports:[MatButtonModule,MatTabsModule,NgStyle,MatTreeModule, MatIconModule, MatProgressBarModule],
+    imports:[MatCardModule, MatButtonModule,MatTabsModule,NgStyle,MatTreeModule, MatIconModule, MatProgressBarModule],
 })
 export class PresidentComponent extends Boxinlife{
     private host=inject(ElementRef<HTMLElement>);
@@ -107,4 +109,21 @@ export class PresidentComponent extends Boxinlife{
       this.dataSource.set([...this.dataSource()]);
     }, 1000);
   }
+    timer!:any;
+    override ngAfterViewInit():void{
+	let el=this.host.nativeElement.querySelector('#details');
+	let hael=this.host.nativeElement.querySelector('#hover-area');
+	    hael.addEventListener("pointerenter",()=>{
+		this.timer=setTimeout(()=>{el.hidden=false},2000);   
+	    });
+	hael.addEventListener("pointerleave",()=>{
+
+	    
+	    clearTimeout(this.timer);
+	    el.hidden=true;
+	});
+    
+
+
+    }
 }
