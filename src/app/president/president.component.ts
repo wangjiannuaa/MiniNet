@@ -114,7 +114,7 @@ export class PresidentComponent extends Boxinlife{
 	let el=this.host.nativeElement.querySelector('#details');
 	let hael=this.host.nativeElement.querySelector('#hover-area');
 	    hael.addEventListener("pointerenter",()=>{
-		this.timer=setTimeout(()=>{el.hidden=false},2000);   
+		this.timer=setTimeout(()=>{el.hidden=false},500);   
 	    });
 	hael.addEventListener("pointerleave",()=>{
 

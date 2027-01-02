@@ -1,10 +1,44 @@
 <div class="executionenvhtml" ><!--SVG element is a TV/cinema channel window
 				   before it there are several different viewers ,
 				   behind it there are several different recorder projectors -->
-  <div>
-    <h2>{{boxtitle}}</h2>
-  </div>
-  <div class="executionenvheader">
+<div class="executionenvheader"><!--(1,1)-->
+     <div>
+      <h2>{{boxtitle}}</h2>
+     </div>
+</div>
+
+<div class="executionenvbody"><!--(2,1)-->
+<div><!--(2,(1,1))-->
+      <video #player
+	 width="640" height="360"
+	 >
+      <source  type="image/svg+xml" >
+       Your browser does not support the video tag.
+      </video>
+</div>
+<div class="executionenvbag"><!--(2,(1,2))-->
+<div><!--(2,(1,(1,1)))-->
+      <mat-card class="example-card">
+      <mat-card-content>
+      <h2 class="example-h2">Result</h2>
+      <div class="display:block">
+      <p>time:<time>{{currentTime.toFixed(2)}}</time></p>
+      </div>
+      <div class="display:block">
+	<p>duration:<span>{{duration.toFixed(2)}}</span></p></div>
+        <div class="timerslide">
+        @for (timer of timers; track timer) {
+          <mat-slider>
+	      <input matSliderStartThumb>
+  <input matSliderEndThumb>
+	  </mat-slider>
+          }
+	  </div>
+      
+      </mat-card-content>
+      </mat-card>
+</div>
+<div><!--(2,(1,(2,1)))-->
        <button matIconButton >
     	   <mat-icon>arrow_back</mat-icon>
 	 </button>
@@ -15,11 +49,10 @@
         <mat-icon>arrow_downward</mat-icon>
 	  </button>
 	  <button matIconButton >
-        <mat-icon>arrow_upward</mat-icon>
-		  </button>
-  </div>
-  <div class="executionenvbody">
-  <div #box class="box"> Better Play</div>
-  
-  </div>
+            <mat-icon>arrow_upward</mat-icon>
+	  </button>
+</div>
+</div>
+
+</div>
 </div>
