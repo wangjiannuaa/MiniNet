@@ -53,6 +53,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
 //import { provideHttpClient } from '@angular/common/http';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ExecutionEnvStackComponent } from './execution-env/execution-env.stack';
+import { AnimationElementComponent } from './Media/animation-element/animation-element.component';
 @NgModule({
   declarations: [
     App,
@@ -69,8 +70,7 @@ import { ExecutionEnvStackComponent } from './execution-env/execution-env.stack'
     ChiefExecutiveOfficerComponent,
     SignoutComponent,
     RolesComponent,
-    PlatformNavComponent,
-
+    PlatformNavComponent
   ],
   imports: [
     BrowserModule,
@@ -98,8 +98,9 @@ import { ExecutionEnvStackComponent } from './execution-env/execution-env.stack'
     SelfTestOnLaunchComponent,
     RealityinfoComponent,
     MatDialogModule,
-      PresidentComponent,
+    PresidentComponent,
       ExecutionEnvStackComponent,
+          AnimationElementComponent
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

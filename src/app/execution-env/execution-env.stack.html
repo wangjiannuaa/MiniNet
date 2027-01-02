@@ -8,13 +8,24 @@
 </div>
 
 <div class="executionenvbody"><!--(2,1)-->
-<div><!--(2,(1,1))-->
-      <video #player
-	 width="640" height="360"
-	 >
-      <source  type="image/svg+xml" >
-       Your browser does not support the video tag.
-      </video>
+  <div><!--(2,(1,1))-->
+    <bw-animation-element
+      [properties]="properties"
+      [plots]="plots"
+      (pause)="onPause()"
+      (play)="onPlay()"
+      auto
+      repeat
+      >
+    <svg>
+      <animate 
+	 width="640" height="360" >
+       Your browser does not support the animate tag.
+      </animate>
+    </svg>
+      
+    </bw-animation-element>  
+         
 </div>
 <div class="executionenvbag"><!--(2,(1,2))-->
 <div><!--(2,(1,(1,1)))-->
@@ -30,7 +41,7 @@
         @for (timer of timers; track timer) {
           <mat-slider>
 	      <input matSliderStartThumb>
-  <input matSliderEndThumb>
+	      <input matSliderEndThumb>
 	  </mat-slider>
           }
 	  </div>

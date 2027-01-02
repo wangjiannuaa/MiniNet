@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'bw-animation-element',
+  standalone: false,
+  styleUrl: './animation-element.component.scss',
+  templateUrl: './animation-element.component.html',
+})
+export class AnimationElement {}
